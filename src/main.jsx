@@ -24,17 +24,27 @@ import './components/cta.css'
 import './components/events.css'
 import './components/custom.css'
 import './index.css'
+import './styles/arabic.css'
 import App from './App.jsx'
 import { tripsPromise } from './lib/api'
 import { contentPromise } from './lib/content'
+import { base, isAr, setBuiltIn } from './lib/lang'
 
 contentPromise()
-tripsPromise().catch(() => {}) // start loading trips before React renders; pages show the error themselves
 // the browser restores the old scroll offset on reload before trips have loaded, landing mid-page: Layout owns scrolling instead
 history.scrollRestoration = 'manual'
 
+if (isAr) {
+  document.documentElement.lang = 'ar'
+  document.documentElement.dir = 'rtl'
+  // only Arabic visitors download the Arabic texts
+  const [{ ar }] = await Promise.all([import('./data/ar'), contentPromise()])
+  setBuiltIn(ar)
+}
+
+tripsPromise().catch(() => {}) // start loading trips before React renders; pages show the error themselves
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter><App /></BrowserRouter>
+    <BrowserRouter basename={base}><App /></BrowserRouter>
   </StrictMode>,
 )

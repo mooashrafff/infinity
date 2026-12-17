@@ -1,2 +1,2 @@
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--surface);color:var(--ink)}
+body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(--ink)}

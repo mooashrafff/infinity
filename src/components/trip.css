@@ -1,13 +1,19 @@
-/* body: poster + inclusions left, wizard right */
+/* wide screens: photos left, booking right, program under the photos. Phones: photos, booking, then the program */
 .iv-trip { display: grid; grid-template-columns: 5fr 6fr; gap: var(--space-12); align-items: start; max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-16); }
 .iv-trip .iv-dot { color: var(--blue); }
+.iv-trip__gallery, .iv-trip__wizard, .iv-trip__info { min-width: 0; }
 .iv-trip__info { display: grid; gap: var(--space-4); }
+.iv-trip__info > :first-child { margin-top: 0; }
+@media (min-width: 801px) {
+  .iv-trip { grid-template-rows: auto 1fr; row-gap: var(--space-8); }
+  .iv-trip__wizard { grid-area: 1 / 2 / span 2; }
+}
 .iv-trip__photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .iv-trip__poster { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); background: var(--blue); }
 .iv-trip__track { display: flex; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .iv-trip__slide { position: relative; display: flex; flex: 0 0 100%; align-items: flex-end; box-sizing: border-box; min-width: 0; padding: var(--space-8); scroll-snap-align: start; scroll-snap-stop: always; }
-.iv-trip__arrow { position: absolute; z-index: 2; top: 50%; left: var(--space-3); display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0 0 4px; border: 0; border-radius: 50%; background: var(--white); color: var(--black); font: 500 28px/1 var(--font-sans); cursor: pointer; transition: background-color .2s; }
-.iv-trip__arrow--next { right: var(--space-3); left: auto; }
+.iv-trip__arrow { position: absolute; z-index: 2; top: 50%; inset-inline-start: var(--space-3); display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0 0 4px; border: 0; border-radius: 50%; background: var(--white); color: var(--black); font: 500 28px/1 var(--font-sans); cursor: pointer; transition: background-color .2s; }
+.iv-trip__arrow--next { inset-inline: auto var(--space-3); }
 .iv-trip__arrow:hover { background: var(--lime); }
 .iv-trip__thumbs { display: flex; gap: var(--space-2); padding: 3px; overflow-x: auto; scrollbar-width: none; }
 .iv-trip__thumbs button { flex: 0 0 64px; height: 64px; padding: 0; border: 0; border-radius: var(--radius-sm); overflow: hidden; background: var(--light-grey); opacity: .6; cursor: pointer; }
@@ -22,14 +28,14 @@
 .iv-trip__about { margin: 0; white-space: pre-line; }
 .iv-trip__sub { margin: var(--space-4) 0 0; font: 800 22px/1.1 var(--font-display); }
 .iv-trip__list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.iv-trip__list li { position: relative; padding-left: 32px; font: 500 16px/1.4 var(--font-sans); }
-.iv-trip__list li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--lime); }
-.iv-trip__list li::after { content: ""; position: absolute; left: 7px; top: 5px; width: 4px; height: 9px; border: solid var(--black); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.iv-trip__list li { position: relative; padding-inline-start: 32px; font: 500 16px/1.4 var(--font-sans); }
+.iv-trip__list li::before { content: ""; position: absolute; inset-inline-start: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--lime); }
+.iv-trip__list li::after { content: ""; position: absolute; inset-inline-start: 7px; top: 5px; width: 4px; height: 9px; border: solid var(--black); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .iv-trip__extras { padding: var(--space-4) var(--space-6); border: 2px solid var(--black); border-radius: var(--radius-md); }
 .iv-trip__extras .iv-trip__sub { margin: 0 0 var(--space-3); font-size: 18px; }
 .iv-trip__extras ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.iv-trip__extras li { position: relative; padding-left: 24px; font: 500 16px/1.4 var(--font-sans); }
-.iv-trip__extras li::before { content: "+"; position: absolute; left: 0; color: var(--blue); font-weight: 800; }
+.iv-trip__extras li { position: relative; padding-inline-start: 24px; font: 500 16px/1.4 var(--font-sans); }
+.iv-trip__extras li::before { content: "+"; position: absolute; inset-inline-start: 0; color: var(--blue); font-weight: 800; }
 .iv-trip__meet { display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--light-grey); font: 500 15px var(--font-sans); }
 
 /* wizard */
@@ -50,9 +56,9 @@
 /* selectable cards / pills */
 .iv-trip__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
 .iv-trip__pkgs { display: grid; gap: var(--space-3); }
-.iv-trip__opt { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-6); border: 2px solid transparent; border-radius: var(--radius-md); background: var(--light-grey); color: var(--black); font: 500 15px var(--font-sans); text-align: left; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.iv-trip__opt { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-6); border: 2px solid transparent; border-radius: var(--radius-md); background: var(--light-grey); color: var(--black); font: 500 15px var(--font-sans); text-align: start; cursor: pointer; transition: border-color .2s, background-color .2s; }
 .iv-trip__opt > span, .iv-trip__opts .iv-trip__opt { display: grid; gap: var(--space-1); }
-.iv-trip__opt > span:last-child { text-align: right; }
+.iv-trip__opt > span:last-child { text-align: end; }
 .iv-trip__opt b { font-weight: 800; }
 .iv-trip__opt small { color: var(--ink-muted); font-size: 13px; }
 .iv-trip__opt[aria-pressed=true] { border-color: var(--blue); background: var(--white); }
@@ -97,3 +103,9 @@
   .iv-trip__poster { aspect-ratio: 4 / 3; }
 }
 .iv-trip__pane:focus { outline: 0; }
+/* phones: the steps on one row, with the name of the current one only (the others are still read by screen readers) */
+@media (max-width: 640px) {
+  .iv-trip__wizard { gap: var(--space-4); }
+  .iv-trip__steps, .iv-trip__steps li { gap: var(--space-3); }
+  .iv-trip__steps li:not([aria-current]) button { font-size: 0; }
+}

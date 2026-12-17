@@ -1,4 +1,5 @@
 import { useContent } from '../lib/content'
+import { path } from '../lib/lang'
 
 // the grey deal box shows only while there is an offer
 export function OfferBar() {
@@ -11,7 +12,7 @@ export function OfferBar() {
           {c.small && <span className="iv-offer__small">{c.small}</span>}
         </div>
       )}
-      <a className="iv-offer__cta" href="/destinations">{c.button} <span aria-hidden="true">→</span></a>
+      <a className="iv-offer__cta" href={path('/destinations')}>{c.button} <span className="iv-offer__arrow" aria-hidden="true">→</span></a>
     </section>
   )
 }

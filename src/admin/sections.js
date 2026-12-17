@@ -18,7 +18,7 @@ const home = [
     area('text', 'Text', must),
     { name: 'photo', label: 'Photo', type: 'photo', hint: 'Use a wide photo. "Remove" brings back the original one with the cut-out effect.' },
   ] },
-  { key: 'vision_popup', label: 'Vision pop-up', hide: true, fields: [text('button', 'Button', { required: true, hint: 'Opens once per visit, on the first scroll. Its texts are in About us, Our vision.' })] },
+  { key: 'vision_popup', label: 'Vision pop-up', hide: true, fields: [text('button', 'Button', { required: true, hint: 'Opens on the first scroll of the home page. Its texts are in About us, Our vision.' })] },
   { key: 'custom_trip', label: 'Customize your trip', hide: true, fields: [title, area('text', 'Text', { hint: 'Also shown on the destinations and trip pages' }), text('button', 'Button', must)] },
   { key: 'steps', label: 'How it works', hide: true, fields: [title, area('text', 'Text'), cards('Step', { max: 3, hint: 'The text shows only on the blue card in the middle.' })] },
   { key: 'home_about', label: 'Unleash the vibes', hide: true, fields: [

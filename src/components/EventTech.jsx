@@ -2,6 +2,7 @@ import { ScanLine, Ticket } from 'lucide-react'
 import { Headline } from './Headline'
 import { Button } from './Button'
 import { useContent, waLink } from '../lib/content'
+import { tr } from '../lib/lang'
 
 const icons = [Ticket, ScanLine]
 
@@ -16,7 +17,7 @@ export function EventTech() {
         {c.tag && <span className="iv-tech__tag caption">{c.tag}</span>}
         <Headline as="h2" size="l" kicker={c.kicker}>{c.title}<span className="iv-dot">.</span></Headline>
         <p className="body-l">{c.text}</p>
-        <Button href={waLink(whatsapp, 'Hi Infinity Vibes! I would like to know more about your ticketing and attendance systems.')} target="_blank" rel="noreferrer">{c.button}</Button>
+        <Button href={waLink(whatsapp, tr('Hi Infinity Vibes! I would like to know more about your ticketing and attendance systems.'))} target="_blank" rel="noreferrer">{c.button}</Button>
       </div>
       <ul className="iv-tech__cards">
         {c.items.map(({ title, body }, i) => {

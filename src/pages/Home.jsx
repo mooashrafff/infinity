@@ -7,6 +7,7 @@ import { About } from '../components/About'
 import { VisionPopup } from '../components/VisionPopup'
 import { EventsBanner } from '../components/EventsBanner'
 import { Testimonials } from '../components/Testimonials'
+import { tr } from '../lib/lang'
 
 export default function Home() {
   return (
@@ -15,7 +16,7 @@ export default function Home() {
         image={{ desktop: '/imgs/hero-desktop.webp', mobile: '/imgs/hero-mobile.webp' }}
         cutout={{ desktop: '/imgs/hero-cutout-desktop-t.webp', mobile: '/imgs/hero-cutout-mobile-t.webp' }}
       />
-      <Suspense fallback={<p className="iv-loading" role="status">Loading trips...</p>}><Destinations /><CustomTrip /></Suspense>
+      <Suspense fallback={<p className="iv-loading" role="status">{tr('Loading...')}</p>}><Destinations /><CustomTrip /></Suspense>
       <HowItWorks />
       <About />
       <EventsBanner />

@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { day, matches, nextDeparture, tripsPromise } from '../lib/api'
+import { tr } from '../lib/lang'
 
 // Live trip results under the search box. `className` styles the form (bar vs mobile menu), `onDone` closes the menu.
 export function NavSearch({ className, inputClassName, onDone }) {
@@ -45,13 +46,13 @@ export function NavSearch({ className, inputClassName, onDone }) {
     >
       <input
         className={inputClassName} name="q" type="search" value={q} onChange={(e) => { setQ(e.target.value); setOpen(true) }}
-        placeholder="Search for a destination..." aria-label="Search destinations" enterKeyHint="search"
+        placeholder={tr('Search for a destination...')} aria-label={tr('Search destinations')} enterKeyHint="search"
         autoComplete="off" aria-controls={show ? id : undefined} aria-expanded={show}
       />
       {show && (
         <div className="iv-search__panel" id={id}>
           <p className="iv-search__count" role="status">
-            {!trips ? 'Searching...' : results.length ? `${results.length} trip${results.length > 1 ? 's' : ''}` : `No trips match "${q.trim()}"`}
+            {!trips ? tr('Searching...') : results.length ? tr(results.length > 1 ? '{n} trips' : '{n} trip', { n: results.length }) : tr('No trips match "{q}"', { q: q.trim() })}
           </p>
           {results.length > 0 && (
             <ul className="iv-search__list">
@@ -63,7 +64,7 @@ export function NavSearch({ className, inputClassName, onDone }) {
                       <span className={`iv-search__thumb iv-search__thumb--${t.tone}`} style={t.image ? { backgroundImage: `url(${t.image})` } : undefined} aria-hidden="true" />
                       <span>
                         <b>{t.name}</b>
-                        <small>{next ? `Next trip ${day(next.date, 'short')} · ${next.length.split('/')[0].trim()}` : 'No dates yet'}</small>
+                        <small>{next ? `${tr('Next trip: {date}', { date: day(next.date, 'short') })} · ${next.length.split('/')[0].trim()}` : tr('No dates yet')}</small>
                       </span>
                     </Link>
                   </li>
@@ -71,7 +72,7 @@ export function NavSearch({ className, inputClassName, onDone }) {
               })}
             </ul>
           )}
-          <Link to="/destinations" className="iv-search__all" onClick={reset}>See all destinations</Link>
+          <Link to="/destinations" className="iv-search__all" onClick={reset}>{tr('See all destinations')}</Link>
         </div>
       )}
     </form>

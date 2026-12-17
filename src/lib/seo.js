@@ -1,4 +1,5 @@
-import { SITE } from '../data/seo'
+import { SITE, arPath } from '../data/seo'
+import { isAr, tr } from './lang'
 
 function tag(selector, create, attr, value) {
   let el = document.head.querySelector(selector)
@@ -14,8 +15,13 @@ const meta = (key, name, value) => tag(`meta[${key}="${name}"]`, { tag: 'meta', 
 
 // path = null: a page that should not be in search results (not found)
 export function setSeo({ title, description, path }) {
+  title = tr(title)
+  description = description && tr(description)
   document.title = title
-  const url = path == null ? null : SITE + path
+  const url = path == null ? null : SITE + (isAr ? arPath(path) : path)
+  for (const [lang, p] of [['en', path], ['ar', path && arPath(path)], ['x-default', path]]) {
+    tag(`link[hreflang="${lang}"]`, { tag: 'link', attrs: { rel: 'alternate', hreflang: lang } }, 'href', p == null ? null : SITE + p)
+  }
   tag('link[rel="canonical"]', { tag: 'link', attrs: { rel: 'canonical' } }, 'href', url)
   meta('property', 'og:url', url)
   meta('name', 'robots', path == null ? 'noindex' : null)

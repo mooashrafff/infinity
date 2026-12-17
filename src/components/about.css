@@ -6,7 +6,7 @@
 .iv-about .iv-headline--l { font-size: clamp(36px, 7.4vw, 104px); }
 .iv-about__row { contain: inline-size; }
 .iv-about__row .body { margin: 0; flex: 1; min-width: 0; max-width: 320px;  color: var(--ink-muted); }
-.iv-about__row--end .headline, .iv-about__row--end .iv-headline { text-align: right; }
+.iv-about__row--end .headline, .iv-about__row--end .iv-headline { text-align: end; }
 .iv-about .iv-dot { color: var(--blue); }
 .iv-about .iv-about__mtitle { display: none; }
 @media (max-width: 800px) {

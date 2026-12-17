@@ -14,7 +14,7 @@
 .iv-visionpop::backdrop { animation: iv-visionpop-fade .4s ease-out; }
 .iv-evpop.iv-visionpop .iv-dot { color: var(--lime); }
 .iv-visionpop__top { display: grid; gap: 20px; padding: var(--space-8); }
-.iv-visionpop__top .iv-headline { padding-right: 56px; }
+.iv-visionpop__top .iv-headline { padding-inline-end: 56px; }
 .iv-visionpop__top p { margin: 0; font: 400 16px/1.5 var(--font-sans); }
 .iv-visionpop__lines { display: grid; gap: var(--space-3); }
 .iv-visionpop__lines p { font-size: clamp(17px, 2.4vw, 20px); line-height: 1.35; }
@@ -34,9 +34,9 @@
 /* phones: a small card with the main message only; the full vision is on the About page */
 @media (max-width: 640px) {
   .iv-evpop.iv-visionpop { width: min(340px, calc(100vw - 48px)); }
-  .iv-visionpop .iv-evpop__close { width: 36px; height: 36px; margin: var(--space-3) var(--space-3) -48px auto; top: var(--space-3); }
+  .iv-visionpop .iv-evpop__close { width: 36px; height: 36px; margin-block: var(--space-3) -48px; margin-inline: auto var(--space-3); top: var(--space-3); }
   .iv-visionpop .iv-visionpop__top { gap: var(--space-4); padding: var(--space-6) var(--space-6) var(--space-6); }
-  .iv-visionpop .iv-visionpop__top .iv-headline { padding-right: 40px; font-size: 24px; }
+  .iv-visionpop .iv-visionpop__top .iv-headline { padding-inline-end: 40px; font-size: 24px; }
   .iv-visionpop .iv-visionpop__top > p { display: none; }
   .iv-visionpop .iv-visionpop__lines { gap: var(--space-3); }
   .iv-visionpop .iv-visionpop__lines p { font-size: 14px; line-height: 1.4; }

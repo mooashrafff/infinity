@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { day, photo } from '../lib/api'
 import { Content } from './ContentEditor'
+import { ArabicEditor } from './ArabicEditor'
 import { db, photoTypes, q, removePhotos, uploadPhoto } from './db'
 import './admin.css'
 
@@ -73,7 +74,7 @@ export default function AdminPage() {
       <header className="mgr__top">
         <Link to="/" className="mgr__brand">Infinity Vibes <span>admin</span></Link>
         <nav className="mgr__tabs" aria-label="Admin sections">
-          {[['reservations', 'Reservations'], ['trips', 'Trips'], ['events', 'Events'], ['website', 'Website']].map(([k, label]) => (
+          {[['reservations', 'Reservations'], ['trips', 'Trips'], ['events', 'Events'], ['website', 'Website'], ['arabic', 'Arabic']].map(([k, label]) => (
             <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => { if (!dirty.current || confirm('Leave without saving your changes?')) setTab(k) }}>{label}</button>
           ))}
         </nav>
@@ -86,6 +87,7 @@ export default function AdminPage() {
         {tab === 'trips' && <Trips act={act} />}
         {tab === 'events' && <Content key="events" act={act} dirty={dirty} only="Events" />}
         {tab === 'website' && <Content key="website" act={act} dirty={dirty} except="Events" />}
+        {tab === 'arabic' && <ArabicEditor act={act} dirty={dirty} />}
       </main>
     </div>
   )

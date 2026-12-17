@@ -13,6 +13,7 @@ import { Headline } from './components/Headline'
 import { Button } from './components/Button'
 import { pages } from './data/seo'
 import { setSeo } from './lib/seo'
+import { tr } from './lib/lang'
 
 // own chunk: visitors never download the admin code or supabase-js
 const AdminPage = lazy(() => import('./admin/AdminPage'))
@@ -28,7 +29,7 @@ function Notice({ title, text, children }) {
   )
 }
 
-const NotFound = () => <Notice title="Page not found" text="That page does not exist or has moved."><Button href="/" variant="primary">Back home</Button></Notice>
+const NotFound = () => <Notice title={tr('Page not found')} text={tr('That page does not exist or has moved.')}><Button href="/" variant="primary">{tr('Back home')}</Button></Notice>
 
 // catches render errors and failed data loads (tripsPromise rejects) for the page below it; retry reloads to refetch
 class ErrorBoundary extends Component {
@@ -38,8 +39,8 @@ class ErrorBoundary extends Component {
   render() {
     if (!this.state.error) return this.props.children
     return (
-      <Notice title="Something went wrong" text={this.state.error.message}>
-        <Button variant="primary" onClick={() => location.reload()}>Try again</Button>
+      <Notice title={tr('Something went wrong')} text={tr(this.state.error.message)}>
+        <Button variant="primary" onClick={() => location.reload()}>{tr('Try again')}</Button>
       </Notice>
     )
   }
@@ -72,7 +73,7 @@ function Layout() {
       <Nav />
       <main key={pathname} className="iv-page">
         <ErrorBoundary>
-          <Suspense fallback={<p className="iv-loading" role="status">Loading...</p>}><Outlet /></Suspense>
+          <Suspense fallback={<p className="iv-loading" role="status">{tr('Loading...')}</p>}><Outlet /></Suspense>
         </ErrorBoundary>
       </main>
       <Suspense fallback={null}><Footer /></Suspense>
@@ -83,7 +84,7 @@ function Layout() {
 export default function App() {
   return (
     <Routes>
-      <Route path="admin" element={<ErrorBoundary><Suspense fallback={<p className="iv-loading">Loading...</p>}><AdminPage /></Suspense></ErrorBoundary>} />
+      <Route path="admin" element={<ErrorBoundary><Suspense fallback={<p className="iv-loading">{tr('Loading...')}</p>}><AdminPage /></Suspense></ErrorBoundary>} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="destinations" element={<DestinationsPage />} />

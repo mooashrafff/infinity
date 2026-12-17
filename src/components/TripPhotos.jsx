@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { isAr, tr } from '../lib/lang'
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -6,28 +7,28 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 export function TripPhotos({ name, images, children }) {
   const track = useRef(null)
   const [at, setAt] = useState(0)
-  const go = (i) => track.current.scrollTo({ left: i * track.current.clientWidth, behavior: still() ? 'auto' : 'smooth' })
-  const onScroll = (e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))
+  const go = (i) => track.current.scrollTo({ left: (isAr ? -i : i) * track.current.clientWidth, behavior: still() ? 'auto' : 'smooth' })
+  const onScroll = (e) => setAt(Math.round(Math.abs(e.currentTarget.scrollLeft) / e.currentTarget.clientWidth))
   const many = images.length > 1
 
   return (
-    <div className="iv-trip__photos" role="group" aria-label={`Photos of ${name}`}>
+    <div className="iv-trip__photos" role="group" aria-label={tr('Photos of {name}', { name })}>
       <div className="iv-trip__poster">
         <div className="iv-trip__track" ref={track} onScroll={onScroll}>
           {images.map((src, i) => (
             <div key={src} className="iv-trip__slide">
-              <img src={src} alt={i ? `${name}, photo ${i + 1}` : ''} loading={i ? 'lazy' : undefined} />
+              <img src={src} alt={i ? tr('{name}, photo {n}', { name, n: i + 1 }) : ''} loading={i ? 'lazy' : undefined} />
               {i === 0 && children}
             </div>
           ))}
         </div>
-        {many && at > 0 && <button type="button" className="iv-trip__arrow" aria-label="Previous photo" onClick={() => go(at - 1)}>‹</button>}
-        {many && at < images.length - 1 && <button type="button" className="iv-trip__arrow iv-trip__arrow--next" aria-label="Next photo" onClick={() => go(at + 1)}>›</button>}
+        {many && at > 0 && <button type="button" className="iv-trip__arrow" aria-label={tr('Previous photo')} onClick={() => go(at - 1)}>‹</button>}
+        {many && at < images.length - 1 && <button type="button" className="iv-trip__arrow iv-trip__arrow--next" aria-label={tr('Next photo')} onClick={() => go(at + 1)}>›</button>}
       </div>
       {many && (
         <div className="iv-trip__thumbs">
           {images.map((src, i) => (
-            <button key={src} type="button" aria-label={`Show photo ${i + 1}`} aria-current={i === at ? 'true' : undefined} onClick={() => go(i)}><img src={src} alt="" loading="lazy" /></button>
+            <button key={src} type="button" aria-label={tr('Show photo {n}', { n: i + 1 })} aria-current={i === at ? 'true' : undefined} onClick={() => go(i)}><img src={src} alt="" loading="lazy" /></button>
           ))}
         </div>
       )}

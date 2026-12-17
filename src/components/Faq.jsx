@@ -1,10 +1,11 @@
 import { Headline } from './Headline'
 import { useContent } from '../lib/content'
+import { tr } from '../lib/lang'
 
 // topic: show one group only, e.g. "Trips" on a trip page
 export function Faq({ topic }) {
   const c = useContent('faq')
-  const items = topic ? c.items.filter((x) => x.topic === topic) : c.items
+  const items = topic ? c.items.filter((x) => x.topic === tr(topic)) : c.items
   if (c.hidden || !items.length) return null
   return (
     <section className="iv-faq" id="faq">

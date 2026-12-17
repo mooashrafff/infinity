@@ -3,6 +3,7 @@ import { Button } from './Button'
 import { Lines } from './Lines'
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
+import { tr } from '../lib/lang'
 
 // Layers: photo (z0) < headline (z1) < cutout (z2) < sub/buttons (z3).
 // `image` / `cutout` = { desktop, mobile } urls. cutout = same photo, background removed (transparent PNG, same framing) so the headline sits behind the subject.
@@ -31,8 +32,8 @@ export function Hero(builtIn) {
           {c.text}
         </p>
         <div className="iv-hero__actions">
-          <Button variant="highlight" href="/destinations">Book a trip</Button>
-          <Button variant="outline" href="#how-it-works" className="iv-btn--on-blue">How it works</Button>
+          <Button variant="highlight" href="/destinations">{tr('Book a trip')}</Button>
+          <Button variant="outline" href="#how-it-works" className="iv-btn--on-blue">{tr('How it works')}</Button>
         </div>
       </div>
     </section>

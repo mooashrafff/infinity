@@ -2,12 +2,13 @@ import { Headline } from './Headline'
 import { OfferBar } from './OfferBar'
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
+import { tr } from '../lib/lang'
 
 export function About() {
   const c = useContent('home_about')
   if (c.hidden) return <section className="iv-about iv-about--offer"><OfferBar /></section>
   return (
-    <section className="iv-about" id="about-us" aria-label="About Infinity Vibes">
+    <section className="iv-about" id="about-us" aria-label={tr('About Infinity Vibes')}>
       <img className="iv-about__photo" src={photo(c.photo)} alt="" />
       <div className="iv-about__text">
         <Headline as="h2" size="l" className="iv-about__mtitle">{c.line1} {c.line2} {c.line3}<span className="iv-dot">.</span></Headline>

@@ -1,3 +1,6 @@
+import { contentPromise } from './content'
+import { isAr, locale, tr, trAll } from './lang'
+
 // Plain PostgREST calls to Supabase, no client lib. Schema: supabase/migrations
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -23,32 +26,34 @@ export const photo = (v) => (/^(https?:)?\/|^data:/.test(v) ? v : `${url}/storag
 
 const toTrip = (t) => ({
   slug: t.slug,
-  name: t.name,
+  name: tr(t.name),
+  search: `${t.name} ${tr(t.name)}`.toLowerCase(), // both languages find it
   tone: t.tone,
   image: t.cover_image ? photo(t.cover_image) : undefined,
   images: t.images.map(photo),
-  description: t.description ?? '',
-  inclusions: t.inclusions,
-  extras: t.extras ?? [],
-  meeting: t.meeting_point,
-  options: t.trip_options.map((o) => ({ length: o.label, departures: o.departures })),
-  packages: t.packages.map((p) => ({ id: p.id, name: p.name, board: p.board, price: p.price_egp })),
+  description: tr(t.description ?? ''),
+  inclusions: trAll(t.inclusions),
+  extras: trAll(t.extras ?? []),
+  meeting: t.meeting_point && tr(t.meeting_point),
+  options: t.trip_options.map((o) => ({ length: tr(o.label), departures: o.departures })),
+  packages: t.packages.map((p) => ({ id: p.id, name: tr(p.name), board: tr(p.board ?? ''), price: p.price_egp })),
 })
 
 // one fetch per page load, shared by every component. A failure stays cached (React's use() needs a stable promise), retry = reload
 let trips
-export const tripsPromise = () => (trips ??= rest(tripQuery).then((rows) => rows.map(toTrip)))
+export const tripsPromise = () => (trips ??= Promise.all([rest(tripQuery), isAr && contentPromise()]).then(([rows]) => rows.map(toTrip)))
 
 // -> reservation id
 export const createReservation = (args) => rest('rpc/create_reservation', { method: 'POST', body: JSON.stringify(args) })
 
 // shared by the nav search and the destinations page
-export const matches = (trip, q) => trip.name.toLowerCase().includes(q.trim().toLowerCase())
+export const matches = (trip, q) => trip.search.includes(q.trim().toLowerCase())
 
-export const egp = (n) => `${n.toLocaleString('en-US')} EGP`
+export const egp = (n) => `${n.toLocaleString('en-US')} ${tr('EGP')}`
 
 // '2026-11-05' -> '5 November' (date only, so no timezone shift)
-export const day = (iso, month = 'long') => new Date(`${iso}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month })
+export const day = (iso, month = 'long') => new Date(`${iso}T00:00`).toLocaleDateString(locale, { day: 'numeric', month })
+export const month = (iso) => new Date(`${iso}T00:00`).toLocaleDateString(locale, { month: 'long' })
 export const nextDeparture = (trip) => trip.options
   .flatMap((o) => o.departures.map((d) => ({ date: d.departs_on, length: o.length })))
   .sort((a, b) => a.date.localeCompare(b.date))[0]

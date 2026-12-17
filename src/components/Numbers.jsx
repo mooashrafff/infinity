@@ -31,8 +31,8 @@ export function CountUp({ to, suffix = '', duration = 1600 }) {
   // the animated number is hidden from screen readers, which get the final value straight away
   return (
     <>
-      <span ref={ref} className="iv-numbers__value" aria-hidden="true">{n.toLocaleString('en')}{suffix}</span>
-      <span className="iv-sr">{to.toLocaleString('en')}{suffix}</span>
+      <span ref={ref} className="iv-numbers__value" dir="ltr" aria-hidden="true">{n.toLocaleString('en')}{suffix}</span>
+      <span className="iv-sr" dir="ltr">{to.toLocaleString('en')}{suffix}</span>
     </>
   )
 }

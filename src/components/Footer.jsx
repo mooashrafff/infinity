@@ -5,13 +5,14 @@ import logo from '../assets/logos/badge-main.png'
 import { links } from '../data/links'
 import { useContent, waLink } from '../lib/content'
 import { NavLink } from './NavLink'
+import { path, tr } from '../lib/lang'
 
 export function Footer() {
   const c = useContent('contact')
   const contact = [
     ...(c.instagram ? [{ label: 'Instagram', href: c.instagram, external: true }] : []),
     { label: 'WhatsApp', href: waLink(c.whatsapp), external: true },
-    { label: 'Partner with us', href: '/marketing#partners' },
+    { label: 'Partner with us', href: path('/marketing#partners') },
   ]
   return (
     <footer className="iv-footer">
@@ -19,24 +20,24 @@ export function Footer() {
         <div className="iv-footer__brand">
           <img src={logo} alt="Infinity Vibes" width="88" height="88" />
           <p className="body">{c.footer}</p>
-          <Button href="/destinations">Book now</Button>
+          <Button href="/destinations">{tr('Book now')}</Button>
         </div>
-        <nav className="iv-footer__col" aria-label="Footer">
-          <span className="caption">Explore</span>
+        <nav className="iv-footer__col" aria-label={tr('Footer')}>
+          <span className="caption">{tr('Explore')}</span>
           <ul>
             {links.map((l) => <li key={l.href}><NavLink {...l} /></li>)}
           </ul>
         </nav>
         <div className="iv-footer__col">
-          <span className="caption">Get in touch</span>
+          <span className="caption">{tr('Get in touch')}</span>
           <ul>
-            {contact.map(({ label, href, external }) => <li key={label}><a href={href} {...(external && { target: '_blank', rel: 'noreferrer' })}>{label}</a></li>)}
+            {contact.map(({ label, href, external }) => <li key={label}><a href={href} {...(external && { target: '_blank', rel: 'noreferrer' })}>{tr(label)}</a></li>)}
           </ul>
         </div>
       </div>
       <div className="iv-footer__bar caption">
         <span>© 2026 Infinity Vibes</span>
-        <span className="iv-footer__legal"><Link to="/terms">Terms &amp; Conditions</Link><Link to="/privacy">Privacy Policy</Link></span>
+        <span className="iv-footer__legal"><Link to="/terms">{tr('Terms & Conditions')}</Link><Link to="/privacy">{tr('Privacy Policy')}</Link></span>
       </div>
     </footer>
   )

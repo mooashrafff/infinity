@@ -2,8 +2,9 @@ import { use, useState } from 'react'
 import { Headline } from './Headline'
 import { Button } from './Button'
 import { Popup } from './Popup'
-import { tripsPromise } from '../lib/api'
+import { egp, tripsPromise } from '../lib/api'
 import { useContent, waLink } from '../lib/content'
+import { locale, tr } from '../lib/lang'
 
 // destination: filled in already on a trip page
 export function CustomTrip({ destination }) {
@@ -34,14 +35,14 @@ function Form({ title, destination }) {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const get = (k) => f.get(k).trim()
-    const date = get('date') && new Date(`${get('date')}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    const date = get('date') && new Date(`${get('date')}T00:00`).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })
     const url = waLink(whatsapp, [
-      'Hi Infinity Vibes! I would like to customize a trip.',
+      tr('Hi Infinity Vibes! I would like to customize a trip.'),
       '',
       ...[
         ['Name', get('name')], ['Phone', get('phone')], ['Destination', get('destination')], ['Date', date], ['Travellers', get('travellers')],
-        ['Budget per person', get('budget') && `${Number(get('budget')).toLocaleString('en-US')} EGP`], ['Special requests', get('requests')],
-      ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
+        ['Budget per person', get('budget') && egp(Number(get('budget')))], ['Special requests', get('requests')],
+      ].filter(([, v]) => v).map(([k, v]) => `${tr(k)}: ${v}`),
     ].join('\n'))
     setLink(url)
     window.open(url, '_blank', 'noopener')
@@ -50,20 +51,20 @@ function Form({ title, destination }) {
   return (
     <form className="iv-partners__form iv-custom__form" onSubmit={onSubmit} onChange={() => setLink(null)}>
       <h2 id="custom-trip-title">{title}</h2>
-      <label>Name<input name="name" required maxLength={120} pattern=".*\S.*" title="Enter your name" autoComplete="name" /></label>
-      <label>Phone<input name="phone" type="tel" required pattern="\+?[0-9 \(\)\-]{7,20}" title="7 to 20 digits, optionally starting with +" autoComplete="tel" /></label>
-      <label>Destination<input name="destination" required maxLength={120} pattern=".*\S.*" title="Where do you want to go?" list="custom-trip-places" defaultValue={destination} /></label>
+      <label>{tr('Name')}<input name="name" required maxLength={120} pattern=".*\S.*" title={tr('Enter your name')} autoComplete="name" /></label>
+      <label>{tr('Phone')}<input name="phone" type="tel" required pattern="\+?[0-9 \(\)\-]{7,20}" title={tr('7 to 20 digits, optionally starting with +')} autoComplete="tel" /></label>
+      <label>{tr('Destination')}<input name="destination" required maxLength={120} pattern=".*\S.*" title={tr('Where do you want to go?')} list="custom-trip-places" defaultValue={destination} /></label>
       <datalist id="custom-trip-places">{trips.map((t) => <option key={t.slug} value={t.name} />)}</datalist>
-      <label>Number of travellers<input name="travellers" type="number" inputMode="numeric" required min="1" max="500" /></label>
-      <label>Preferred date (optional)<input name="date" type="date" min={today} /></label>
-      <label>Budget per person, EGP (optional)<input name="budget" type="number" inputMode="numeric" min="1" /></label>
-      <label className="iv-partners__wide">Special requests (optional)<textarea name="requests" rows="3" maxLength={800} /></label>
+      <label>{tr('Number of travellers')}<input name="travellers" type="number" inputMode="numeric" required min="1" max="500" /></label>
+      <label>{tr('Preferred date (optional)')}<input name="date" type="date" min={today} /></label>
+      <label>{tr('Budget per person, EGP (optional)')}<input name="budget" type="number" inputMode="numeric" min="1" /></label>
+      <label className="iv-partners__wide">{tr('Special requests (optional)')}<textarea name="requests" rows="3" maxLength={800} /></label>
       <div className="iv-partners__send iv-partners__wide">
-        <Button type="submit">Continue on WhatsApp</Button>
+        <Button type="submit">{tr('Continue on WhatsApp')}</Button>
         <p role="status">
           {link
-            ? <>Your message is ready. Press send in WhatsApp to reach us. Didn&apos;t open? <a href={link} target="_blank" rel="noreferrer">Open WhatsApp</a></>
-            : 'We open WhatsApp with your message ready to send. This form does not save your details.'}
+            ? <>{tr("Your message is ready. Press send in WhatsApp to reach us. Didn't open?")} <a href={link} target="_blank" rel="noreferrer">{tr('Open WhatsApp')}</a></>
+            : tr('We open WhatsApp with your message ready to send. This form does not save your details.')}
         </p>
       </div>
     </form>

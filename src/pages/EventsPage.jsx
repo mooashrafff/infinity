@@ -4,6 +4,7 @@ import { EventsSlider } from '../components/EventsSlider'
 import { EventTech } from '../components/EventTech'
 import { ClientStrip } from '../components/ClientStrip'
 import { useContent, waLink } from '../lib/content'
+import { path, tr } from '../lib/lang'
 
 export default function EventsPage() {
   const c = useContent('events_page')
@@ -28,10 +29,10 @@ export default function EventsPage() {
         ))}
         <li className="iv-events__card iv-events__card--cta">
           <h3>{c.cta}</h3>
-          <Button variant="highlight" href={waLink(whatsapp, 'Hi Infinity Vibes! I would like to plan an event with you.')} target="_blank" rel="noreferrer">{c.button}</Button>
+          <Button variant="highlight" href={waLink(whatsapp, tr('Hi Infinity Vibes! I would like to plan an event with you.'))} target="_blank" rel="noreferrer">{c.button}</Button>
         </li>
       </ol>
-      <p className="iv-events__brands body-l">Are you a brand? <a href="/marketing#partners">Sponsor an event or partner with us</a></p>
+      <p className="iv-events__brands body-l">{tr('Are you a brand?')} <a href={path('/marketing#partners')}>{tr('Sponsor an event or partner with us')}</a></p>
     </section>
   )
 }

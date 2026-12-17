@@ -2,6 +2,7 @@ import { Headline } from './Headline'
 import { Button } from './Button'
 import { useContent } from '../lib/content'
 import { Lines } from './Lines'
+import { tr } from '../lib/lang'
 
 // the second card is the featured one
 export function HowItWorks() {
@@ -21,7 +22,7 @@ export function HowItWorks() {
             <div className="iv-how__text">
               <Headline as="h3" size="s" tone={featured ? 'white' : 'ink'}><Lines text={title} /></Headline>
               {featured && <p className="body">{body}</p>}
-              {featured && <Button variant="highlight" href="/destinations">Book by request</Button>}
+              {featured && <Button variant="highlight" href="/destinations">{tr('Book by request')}</Button>}
             </div>
           </li>
         ))}

@@ -5,6 +5,7 @@ import { MarketingServices } from '../components/MarketingServices'
 import { Partners } from '../components/Partners'
 import { Faq } from '../components/Faq'
 import { useContent, waLink } from '../lib/content'
+import { tr } from '../lib/lang'
 
 export default function MarketingPage() {
   const c = useContent('marketing')
@@ -22,8 +23,8 @@ export default function MarketingPage() {
             <h2>{c.reach}</h2>
             <p className="body-l">{c.reach_text}</p>
             <div className="iv-mkt__actions">
-              <Button href={waLink(whatsapp, 'Hi Infinity Vibes! I would like to know more about your marketing services.')} target="_blank" rel="noreferrer">{c.button}</Button>
-              <Button variant="outline" href="#partners">Become a partner</Button>
+              <Button href={waLink(whatsapp, tr('Hi Infinity Vibes! I would like to know more about your marketing services.'))} target="_blank" rel="noreferrer">{c.button}</Button>
+              <Button variant="outline" href="#partners">{tr('Become a partner')}</Button>
             </div>
           </div>
         </div>

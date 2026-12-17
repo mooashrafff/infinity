@@ -1,0 +1,18 @@
+/* Arabic pages only (<html lang="ar" dir="rtl">). Poppins has no Arabic letters; Alexandria is drawn to match it and only fills those in. */
+@font-face { font-family: "Alexandria"; src: url("./fonts/Alexandria-arabic.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+
+html[lang="ar"] { --font-sans: Poppins, "Alexandria", "Segoe UI", system-ui, sans-serif; --font-display: var(--font-sans); }
+html[lang="ar"] * { letter-spacing: 0 !important; } /* Arabic letters are joined: spacing breaks them apart */
+/* Arabic letters go higher and lower than capitals, so headings need more room */
+html[lang="ar"] .iv-headline { line-height: 1.25 !important; }
+html[lang="ar"] :is(h2, h3, summary):not(.iv-headline) { line-height: 1.4; }
+html[lang="ar"] .iv-headline--xl { font-size: clamp(38px, 5.6vw, 72px); }
+html[lang="ar"] .iv-headline--l { font-size: clamp(30px, 4vw, 48px); }
+html[lang="ar"] .iv-headline--m { font-size: 30px; }
+
+/* arrows point the other way */
+[dir="rtl"] :is(.iv-evslider__nav svg, .iv-cta__row svg, .iv-offer__arrow) { display: inline-block; transform: scaleX(-1); }
+[dir="rtl"] .iv-trip__steps li:not(:last-child)::after { transform: rotate(-135deg); }
+[dir="rtl"] :is(.iv-nav__links, .iv-footer__col) a::after { transform-origin: right; }
+[dir="rtl"] input[type="tel"] { text-align: right; }
+@media (max-width: 640px) { html[lang="ar"] .iv-hero__title { font-size: clamp(32px, 10vw, 54px); } }

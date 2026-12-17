@@ -1,6 +1,9 @@
 // What Google and link previews (WhatsApp, Facebook) read for each page. Used by the app and, at build time, by vite.config.js.
 export const SITE = 'https://www.infinityvibes.net'
 
+// the same page in Arabic
+export const arPath = (path) => (path === '/' ? '/ar' : `/ar${path}`)
+
 export const pages = {
   '/': {
     title: 'Infinity Vibes | Group Trips and Events in Egypt',

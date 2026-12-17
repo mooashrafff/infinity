@@ -11,6 +11,7 @@ import { Numbers } from '../components/Numbers'
 import { Gallery } from '../components/Gallery'
 import { Faq } from '../components/Faq'
 import { CtaBanner } from '../components/CtaBanner'
+import { tr } from '../lib/lang'
 
 // where the built-in photos are cropped; photos chosen in the admin are centred
 const crop = { '/imgs/hero.jpeg': '58% 50%', '/imgs/about-sunset.jpg': '50% 70%', '/imgs/about-group.jpg': '50% 60%' }
@@ -37,7 +38,7 @@ export default function AboutPage() {
         src={photo(big.photo)}
         alt=""
         title={big.title}
-        scrollHint="Scroll"
+        scrollHint={tr('Scroll')}
         useWindowScroll
       >
         <Headline as="h2" size="l" tone="white"><Lines text={big.heading} /></Headline>
