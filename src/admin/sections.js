@@ -1,0 +1,123 @@
+// The admin form for every section of src/data/content.js. Adding a field = a default there, a line here, and using it in the component.
+// types: text, area (several lines), lines (one entry per line), number, tel, url, select, photo, photos, list (repeatable group of fields)
+const text = (name, label, extra) => ({ name, label, type: 'text', ...extra })
+const area = (name, label, extra) => ({ name, label, type: 'area', ...extra })
+const must = { required: true }
+const kicker = text('kicker', 'Title, first line')
+const title = text('title', 'Title', must)
+const title2 = text('title', 'Title, second line', must)
+const cards = (one, extra) => ({
+  name: 'items', label: `${one}s`, one, type: 'list',
+  fields: [area('title', 'Title', { required: true, rows: 2 }), area('body', 'Text', must)],
+  ...extra,
+})
+
+const home = [
+  { key: 'hero', label: 'Top photo & title', fields: [
+    area('title', 'Big title', { required: true, rows: 2, hint: 'Each line is a new line on the site' }),
+    area('text', 'Text', must),
+    { name: 'photo', label: 'Photo', type: 'photo', hint: 'Use a wide photo. "Remove" brings back the original one with the cut-out effect.' },
+  ] },
+  { key: 'vision_popup', label: 'Vision pop-up', hide: true, fields: [text('button', 'Button', { required: true, hint: 'Opens once per visit, on the first scroll. Its texts are in About us, Our vision.' })] },
+  { key: 'custom_trip', label: 'Customize your trip', hide: true, fields: [title, area('text', 'Text', { hint: 'Also shown on the destinations and trip pages' }), text('button', 'Button', must)] },
+  { key: 'steps', label: 'How it works', hide: true, fields: [title, area('text', 'Text'), cards('Step', { max: 3, hint: 'The text shows only on the blue card in the middle.' })] },
+  { key: 'home_about', label: 'Unleash the vibes', hide: true, fields: [
+    { name: 'photo', label: 'Photo', type: 'photo', required: true },
+    text('line1', 'Title, line 1', must), text('line2', 'Title, line 2'), text('line3', 'Title, line 3'),
+    area('text1', 'First text'), area('text2', 'Second text'),
+  ] },
+  { key: 'offer', label: 'Offer', fields: [
+    text('big', 'Offer', { hint: 'Example: 20% OFF. Leave it empty when there is no offer.' }),
+    text('small', 'Small text', { hint: 'Example: Till 31 January' }),
+    text('button', 'Button', must),
+  ] },
+  { key: 'events_banner', label: 'Events banner', hide: true, fields: [title, area('text', 'Text'), text('button', 'Button', must)] },
+  { key: 'reviews', label: 'Reviews', hide: true, fields: [kicker, title2, {
+    name: 'items', label: 'Reviews', one: 'Review', type: 'list',
+    hint: 'Use real reviews only, and ask the guest first. The section stays off the site while there are none.',
+    fields: [text('name', 'Guest name', must), text('trip', 'Trip'), area('text', 'What they said', must), { name: 'tone', label: 'Card colour', type: 'select', options: ['blue', 'lime', 'grey'] }],
+  }] },
+]
+
+const events = [
+  { key: 'events', label: 'Events & photos', hide: true, fields: [{
+    name: 'items', label: 'Events', one: 'Event', type: 'list', hint: 'Only the name is required. Empty details are not shown.',
+    fields: [
+      text('name', 'Event name', must), text('client', 'Client'), text('date', 'Date', { hint: 'Example: March 2026' }),
+      text('place', 'Place'), text('guests', 'Guests', { hint: 'Example: 300+' }),
+      { name: 'photos', label: 'Photos', type: 'photos', hint: 'The first one is the cover.' },
+      area('about', 'About the event', { rows: 4 }),
+      { name: 'did', label: 'What we did', type: 'lines', hint: 'One per line, for example: Ushers' },
+    ],
+  }] },
+  { key: 'event_tech', label: 'Ticketing & attendance', hide: true, fields: [
+    text('tag', 'Small label'), kicker, title2, area('text', 'Text'), cards('Card'), text('button', 'Button', must),
+  ] },
+  { key: 'clients', label: 'Client logos', hide: true, fields: [title, {
+    name: 'items', label: 'Clients', one: 'Client', type: 'list',
+    hint: 'Only companies you really worked with. The strip moves from 6 clients up. Without a logo it shows the first letters of the name.',
+    fields: [text('name', 'Company name', must), { name: 'logo', label: 'Logo', type: 'photo' }],
+  }] },
+  { key: 'events_page', label: 'Text & steps', fields: [
+    kicker, title2, area('text', 'Text'), text('how', 'Steps title', must), cards('Step'),
+    text('cta', 'Blue card title', must), text('button', 'Blue card button', must),
+  ] },
+]
+
+const about = [
+  { key: 'about_intro', label: 'Top text & photos', fields: [
+    kicker, title2, area('text', 'Text', { rows: 4 }),
+    { name: 'photos', label: 'Floating photos', type: 'photos', max: 4, hint: 'Up to 4. Phones show the first 3.' },
+  ] },
+  { key: 'about_photo', label: 'Big photo', hide: true, fields: [
+    { name: 'photo', label: 'Photo', type: 'photo', required: true },
+    text('title', 'Title on the photo', must), area('heading', 'Second title', { rows: 2, required: true }), area('text', 'Text'),
+  ] },
+  { key: 'vision', label: 'Our vision', hide: true, fields: [
+    kicker, title2, area('text1', 'First text', { hint: 'The home page pop-up uses these texts too' }),
+    { name: 'items', label: 'Lines', one: 'Line', type: 'list', fields: [text('start', 'Start', must), text('end', 'Bold end', must)] },
+    area('text2', 'Second text'),
+    text('close1', 'Green box, line 1'), text('close2', 'Green box, line 2', must), text('sign', 'Green box, small text'),
+  ] },
+  { key: 'values', label: 'What a trip feels like', hide: true, fields: [title, cards('Card')] },
+  { key: 'numbers', label: 'Numbers', hide: true, fields: [{
+    name: 'items', label: 'Numbers', one: 'Number', type: 'list',
+    fields: [text('label', 'Label', must), { name: 'to', label: 'Number', type: 'number', required: true }, text('suffix', 'After the number', { hint: 'Example: +' })],
+  }] },
+  { key: 'partners', label: 'Partners & brand form', fields: [
+    kicker, title2, cards('Card'), text('form', 'Form title', must),
+    { name: 'interests', label: '"I want to" choices', type: 'lines', required: true, hint: 'One per line' },
+  ] },
+  { key: 'gallery', label: 'Photo gallery', hide: true, fields: [title, { name: 'photos', label: 'Photos', type: 'photos' }] },
+  { key: 'faq', label: 'Questions & answers', hide: true, fields: [kicker, title2, {
+    name: 'items', label: 'Questions', one: 'Question', type: 'list', hint: 'Trip pages show the "Trips" questions only.',
+    fields: [text('q', 'Question', must), { name: 'topic', label: 'Topic', type: 'select', options: ['Trips', 'Events', 'Partners & sponsors'] }, area('a', 'Answer', must)],
+  }] },
+  { key: 'cta', label: 'Next trips banner', hide: true, fields: [title, text('button', 'Button', must)] },
+]
+
+const legal = [['terms', 'Terms & Conditions'], ['privacy', 'Privacy Policy']].map(([key, label]) => ({
+  key, label, page: `/${key}`, fields: [
+    title, text('updated', 'Last updated', must), area('intro', 'Intro', must),
+    { name: 'sections', label: 'Sections', one: 'Section', type: 'list', fields: [
+      text('h', 'Title', must), { name: 'p', label: 'Paragraphs', type: 'lines', rows: 6, required: true, hint: 'Each line is a paragraph' },
+    ] },
+  ],
+}))
+
+const site = [
+  { key: 'contact', label: 'Contact & footer', fields: [
+    { name: 'whatsapp', label: 'WhatsApp number', type: 'tel', required: true, hint: 'With the country code, for example +20 10 1234 5678. Every WhatsApp button uses it.' },
+    { name: 'instagram', label: 'Instagram link', type: 'url' },
+    area('footer', 'Footer text'),
+  ] },
+  ...legal,
+]
+
+// hide: the section can be switched off. The path is where "View on site" goes (page overrides it for one section)
+export const groups = [
+  { name: 'Home page', page: '/', sections: home },
+  { name: 'Events', page: '/events', sections: events },
+  { name: 'About us', page: '/about', sections: about },
+  { name: 'Whole site', page: '/', sections: site },
+]

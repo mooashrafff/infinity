@@ -2,6 +2,7 @@ import { use, useEffect, useRef, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { Headline } from '../components/Headline'
 import { Button } from '../components/Button'
+import { CustomTrip } from '../components/CustomTrip'
 import { Faq } from '../components/Faq'
 import { createReservation, day, tripsPromise } from '../lib/api'
 
@@ -164,7 +165,8 @@ export default function TripPage() {
           )}
         </div>
       </section>
-      <Faq />
+      <CustomTrip destination={trip.name} />
+      <Faq topic="Trips" />
     </>
   )
 }

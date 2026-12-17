@@ -2,22 +2,23 @@ import { Link } from 'react-router-dom'
 import { Button } from './Button'
 import logo from '../assets/logos/badge-main.png'
 
-// ponytail: placeholder social/contact links, replace "#" with the real Instagram and WhatsApp URLs
 import { links } from '../data/links'
+import { useContent, waLink } from '../lib/content'
 import { NavLink } from './NavLink'
-const contact = [
-  { label: 'Instagram', href: '#' },
-  { label: 'WhatsApp', href: '#' },
-  { label: 'Partner with us', href: '/about#partners' },
-]
 
 export function Footer() {
+  const c = useContent('contact')
+  const contact = [
+    ...(c.instagram ? [{ label: 'Instagram', href: c.instagram, external: true }] : []),
+    { label: 'WhatsApp', href: waLink(c.whatsapp), external: true },
+    { label: 'Partner with us', href: '/about#partners' },
+  ]
   return (
     <footer className="iv-footer">
       <div className="iv-footer__main">
         <div className="iv-footer__brand">
           <img src={logo} alt="Infinity Vibes" width="88" height="88" />
-          <p className="body">Group trips out of Cairo. Pick a place, pick a date, book by request.</p>
+          <p className="body">{c.footer}</p>
           <Button href="/destinations">Book now</Button>
         </div>
         <nav className="iv-footer__col" aria-label="Footer">
@@ -29,7 +30,7 @@ export function Footer() {
         <div className="iv-footer__col">
           <span className="caption">Get in touch</span>
           <ul>
-            {contact.map(({ label, href }) => <li key={label}><a href={href}>{label}</a></li>)}
+            {contact.map(({ label, href, external }) => <li key={label}><a href={href} {...(external && { target: '_blank', rel: 'noreferrer' })}>{label}</a></li>)}
           </ul>
         </div>
       </div>

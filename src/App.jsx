@@ -5,6 +5,7 @@ import { Footer } from './components/Footer'
 import Home from './pages/Home'
 import DestinationsPage from './pages/DestinationsPage'
 import AboutPage from './pages/AboutPage'
+import EventsPage from './pages/EventsPage'
 import TripPage from './pages/TripPage'
 import LegalPage from './pages/LegalPage'
 import { Headline } from './components/Headline'
@@ -14,7 +15,7 @@ import { Button } from './components/Button'
 const AdminPage = lazy(() => import('./admin/AdminPage'))
 
 // trip pages set their own title
-const titles = { '/': 'Infinity Vibes | Group trips out of Cairo', '/destinations': 'Destinations', '/about': 'About us', '/terms': 'Terms & Conditions', '/privacy': 'Privacy Policy' }
+const titles = { '/': 'Infinity Vibes | Trips, events and experiences', '/destinations': 'Destinations', '/events': 'Events', '/about': 'About us', '/terms': 'Terms & Conditions', '/privacy': 'Privacy Policy' }
 
 function Notice({ title, text, children }) {
   return (
@@ -56,8 +57,14 @@ function Layout() {
       return
     }
     // the router renders after load, so the browser's own hash scroll misses: do it once the page has laid out
-    const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView(), 50)
-    return () => clearTimeout(t)
+    // sections appear once their content has loaded, so keep looking for a few seconds
+    const stop = Date.now() + 6000
+    const t = setInterval(() => {
+      const el = document.getElementById(hash.slice(1))
+      el?.scrollIntoView()
+      if (el || Date.now() > stop) clearInterval(t)
+    }, 50)
+    return () => clearInterval(t)
   }, [pathname, hash])
   return (
     <>
@@ -67,7 +74,7 @@ function Layout() {
           <Suspense fallback={<p className="iv-loading" role="status">Loading...</p>}><Outlet /></Suspense>
         </ErrorBoundary>
       </main>
-      <Footer />
+      <Suspense fallback={null}><Footer /></Suspense>
     </>
   )
 }
@@ -80,6 +87,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="destinations" element={<DestinationsPage />} />
         <Route path="destinations/:slug" element={<TripPage />} />
+        <Route path="events" element={<EventsPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="terms" element={<LegalPage doc="terms" />} />
         <Route path="privacy" element={<LegalPage doc="privacy" />} />

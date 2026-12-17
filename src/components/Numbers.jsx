@@ -1,11 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-
-// ponytail: PLACEHOLDER figures, replace with the real numbers before launch
-const numbers = [
-  { to: 25, suffix: '+', label: 'Trips run' },
-  { to: 500, suffix: '+', label: 'Happy travellers' },
-  { to: 4, suffix: '', label: 'Destinations' },
-]
+import { useContent } from '../lib/content'
 
 // counts from 0 to `to` once, the first time it scrolls into view
 function CountUp({ to, suffix = '', duration = 1600 }) {
@@ -44,11 +38,13 @@ function CountUp({ to, suffix = '', duration = 1600 }) {
 }
 
 export function Numbers() {
+  const c = useContent('numbers')
+  if (c.hidden || !c.items.length) return null
   return (
     <section className="iv-numbers" id="numbers">
       <ul className="iv-numbers__grid">
-        {numbers.map(({ label, ...n }) => (
-          <li key={label}>
+        {c.items.map(({ label, ...n }, i) => (
+          <li key={i}>
             <CountUp {...n} />
             <span className="caption">{label}</span>
           </li>

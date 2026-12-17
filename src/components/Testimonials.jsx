@@ -1,24 +1,22 @@
 import { Headline } from './Headline'
 import { DatePill } from './DatePill'
+import { useContent } from '../lib/content'
 
-// ponytail: PLACEHOLDER quotes, replace with real ones (and written permission) before launch
-const quotes = [
-  { text: 'Placeholder quote: a short line about the trip, the group and the sea.', name: 'Guest Name', trip: 'Dahab', tone: 'blue' },
-  { text: 'Placeholder quote: a short line about how easy it was to book by request.', name: 'Guest Name', trip: 'Fayoum', tone: 'lime' },
-  { text: 'Placeholder quote: a short line about the vibes and the people.', name: 'Guest Name', trip: 'Ain El Sokhna', tone: 'grey' },
-]
+// shown only once there are reviews
 
 export function Testimonials() {
+  const c = useContent('reviews')
+  if (c.hidden || !c.items.length) return null
   return (
     <section className="iv-quotes" id="testimonials">
-      <Headline as="h2" size="l" kicker="Real vibes">Travellers say<span className="iv-dot">.</span></Headline>
+      <Headline as="h2" size="l" kicker={c.kicker}>{c.title}<span className="iv-dot">.</span></Headline>
       <div className="iv-quotes__grid">
-        {quotes.map(({ text, name, trip, tone }, i) => (
+        {c.items.map(({ text, name, trip, tone }, i) => (
           <figure key={i} className={`iv-quotes__card iv-quotes__card--${tone}`}>
             <blockquote className="body-l">{text}</blockquote>
             <figcaption>
               <strong>{name}</strong>
-              <DatePill tone={tone === 'blue' ? 'lime' : 'blue'}>{trip}</DatePill>
+              {trip && <DatePill tone={tone === 'blue' ? 'lime' : 'blue'}>{trip}</DatePill>}
             </figcaption>
           </figure>
         ))}

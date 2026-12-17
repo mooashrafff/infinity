@@ -51,7 +51,20 @@ can write. Add an admin:
 Turn off public sign-ups (Authentication → Sign In / Providers → "Allow new users to sign up") so nobody else can
 create accounts; non-admin accounts can't do anything, but there's no reason to allow them.
 
+### Website content
+
+The **Events** and **Website** tabs edit every section: texts, photos, events, clients, reviews, FAQ, contact details and legal pages.
+Each section is one JSON row in `public.page_content` (public read, admin write). A section without a row shows its built-in
+content from `src/data/content.js`, which is also the fallback if the database can't be reached. Forms are described in
+`src/admin/sections.js`. Photos are resized to max 1600 px in the browser and stored in the `trips` bucket under `site/`.
+
 ## Deploy
 
-`vercel.json` adds the SPA fallback, security headers (incl. CSP allowing `*.supabase.co`) and long caching for hashed assets.
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the host's environment, then `npm run build`.
+Needs Node 22.12 or newer (`.node-version` sets it on Cloudflare). On any host, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
+in the build environment.
+
+**Cloudflare Pages:** connect this repo, production branch `main`, build command `npm run build`, output folder `dist`.
+`public/_headers` holds the security headers (incl. CSP allowing `*.supabase.co`) and caching. With no `404.html`, Pages serves
+`index.html` for every route, which the router needs.
+
+**Vercel:** `vercel.json` does the same there.

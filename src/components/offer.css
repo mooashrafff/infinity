@@ -6,3 +6,5 @@
 .iv-offer__cta:hover { background: var(--black); color: var(--white); }
 .iv-offer__cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 640px) { .iv-offer { grid-template-columns: 1fr; } .iv-offer__deal { padding: var(--space-6); } }
+.iv-offer__cta:only-child { grid-column: 1 / -1; }
+.iv-about--offer { grid-template-columns: 1fr; }

@@ -2,7 +2,7 @@
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY
 
-async function rest(path, init = {}) {
+export async function rest(path, init = {}) {
   if (!url || !key) throw new Error('The site is not connected to its database yet.')
   const res = await fetch(`${url}/rest/v1/${path}`, {
     ...init,

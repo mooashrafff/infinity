@@ -13,17 +13,21 @@ import './components/quotes.css'
 import './components/footer.css'
 import './components/partners.css'
 import './components/abouthero.css'
-import './components/story.css'
+import './components/vision.css'
 import './components/values.css'
 import './components/faq.css'
 import './components/trip.css'
 import './components/numbers.css'
 import './components/gallery.css'
 import './components/cta.css'
+import './components/events.css'
+import './components/custom.css'
 import './index.css'
 import App from './App.jsx'
 import { tripsPromise } from './lib/api'
+import { contentPromise } from './lib/content'
 
+contentPromise()
 tripsPromise().catch(() => {}) // start loading trips before React renders; pages show the error themselves
 // the browser restores the old scroll offset on reload before trips have loaded, landing mid-page: Layout owns scrolling instead
 history.scrollRestoration = 'manual'

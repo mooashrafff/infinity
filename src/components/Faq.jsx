@@ -1,26 +1,25 @@
 import { Headline } from './Headline'
+import { useContent } from '../lib/content'
 
-// ponytail: PLACEHOLDER questions, replace with the real ones
-const faqs = [
-  { q: 'What is included in the trip price?', a: 'Transport from Cairo, accommodation, a trip leader and the planned activities. Meals and extras are listed on each trip page.' },
-  { q: 'Can I join solo?', a: 'Absolutely. Most of our travellers come alone and leave with new friends.' },
-  { q: 'How big are the groups?', a: 'Usually 10 to 25 people, small enough to feel close and big enough to be fun.' },
-  { q: 'What is the cancellation policy?', a: 'Free cancellation up to 7 days before departure. After that, ask us and we will find a fair solution.' },
-  { q: 'How do I book and pay?', a: 'Pick a trip, send us a message and we confirm your spot. A small deposit secures it.' },
-]
-
-export function Faq() {
+// topic: show one group only, e.g. "Trips" on a trip page
+export function Faq({ topic }) {
+  const c = useContent('faq')
+  const items = topic ? c.items.filter((x) => x.topic === topic) : c.items
+  if (c.hidden || !items.length) return null
   return (
     <section className="iv-faq" id="faq">
-      <Headline as="h2" size="l" className="iv-light" kicker="Questions?">Answered<span className="iv-dot">.</span></Headline>
-      <div className="iv-faq__list">
-        {faqs.map(({ q, a }) => (
-          <details key={q} className="iv-faq__item">
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </div>
+      <Headline as="h2" size="l" className="iv-light" kicker={c.kicker}>{c.title}<span className="iv-dot">.</span></Headline>
+      {[...new Set(items.map((x) => x.topic))].map((t) => (
+        <div key={t} className="iv-faq__list">
+          {!topic && <h3 className="iv-faq__topic">{t}</h3>}
+          {items.filter((x) => x.topic === t).map(({ q, a }, i) => (
+            <details key={i} className="iv-faq__item">
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      ))}
     </section>
   )
 }

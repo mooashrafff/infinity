@@ -1,13 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { createClient } from '@supabase/supabase-js'
 import { Button } from '../components/Button'
 import { day, photo } from '../lib/api'
+import { Content } from './ContentEditor'
+import { db, photoTypes, q, removePhotos, uploadPhoto } from './db'
 import './admin.css'
-
-// Admin only. The public site talks to PostgREST with plain fetch; here supabase-js handles the login session,
-// token refresh and photo uploads. Access is enforced by RLS (public.is_admin()), not by this page.
-const db = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
 
 const statuses = [
   ['new', 'New'], ['confirmed', 'Confirmed'], ['deposit_paid', '50% paid'], ['paid', 'Paid in full'], ['cancelled', 'Cancelled'],
@@ -16,20 +13,13 @@ const statusLabel = Object.fromEntries(statuses)
 const tones = ['blue', 'lime', 'grey']
 const egp = (n) => (n == null ? 'On request' : `${n.toLocaleString('en-US')} EGP`)
 const slugify = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const isBucketPath = (v) => v && !/^(https?:)?\/|^data:/.test(v)
-
-// supabase-js returns { data, error }; throw so callers can use try/catch
-async function q(promise) {
-  const { data, error } = await promise
-  if (error) throw error
-  return data
-}
 
 export default function AdminPage() {
   const [session, setSession] = useState(undefined) // undefined = still checking
   const [isAdmin, setIsAdmin] = useState(null)
   const [tab, setTab] = useState('reservations')
   const [flash, setFlash] = useState(null) // { text, error }
+  const dirty = useRef(false) // unsaved changes in the content editor
   const userId = session?.user.id
 
   useEffect(() => {
@@ -83,8 +73,8 @@ export default function AdminPage() {
       <header className="ad__top">
         <Link to="/" className="ad__brand">Infinity Vibes <span>admin</span></Link>
         <nav className="ad__tabs" aria-label="Admin sections">
-          {[['reservations', 'Reservations'], ['trips', 'Trips']].map(([k, label]) => (
-            <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}>{label}</button>
+          {[['reservations', 'Reservations'], ['trips', 'Trips'], ['events', 'Events'], ['website', 'Website']].map(([k, label]) => (
+            <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => { if (!dirty.current || confirm('Leave without saving your changes?')) setTab(k) }}>{label}</button>
           ))}
         </nav>
         <span className="ad__who">{session.user.email}</span>
@@ -92,7 +82,10 @@ export default function AdminPage() {
       </header>
       {flash && <p className={`ad__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
       <main className="ad__main">
-        {tab === 'reservations' ? <Reservations act={act} /> : <Trips act={act} />}
+        {tab === 'reservations' && <Reservations act={act} />}
+        {tab === 'trips' && <Trips act={act} />}
+        {tab === 'events' && <Content key="events" act={act} dirty={dirty} only="Events" />}
+        {tab === 'website' && <Content key="website" act={act} dirty={dirty} except="Events" />}
       </main>
     </div>
   )
@@ -267,17 +260,12 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
   const insert = (table, row, label) => act(async () => { await q(db.from(table).insert(row)); await reload() }, label)
   const del = (table, id, what) => confirm(`Delete ${what}?`) && act(async () => { await q(db.from(table).delete().eq('id', id)); await reload() }, `Deleted ${what}`)
 
-  async function upload(file) {
-    const path = `${trip.slug}/${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`
-    await q(db.storage.from('trips').upload(path, file, { cacheControl: '31536000', upsert: false }))
-    return path
-  }
-  const removeFile = (path) => isBucketPath(path) && db.storage.from('trips').remove([path]) // best effort, the DB row is what matters
+  const upload = (file) => uploadPhoto(trip.slug, file)
 
   const setCover = (file) => file && act(async () => {
     const path = await upload(file)
     await q(db.from('trips').update({ cover_image: path }).eq('id', trip.id))
-    removeFile(trip.cover_image)
+    removePhotos([trip.cover_image])
     await reload()
   }, 'Cover photo updated')
   const addPhotos = (files) => files.length && act(async () => {
@@ -288,15 +276,14 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
   }, `${files.length} photo(s) added`)
   const removePhoto = (path) => confirm('Remove this photo?') && act(async () => {
     await q(db.from('trips').update({ images: trip.images.filter((p) => p !== path) }).eq('id', trip.id))
-    removeFile(path)
+    removePhotos([path])
     await reload()
   }, 'Photo removed')
   const movePhoto = (i) => saveTrip({ images: [trip.images[i], ...trip.images.filter((_, j) => j !== i)] })
 
   const deleteTrip = () => confirm(`Delete ${trip.name} with all its dates and packages? Trips with bookings can't be deleted, hide them instead.`) && act(async () => {
     await q(db.from('trips').delete().eq('id', trip.id))
-    const files = [trip.cover_image, ...trip.images].filter(isBucketPath)
-    if (files.length) db.storage.from('trips').remove(files) // only after the row is gone, so a refused delete keeps its photos
+    removePhotos([trip.cover_image, ...trip.images]) // only after the row is gone, so a refused delete keeps its photos
     onDeleted()
     await reload()
   }, `${trip.name} deleted`)
@@ -330,11 +317,11 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
       </fieldset>
 
       <fieldset>
-        <legend>Photos <small>webp/jpg/png, max 2 MB each</small></legend>
+        <legend>Photos <small>jpg, png or webp, made smaller automatically</small></legend>
         <div className="ad-photos">
           <figure>
             {trip.cover_image ? <img src={photo(trip.cover_image)} alt="" /> : <div className="ad-photos__empty">No cover</div>}
-            <figcaption>Card cover <label className="ad__file">Replace<input type="file" accept="image/webp,image/jpeg,image/png,image/avif" onChange={(e) => { setCover(e.target.files[0]); e.target.value = '' }} /></label></figcaption>
+            <figcaption>Card cover <label className="ad__file">Replace<input type="file" accept={photoTypes} onChange={(e) => { setCover(e.target.files[0]); e.target.value = '' }} /></label></figcaption>
           </figure>
           {trip.images.map((p, i) => (
             <figure key={p}>
@@ -345,7 +332,7 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
               </figcaption>
             </figure>
           ))}
-          <label className="ad-photos__add">+ Add trip page photos<input type="file" multiple accept="image/webp,image/jpeg,image/png,image/avif" onChange={(e) => { addPhotos([...e.target.files]); e.target.value = '' }} /></label>
+          <label className="ad-photos__add">+ Add trip page photos<input type="file" multiple accept={photoTypes} onChange={(e) => { addPhotos([...e.target.files]); e.target.value = '' }} /></label>
         </div>
       </fieldset>
 

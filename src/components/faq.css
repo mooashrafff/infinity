@@ -13,3 +13,4 @@
 .iv-faq__item[open] summary::after { transform: rotate(45deg); }
 .iv-faq__item p { margin: 0; padding: 0 var(--space-6) var(--space-6); font: 400 16px/26px var(--font-sans); color: var(--ink-muted); }
 @media (max-width: 800px) { .iv-faq { padding: var(--space-8) var(--space-4) var(--space-12); } .iv-faq__item summary { padding: var(--space-4); } .iv-faq__item p { padding: 0 var(--space-4) var(--space-4); } }
+.iv-faq__topic { margin: 0; font: 800 22px/1.2 var(--font-display); text-transform: uppercase; }

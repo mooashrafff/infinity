@@ -14,3 +14,16 @@
 .iv-partners__card--black { background: var(--black); color: var(--white); }
 .iv-partners__card--black .iv-partners__icon { background: var(--lime); color: var(--black); }
 @media (max-width: 800px) { .iv-partners { padding: var(--space-8) var(--space-4) var(--space-12); } .iv-partners__grid { grid-template-columns: 1fr; } .iv-partners__card { min-height: 240px; padding: var(--space-6); } }
+
+/* brand form: opens WhatsApp, nothing is stored */
+.iv-partners__form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-6); width: 100%; max-width: 1100px; padding: var(--space-8); border: 2px solid var(--light-grey); border-radius: var(--radius-lg); }
+.iv-partners__form h3 { margin: 0; font: 800 clamp(22px, 2.4vw, 28px)/1.1 var(--font-display); text-transform: uppercase; }
+.iv-partners__form h3, .iv-partners__wide { grid-column: 1 / -1; }
+.iv-partners__form label { display: grid; align-content: start; gap: var(--space-2); font: 600 14px var(--font-sans); }
+.iv-partners__form :is(input, select, textarea) { width: 100%; padding: var(--space-3) var(--space-4); border: 2px solid transparent; border-radius: var(--radius-md); background: var(--light-grey); color: var(--black); font: 400 16px var(--font-sans); transition: border-color .2s; }
+.iv-partners__form :is(input, select, textarea):focus-visible { outline: 0; border-color: var(--blue); }
+.iv-partners__send { display: flex; align-items: center; gap: var(--space-4); }
+.iv-partners__send .iv-btn { flex: none; }
+.iv-partners__send p { margin: 0; color: var(--ink-muted); font: 400 14px/22px var(--font-sans); }
+.iv-partners__send a { color: var(--blue); font-weight: 600; }
+@media (max-width: 800px) { .iv-partners__form { grid-template-columns: 1fr; padding: var(--space-6); } .iv-partners__send { flex-direction: column; align-items: flex-start; } }
