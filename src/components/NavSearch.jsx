@@ -45,7 +45,7 @@ export function NavSearch({ className, inputClassName, onDone }) {
     >
       <input
         className={inputClassName} name="q" type="search" value={q} onChange={(e) => { setQ(e.target.value); setOpen(true) }}
-        placeholder="Search for a place, city, or destination..." aria-label="Search destinations" enterKeyHint="search"
+        placeholder="Search for a destination..." aria-label="Search destinations" enterKeyHint="search"
         autoComplete="off" aria-controls={show ? id : undefined} aria-expanded={show}
       />
       {show && (
