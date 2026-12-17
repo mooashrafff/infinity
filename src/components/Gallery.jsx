@@ -2,7 +2,14 @@ import { Headline } from './Headline'
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
 
-const shapes = ['tall', 'wide', 'tall', '', ''] // repeats every five photos
+// tall, wide, tall, with two small ones under the wide one; repeats every five photos.
+// When the small ones are missing, the last wide one (or the only small one) grows so there is no gap.
+const shape = (i, total) => {
+  const left = total - i
+  if (i % 5 === 1) return left <= 2 ? 'big' : 'wide'
+  if (i % 5 === 3) return left === 1 ? 'wide' : 'small'
+  return i % 5 === 4 ? 'small' : 'tall'
+}
 
 export function Gallery() {
   const c = useContent('gallery')
@@ -11,10 +18,7 @@ export function Gallery() {
     <section className="iv-gallery" id="gallery">
       <Headline as="h2" size="l" className="iv-light">{c.title}<span className="iv-dot">.</span></Headline>
       <div className="iv-gallery__grid">
-        {c.photos.map((p, i) => {
-          const shape = shapes[i % shapes.length]
-          return <img key={i} className={`iv-gallery__tile ${shape ? `iv-gallery__tile--${shape}` : ''}`} src={photo(p)} alt="" loading="lazy" />
-        })}
+        {c.photos.map((p, i) => <img key={i} className={`iv-gallery__tile iv-gallery__tile--${shape(i, c.photos.length)}`} src={photo(p)} alt="" loading="lazy" />)}
       </div>
     </section>
   )

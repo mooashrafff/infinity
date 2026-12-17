@@ -21,11 +21,6 @@ const home = [
   { key: 'vision_popup', label: 'Vision pop-up', hide: true, fields: [text('button', 'Button', { required: true, hint: 'Opens on the first scroll of the home page. Its texts are in About us, Our vision.' })] },
   { key: 'custom_trip', label: 'Customize your trip', hide: true, fields: [title, area('text', 'Text', { hint: 'Also shown on the destinations and trip pages' }), text('button', 'Button', must)] },
   { key: 'steps', label: 'How it works', hide: true, fields: [title, area('text', 'Text'), cards('Step', { max: 3, hint: 'The text shows only on the blue card in the middle.' })] },
-  { key: 'home_about', label: 'Unleash the vibes', hide: true, fields: [
-    { name: 'photo', label: 'Photo', type: 'photo', required: true },
-    text('line1', 'Title, line 1', must), text('line2', 'Title, line 2'), text('line3', 'Title, line 3'),
-    area('text1', 'First text'), area('text2', 'Second text'),
-  ] },
   { key: 'offer', label: 'Offer', fields: [
     text('big', 'Offer', { hint: 'Example: 20% OFF. Leave it empty when there is no offer.' }),
     text('small', 'Small text', { hint: 'Example: Till 31 January' }),
@@ -91,7 +86,7 @@ const about = [
     name: 'items', label: 'Numbers', one: 'Number', type: 'list',
     fields: [text('label', 'Label', must), { name: 'to', label: 'Number', type: 'number', required: true }, text('suffix', 'After the number', { hint: 'Example: +' })],
   }] },
-  { key: 'gallery', label: 'Photo gallery', hide: true, fields: [title, { name: 'photos', label: 'Photos', type: 'photos' }] },
+  { key: 'gallery', label: 'Moments from the road', hide: true, fields: [{ ...title, hint: 'Also shown on the home page' }, { name: 'photos', label: 'Photos', type: 'photos' }] },
   { key: 'faq', label: 'Questions & answers', hide: true, fields: [kicker, title2, {
     name: 'items', label: 'Questions', one: 'Question', type: 'list', hint: 'Trip pages show the "Trips" questions only.',
     fields: [text('q', 'Question', must), { name: 'topic', label: 'Topic', type: 'select', options: ['Trips', 'Events', 'Partners & sponsors'] }, area('a', 'Answer', must)],

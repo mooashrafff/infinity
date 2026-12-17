@@ -31,12 +31,6 @@ export const defaults = {
       { title: 'Pay & start\nthe journey', body: 'Pay to lock your seat, meet the group in Cairo and go.' },
     ],
   },
-  home_about: {
-    photo: '/imgs/about-group.jpg',
-    line1: 'Unleash', line2: 'The vibes with', line3: 'Infinity',
-    text1: 'Group trips out of Cairo, planned by people who love the road and the sea.',
-    text2: 'Pick a place, pick a date, book by request. Message us and we confirm your seats.',
-  },
   offer: { big: '', small: '', button: 'Book a trip now' },
   events_banner: {
     title: 'We do events too',
@@ -147,7 +141,7 @@ export const defaults = {
   /* about */
   gallery: {
     title: 'Moments from the road',
-    photos: ['/imgs/about-group.jpg', '/imgs/gallery-snorkel-wide.jpg', '/imgs/about-sunset.jpg', '/imgs/gallery-snorkel-tall.jpg', '/imgs/about-group.jpg'],
+    photos: ['/imgs/gallery-snorkel-tall.jpg', '/imgs/about-group.jpg', '/imgs/about-sunset.jpg'],
   },
   faq: {
     kicker: 'Questions?', title: 'Answered',
