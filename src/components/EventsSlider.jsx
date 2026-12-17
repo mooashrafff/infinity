@@ -44,7 +44,7 @@ export function EventsSlider() {
         {events.map((e, i) => (
           <li key={i}>
             <button type="button" className="iv-evslider__card" aria-haspopup="dialog" onClick={() => setEvent(e)}>
-              {e.photos[0] && <img src={photo(e.photos[0])} alt="" />}
+              {(e.cover || e.photos[0]) && <img src={photo(e.cover || e.photos[0])} alt="" />}
               <span className="iv-evslider__label"><b>{e.name}</b><small>{tr('View details')}</small></span>
             </button>
           </li>
@@ -61,7 +61,7 @@ export function EventsSlider() {
   )
 }
 
-function EventDialog({ event, onClose }) {
+export function EventDialog({ event, onClose }) {
   const { name, client, date, place, guests, photos, about, did } = event
   const facts = [['Client', client], ['Date', date], ['Place', place], ['Guests', guests]].filter(([, v]) => v)
   return (

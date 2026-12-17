@@ -354,7 +354,7 @@ function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
       </fieldset>
 
       <fieldset>
-        <legend>Photos <small>card cover 1200 x 1000, trip page photos 1200 x 1500. Visitors can swipe through all trip page photos</small></legend>
+        <legend>Photos <small>the card cover is the only photo on the cards, at home and on the Trips page, best 1600 x 1200. Trip page photos 1200 x 1500. Visitors can swipe through all trip page photos</small></legend>
         <div className="mgr-photos">
           <figure>
             {trip.cover_image ? <img src={photo(trip.cover_image)} alt="" /> : <div className="mgr-photos__empty">No cover</div>}

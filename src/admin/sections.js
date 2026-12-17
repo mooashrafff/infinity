@@ -13,20 +13,35 @@ const cards = (one, extra) => ({
 })
 
 const home = [
-  { key: 'hero', label: 'Top photo & title', fields: [
-    area('title', 'Big title', { required: true, rows: 2, hint: 'Each line is a new line on the site' }),
-    area('text', 'Text', must),
-    { name: 'photo', label: 'Photo', type: 'photo', hint: 'Use a wide photo. "Remove" brings back the original one with the cut-out effect.' },
+  { key: 'hero', label: 'Top title & photo', fields: [
+    area('title', 'Big title', { required: true, rows: 2, hint: 'The last line is green' }),
+    area('text', 'Text', must), text('button', 'Button (opens Our Journey)', must),
+    { name: 'photo', label: 'Photo', type: 'photo', hint: 'Use a wide photo. "Remove" brings back the team picture.' },
   ] },
-  { key: 'vision_popup', label: 'Vision pop-up', hide: true, fields: [text('button', 'Button', { required: true, hint: 'Opens on the first scroll of the home page. Its texts are in About us, Our vision.' })] },
-  { key: 'custom_trip', label: 'Customize your trip', hide: true, fields: [title, area('text', 'Text', { hint: 'Also shown on the trips pages' }), text('button', 'Button', must)] },
-  { key: 'steps', label: 'How it works', hide: true, fields: [title, area('text', 'Text'), cards('Step', { max: 3, hint: 'The text shows only on the blue card in the middle.' })] },
+  { key: 'home_who', label: 'Who we are', hide: true, fields: [kicker, title2, area('text', 'Text', must), {
+    name: 'items', label: 'Boxes', one: 'Box', type: 'list', max: 2, hint: 'The first opens the trips, the second opens Partners.',
+    fields: [text('title', 'Title', must), area('body', 'Text', must), text('button', 'Link text', must)],
+  }] },
+  { key: 'home_services', label: 'What we do', hide: true, fields: [kicker, title2, {
+    name: 'items', label: 'Services', one: 'Service', type: 'list', max: 3, hint: 'In this order they open Trips, Events and Marketing Services.',
+    fields: [
+      { name: 'photo', label: 'Photo', type: 'photo', hint: 'Without a photo, marketing shows the cut-out people and gifts from your events.' },
+      text('title', 'Title', must), area('body', 'Text', must), { name: 'points', label: 'Examples', type: 'lines', hint: 'One per line' }, text('button', 'Link text', must),
+    ],
+  }] },
+  { key: 'home_work', label: 'Our work', hide: true, fields: [kicker, title2,
+    text('feature', 'First event: title', { hint: 'All events of the Events tab and all trips of the Trips tab show here by themselves. This title and text are only for the first event; empty = its own name and text.' }), area('text', 'First event: text'),
+    { name: 'items', label: 'Past trips', one: 'Trip', type: 'list', hint: 'Trips you already did and no longer sell.', fields: [text('title', 'Title', must), area('body', 'Text'), { name: 'photos', label: 'Photos', type: 'photos', max: 1, hint: 'The cover of the card.' }] },
+  ] },
+  { key: 'home_community', label: 'Our community', hide: true, fields: [kicker, title2, area('text', 'Text'), { name: 'items', label: 'Who is in it', type: 'lines', hint: 'One per line' }] },
+  { key: 'home_cta', label: 'Last call', hide: true, fields: [area('title', 'Title', { required: true, rows: 2 }), area('text', 'Text'), text('button', 'Button', must)] },
+  { key: 'custom_trip', label: 'Customize your trip', hide: true, page: '/trips', fields: [title, area('text', 'Text', { hint: 'Shown on the trips pages' }), text('button', 'Button', must)] },
+  { key: 'steps', label: 'How it works', hide: true, page: '/trips', fields: [title, area('text', 'Text'), cards('Step', { max: 3, hint: 'The text shows only on the blue card in the middle.' })] },
   { key: 'offer', label: 'Offer', fields: [
     text('big', 'Offer', { hint: 'Example: 20% OFF. Leave it empty when there is no offer.' }),
     text('small', 'Small text', { hint: 'Example: Till 31 January' }),
     text('button', 'Button', must),
   ] },
-  { key: 'events_banner', label: 'Events banner', hide: true, fields: [title, area('text', 'Text'), text('button', 'Button', must)] },
   { key: 'reviews', label: 'Reviews', hide: true, fields: [kicker, title2, {
     name: 'items', label: 'Reviews', one: 'Review', type: 'list',
     hint: 'Use real reviews only, and ask the guest first. The section stays off the site while there are none.',
@@ -40,7 +55,8 @@ const events = [
     fields: [
       text('name', 'Event name', must), text('client', 'Client'), text('date', 'Date', { hint: 'Example: March 2026' }),
       text('place', 'Place'), text('guests', 'Guests', { hint: 'Example: 300+' }),
-      { name: 'photos', label: 'Photos', type: 'photos', hint: 'The first one is the cover.' },
+      { name: 'cover', label: 'Cover photo', type: 'photo', hint: 'The only photo people see on the card, at home and on the Events page. Best 1600 x 1200. Empty = the first photo below.' },
+      { name: 'photos', label: 'Photos inside', type: 'photos', hint: 'They show when someone opens the event.' },
       area('about', 'About the event', { rows: 4 }),
       { name: 'did', label: 'What we did', type: 'lines', hint: 'One per line, for example: Ushers' },
     ],
@@ -56,6 +72,18 @@ const events = [
   { key: 'events_page', label: 'Text & steps', fields: [
     kicker, title2, area('text', 'Text'), text('how', 'Steps title', must), cards('Step'),
     text('cta', 'Blue card title', must), text('button', 'Blue card button', must),
+  ] },
+]
+
+const journey = [
+  { key: 'journey', label: 'Our Journey', page: '/our-journey', fields: [kicker, text('title', 'Big title', must), area('text', 'Text', must), text('button', 'Button', must), text('start', 'Small text on the first sign'),
+    { name: 'stops', label: 'Stops of the bus', one: 'Stop', type: 'list', hint: 'In the order of the road.', fields: [
+      text('name', 'Name on the sign', must), { name: 'scene', label: 'Drawing', type: 'select', options: ['station', 'dahab', 'nuweiba', 'siwa', 'sokhna', 'alexandria', 'fayoum', 'white', 'cairo', 'city'] },
+      text('title', 'Title', must), area('text', 'Text', must), { name: 'photos', label: 'Photos', type: 'photos', max: 2, hint: 'Up to 2 real photos of this place.' },
+    ] },
+    text('now_title', '2026: title', must), text('now_lead', '2026: second line'), area('now_text', '2026: text', must), text('now_sign', '2026: text on the sign'),
+    { name: 'pillars', label: '2026: the three services', one: 'Service', type: 'list', max: 3, hint: 'They open Trips, Events and Marketing Services.', fields: [text('title', 'Title', must), area('body', 'Text', must), { name: 'photo', label: 'Photo', type: 'photo', hint: 'Without a photo, marketing shows the cut-out people and gifts from your events.' }] },
+    text('end_title', 'Last part: title', must), text('end_text', 'Last part: text'), text('end_button', 'Last part: button', must),
   ] },
 ]
 
@@ -86,7 +114,7 @@ const about = [
     name: 'items', label: 'Numbers', one: 'Number', type: 'list',
     fields: [text('label', 'Label', must), { name: 'to', label: 'Number', type: 'number', required: true }, text('suffix', 'After the number', { hint: 'Example: +' })],
   }] },
-  { key: 'gallery', label: 'Moments from the road', hide: true, fields: [{ ...title, hint: 'Also shown on the home page' }, { name: 'photos', label: 'Photos', type: 'photos', hint: 'The home page ring adds your trip photos after these.' }] },
+  { key: 'gallery', label: 'Moments from the road', hide: true, fields: [title, { name: 'photos', label: 'Photos', type: 'photos', hint: 'The home page ring adds your trip photos after these.' }] },
   { key: 'faq', label: 'Questions & answers', hide: true, fields: [kicker, title2, {
     name: 'items', label: 'Questions', one: 'Question', type: 'list', hint: 'Trip pages show the "Trips" questions only.',
     fields: [text('q', 'Question', must), { name: 'topic', label: 'Topic', type: 'select', options: ['Trips', 'Events', 'Partners & sponsors'] }, area('a', 'Answer', must)],
@@ -99,6 +127,10 @@ const marketing = [
     kicker, title2, area('text', 'Text'),
     { name: 'number', label: 'Number of student marketers', type: 'number', required: true, hint: 'The site adds the +' },
     text('reach', 'Title next to the number', must), area('reach_text', 'Text next to the number'), text('button', 'Button', must),
+  ] },
+  { key: 'marketing_proof', label: 'Photos of brands', hide: true, fields: [
+    kicker, title2, area('text', 'Text'),
+    { name: 'items', label: 'Photos', one: 'Photo', type: 'list', hint: '4 photos look best.', fields: [text('title', 'Text under the photo', must), { name: 'photo', label: 'Photo', type: 'photo', hint: 'Standing photos look best.' }] },
   ] },
   { key: 'marketing_services', label: 'What we do', hide: true, page: '/marketing#services', fields: [
     kicker, title2, area('text', 'Text'), text('old_label', 'Label for the traditional way', must), text('our_label', 'Label for our way', must),
@@ -141,5 +173,6 @@ export const groups = [
   { name: 'Events', page: '/events', sections: events },
   { name: 'Marketing & partners', page: '/marketing', sections: marketing },
   { name: 'About us', page: '/about', sections: about },
+  { name: 'Our Journey', page: '/our-journey', sections: journey },
   { name: 'Whole site', page: '/', sections: site },
 ]

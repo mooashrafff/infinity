@@ -10,6 +10,7 @@ import MarketingPage from './pages/MarketingPage'
 import PartnersPage from './pages/PartnersPage'
 import TripPage from './pages/TripPage'
 import LegalPage from './pages/LegalPage'
+import JourneyPage from './pages/JourneyPage'
 import ContactPage from './pages/ContactPage'
 import { Headline } from './components/Headline'
 import { Button } from './components/Button'
@@ -105,6 +106,7 @@ export default function App() {
         <Route path="marketing" element={<MarketingPage />} />
         <Route path="partners" element={<PartnersPage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="our-journey" element={<JourneyPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="terms" element={<LegalPage doc="terms" />} />
         <Route path="privacy" element={<LegalPage doc="privacy" />} />

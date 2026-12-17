@@ -17,18 +17,18 @@ function Group({ list, hidden }) {
   )
 }
 
-// Two identical groups slide left by one group width, so the loop has no visible jump. Under 6 clients it stays still.
+// One line that never ends: the same group again and again, sliding left by one group width.
+// Enough copies to fill a 2600px screen, a client is at least 136px wide.
 export function ClientStrip() {
   const { title, items, hidden } = useContent('clients')
   const clients = items.length ? items : sampleClients
   if (hidden || !clients.length) return null
-  const moving = clients.length >= 6
+  const copies = Math.ceil(2600 / (clients.length * 136)) + 1
   return (
     <section className="iv-clients" aria-labelledby="clients-title">
       <h2 id="clients-title" className="caption">{title}</h2>
-      <div className={`iv-clients__row${moving ? ' iv-clients__row--moving' : ''}`} style={{ '--clients-time': `${clients.length * 4}s` }}>
-        <Group list={clients} />
-        {moving && <><Group list={clients} hidden /><Group list={clients} hidden /></>}
+      <div className="iv-clients__row" style={{ '--clients-time': `${clients.length * 4}s`, '--copies': copies }}>
+        {Array.from({ length: copies }, (_, i) => <Group key={i} list={clients} hidden={i > 0} />)}
       </div>
     </section>
   )

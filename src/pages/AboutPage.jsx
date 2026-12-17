@@ -4,6 +4,7 @@ import { Lines } from '../components/Lines'
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
 import { Headline } from '../components/Headline'
+import { Button } from '../components/Button'
 import ScrollExpand from '../components/ScrollExpand'
 import { Vision } from '../components/Vision'
 import { Team } from '../components/Team'
@@ -32,6 +33,7 @@ export default function AboutPage() {
           <p className="body-l">
             {intro.text}
           </p>
+          <Button variant="primary" href="/our-journey">{tr('Our Journey')}</Button>
         </div>
       </section>
       {!big.hidden && <ScrollExpand

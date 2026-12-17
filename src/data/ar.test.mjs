@@ -11,7 +11,7 @@ const { defaults } = await import('data:text/javascript,' + encodeURIComponent(r
 const missing = new Set()
 const check = (v) => {
   if (typeof v === 'string') { if (/[a-z]{2}/i.test(v) && !/^(https?:|\/)|@/.test(v) && !arabic(v, ar) && !/^Infinity( Vibes)?$/.test(v)) missing.add(v) }
-  else if (v && typeof v === 'object') Object.values(v).forEach(check)
+  else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => k !== 'scene' && check(x)) // scene: the name of a drawing
 }
 check(defaults); check(pages)
 for (const dir of ['components', 'pages', 'lib', '.']) {

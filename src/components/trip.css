@@ -140,9 +140,18 @@
 /* the booking bar at the bottom of phones */
 .iv-trip__bar { display: none; }
 @media (max-width: 800px) {
-  .iv-trip__facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); padding: var(--space-4); }
-  .iv-trip__facts div { align-items: start; }
-  .iv-trip__facts div:last-child { margin: 0; }
+  /* program and hotel photos beside each other: icon and arrow on top, text under them */
+  .iv-trip__links { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .iv-trip__links .iv-trip__link { display: grid; grid-template: auto 1fr / 1fr auto; justify-items: start; align-items: start; gap: var(--space-3) var(--space-2); padding: var(--space-4); }
+  .iv-trip__links .iv-trip__link span { grid-area: 2 / 1 / 3 / 3; }
+  /* everything in one row, icons on top; the status sits on the edge of the box */
+  .iv-trip__facts { position: relative; display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; gap: 0; margin-top: var(--space-4); padding: var(--space-6) var(--space-1) var(--space-4); }
+  .iv-trip__facts div { grid-row: 1 / 4; grid-template: subgrid / 1fr; justify-items: center; padding: 0 3px; text-align: center; }
+  .iv-trip__facts div:not(:last-child) + div:not(:last-child) { border-inline-start: 1px solid var(--white); }
+  .iv-trip__facts svg { grid-row: auto; margin-bottom: 6px; }
+  .iv-trip__facts dt { align-self: center; font-size: clamp(10.5px, 3vw, 12px); line-height: 16px; }
+  .iv-trip__facts dd { font-size: clamp(11.5px, 3.4vw, 14px); line-height: 17px; text-wrap: balance; }
+  .iv-trip__facts div:last-child { position: absolute; grid-area: auto; display: block; top: -14px; inset-inline-end: var(--space-4); margin: 0; padding: 0; }
   .iv-trip__bar { position: fixed; z-index: 20; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--light-grey); background: var(--white); transform: translateY(100%); visibility: hidden; transition: transform .3s cubic-bezier(.16, 1, .3, 1), visibility .3s; }
   .iv-trip__bar[data-on=true] { transform: none; visibility: visible; }
   .iv-trip__bar div { display: grid; }

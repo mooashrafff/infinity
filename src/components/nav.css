@@ -14,9 +14,10 @@
 .iv-nav__links a { position: relative; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
 .iv-nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
 .iv-nav__links a:hover::after, .iv-nav__links a:focus-visible::after { transform: scaleX(1); }
-.iv-nav .iv-btn { white-space: nowrap; }
-.iv-lang { flex: none; padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); color: var(--ink); font: 600 15px/1.4 var(--font-sans); text-decoration: none; transition: background-color .12s; }
-.iv-lang:hover { background: var(--lime); }
+.iv-lang { flex: none; display: flex; padding: 4px; border-radius: var(--radius-pill); background: var(--light-grey); color: var(--ink); font: 700 14px/20px var(--font-sans); text-decoration: none; }
+.iv-lang span { display: grid; place-items: center; box-sizing: border-box; min-width: 40px; height: 36px; padding: 0 10px; border-radius: var(--radius-pill); transition: background-color .2s; }
+.iv-lang [data-on] { background: var(--blue); color: var(--white); }
+.iv-lang:hover span:not([data-on]) { background: var(--lime); }
 .iv-lang:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .iv-nav__searchform { position: relative; margin-inline-start: auto; flex: 0 1 340px; min-width: 0; transition: flex-basis .3s ease; }
 .iv-nav__search { box-sizing: border-box; width: 100%; padding: var(--space-3) var(--space-6); border: 0; border-radius: var(--radius-pill); background: var(--light-grey); color: var(--black); font: 400 14px var(--font-sans); transition: padding .3s ease; }
@@ -43,7 +44,6 @@
   .iv-nav__bar { padding: var(--space-3) var(--space-4); gap: var(--space-3); }
   .is-scrolled .iv-nav__bar { padding: 6px; padding-inline: var(--space-4) 8px; }
   .iv-nav__links, .iv-nav__searchform { display: none; }
-  .iv-nav__bar > .iv-btn { display: none; }
   .iv-lang { margin-inline-start: auto; }
   .iv-nav__burger { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--light-grey); color: var(--ink); cursor: pointer; }
   .iv-nav__burger:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
@@ -54,7 +54,6 @@
   .iv-nav__spark { position: absolute; inset-inline-end: -56px; top: 88px; width: 200px; height: 200px; fill: var(--lime); pointer-events: none; }
   .iv-nav__menu nav, .iv-nav__mfoot { position: relative; z-index: 1; }
   .iv-nav__mfoot { display: grid; gap: var(--space-3); }
-  .iv-nav__mfoot .iv-btn { justify-content: center; padding: var(--space-3) var(--space-6); font-size: 15px; }
   .iv-nav__menu nav { display: grid; justify-items: start; gap: var(--space-1); margin-inline-start: calc(-1 * var(--space-4)); }
   .iv-nav__menu nav a { padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); color: var(--ink); text-decoration: none; font: 700 22px/1.3 var(--font-sans); transition: background-color .12s; }
   .iv-nav__menu nav a:hover, .iv-nav__menu nav a:focus-visible, .iv-nav__menu nav a:active { background: var(--lime); }
@@ -77,21 +76,21 @@
 @keyframes iv-nav-drop { from { opacity: 0; transform: translateY(-100%); } }
 @keyframes iv-nav-in { from { opacity: 0; transform: translateY(-8px); } }
 .iv-nav__bar { animation: iv-nav-drop .8s cubic-bezier(.16, 1, .3, 1) backwards; }
-.iv-nav__logo, .iv-nav__links a, .iv-nav__search, .iv-nav__bar > .iv-btn, .iv-nav__burger { animation: iv-nav-in .6s cubic-bezier(.16, 1, .3, 1) backwards; }
+.iv-nav__logo, .iv-nav__links a, .iv-nav__search, .iv-nav__burger { animation: iv-nav-in .6s cubic-bezier(.16, 1, .3, 1) backwards; }
 .iv-nav__logo { animation-delay: .25s; }
 .iv-nav__links a:nth-child(1) { animation-delay: .35s; }
 .iv-nav__links a:nth-child(2) { animation-delay: .42s; }
 .iv-nav__links a:nth-child(3) { animation-delay: .49s; }
 .iv-nav__links a:nth-child(n+4) { animation-delay: .56s; }
 .iv-nav__search { animation-delay: .55s; }
-.iv-nav__bar > .iv-btn, .iv-nav__burger { animation-delay: .65s; }
+.iv-nav__burger { animation-delay: .65s; }
 @media (max-width: 1240px) {
   .iv-nav__menu nav a { animation: iv-nav-in .5s cubic-bezier(.16, 1, .3, 1) backwards; }
   .iv-nav__menu nav a:nth-child(2) { animation-delay: .06s; }
   .iv-nav__menu nav a:nth-child(3) { animation-delay: .12s; }
   .iv-nav__menu nav a:nth-child(n+4) { animation-delay: .18s; }
 }
-@media (prefers-reduced-motion: reduce) { .iv-nav__bar, .iv-nav__logo, .iv-nav__links a, .iv-nav__search, .iv-nav__bar > .iv-btn, .iv-nav__burger, .iv-nav__menu nav a, .iv-search__panel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .iv-nav__bar, .iv-nav__logo, .iv-nav__links a, .iv-nav__search, .iv-nav__burger, .iv-nav__menu nav a, .iv-search__panel { animation: none; } }
 
 /* a keyboard user tabbing into the hidden nav brings it back into view (:focus-visible, so a mouse click doesn't keep it pinned) */
 .iv-nav:has(:focus-visible) .iv-nav__bar { transform: none; }

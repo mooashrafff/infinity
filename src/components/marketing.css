@@ -1,24 +1,57 @@
-.iv-mkt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); padding: var(--space-12) var(--space-6) var(--space-8); }
-.iv-mkt .iv-dot { color: var(--blue); }
-.iv-mkt__head { display: grid; justify-items: center; gap: var(--space-6); text-align: center; }
-.iv-mkt__head .iv-headline { font-size: clamp(40px, 7vw, 88px); }
-.iv-mkt__head .iv-headline__kicker { font-weight: 800; opacity: .3; }
-.iv-mkt__head p { margin: 0; max-width: 640px; color: var(--ink-muted); }
-
-/* the student network: the one thing on this page a brand has to notice */
-.iv-mkt__reach { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-8) var(--space-12); padding: var(--space-16) var(--space-12); border-radius: var(--radius-lg); background: var(--lime); color: var(--black); }
-.iv-mkt__number { margin: 0; }
-.iv-mkt__number .iv-numbers__value { color: var(--blue); font-size: clamp(96px, 19vw, 260px); line-height: .85; }
-.iv-mkt__about { display: grid; gap: var(--space-4); }
-.iv-mkt__about h2 { margin: 0; font: 800 clamp(30px, 4vw, 56px)/1 var(--font-display); text-transform: uppercase; }
-.iv-mkt__about p { margin: 0; max-width: 480px; }
+/* the top: what we say on one side, the students passing it on on the other, the number at the bottom */
+.iv-mkt { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--space-6) var(--space-12); margin: var(--space-4) var(--space-6) var(--space-8); padding: var(--space-12) var(--space-3) var(--space-3); border-radius: var(--radius-lg); background: var(--blue); color: var(--white); font-family: var(--font-sans); }
+.iv-mkt__head { display: grid; gap: var(--space-6); padding-inline-start: clamp(20px, 4vw, 72px); }
+.iv-mkt__head .iv-headline { color: var(--lime); font-size: clamp(38px, 5.4vw, 88px); line-height: .98; }
+.iv-mkt__head .iv-headline__kicker { color: var(--white); font-weight: 800; }
+.iv-mkt__head p { margin: 0; max-width: 480px; }
 .iv-mkt__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
-.iv-mkt__actions .iv-btn--outline { border-color: var(--black); color: var(--black); }
-.iv-mkt__actions .iv-btn--outline:hover { background: var(--black); color: var(--white); }
+.iv-net { display: block; justify-self: center; width: min(100%, 540px); max-height: 56svh; overflow: visible; font-family: var(--font-sans); }
+.iv-mkt__reach { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-3) var(--space-8); padding: var(--space-6) clamp(20px, 4vw, 72px); border-radius: 18px; background: var(--lime); color: var(--black); }
+.iv-mkt__reach > * { margin: 0; }
+.iv-mkt__number .iv-numbers__value { color: var(--blue); font-size: clamp(56px, 7.5vw, 112px); line-height: .9; }
+.iv-mkt__reach h2 { font: 800 clamp(20px, 2.1vw, 32px)/1.1 var(--font-display); text-wrap: balance; }
+.iv-mkt__reach > p:last-child { font-size: 16px; line-height: 25px; }
 @media (max-width: 800px) {
-  .iv-mkt { gap: var(--space-8); padding: var(--space-8) var(--space-4); }
-  .iv-mkt__reach { grid-template-columns: minmax(0, 1fr); padding: var(--space-8) var(--space-6); }
-  .iv-mkt__number .iv-numbers__value { font-size: clamp(72px, 27vw, 200px); }
+  .iv-mkt { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); margin: var(--space-2) var(--space-3) var(--space-8); padding: var(--space-8) var(--space-3) var(--space-3); }
+  .iv-mkt__head { gap: var(--space-4); padding-inline: var(--space-3); }
+  .iv-mkt__head .iv-headline { font-size: clamp(32px, 10vw, 64px); }
+  .iv-mkt__head p { font-size: 16px; line-height: 25px; }
+  .iv-net { width: min(100%, 400px); max-height: none; }
+  .iv-mkt__reach { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3) var(--space-4); padding: var(--space-4); }
+  .iv-mkt__number .iv-numbers__value { font-size: clamp(48px, 15vw, 96px); }
+  .iv-mkt__reach h2 { font-size: 18px; }
+  .iv-mkt__reach > p:last-child { grid-column: 1 / -1; font-size: 15px; line-height: 23px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iv-net__lines { animation: iv-net-run 1.1s linear infinite; }
+  .iv-net__pop { animation: iv-net-pop .6s cubic-bezier(.34, 1.56, .64, 1) calc(.15s + var(--i) * .09s) backwards; }
+  .iv-net__says { animation: iv-net-says 2.6s ease-in-out calc(var(--i) * -.7s) infinite alternate; }
+  .iv-net__brand { animation: iv-net-beat 2.2s ease-in-out infinite alternate; transform-origin: 300px 296px; }
+}
+@keyframes iv-net-run { to { stroke-dashoffset: -18; } }
+@keyframes iv-net-pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes iv-net-says { from { transform: translateY(5px) rotate(-5deg); } to { transform: translateY(-5px) rotate(5deg); } }
+@keyframes iv-net-beat { to { transform: scale(1.05); } }
+
+/* real photos of brands at our events */
+.iv-proof { display: grid; gap: var(--space-8); padding: var(--space-8) var(--space-6) var(--space-12); font-family: var(--font-sans); }
+.iv-proof__head { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: var(--space-4) var(--space-12); }
+.iv-proof .iv-headline { line-height: .95; text-wrap: balance; }
+.iv-proof .iv-headline__kicker { color: var(--blue); font-weight: 800; }
+.iv-proof .iv-dot { color: var(--blue); }
+.iv-proof__head p { margin: 0; max-width: 440px; color: var(--ink-muted); }
+.iv-proof__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); margin: 0; padding: 0 0 40px; list-style: none; }
+.iv-proof__list li:nth-child(even) { position: relative; top: 40px; }
+.iv-proof figure { margin: 0; }
+.iv-proof img { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: var(--radius-lg); object-fit: cover; }
+.iv-proof figcaption { margin-top: var(--space-3); font-size: 17px; font-weight: 700; line-height: 24px; text-wrap: balance; }
+@media (max-width: 800px) {
+  .iv-proof { gap: var(--space-6); padding: var(--space-4) var(--space-4) var(--space-12); }
+  .iv-proof__head { grid-template-columns: minmax(0, 1fr); }
+  .iv-proof__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); padding-bottom: 28px; }
+  .iv-proof__list li:nth-child(even) { top: 28px; }
+  .iv-proof img { border-radius: 20px; }
+  .iv-proof figcaption { font-size: 14px; line-height: 20px; }
 }
 
 /* what we do: traditional agency vs us */

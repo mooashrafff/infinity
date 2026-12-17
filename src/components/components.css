@@ -53,7 +53,7 @@
 .iv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .iv-loading { min-height: 50vh; display: grid; place-items: center; margin: 0; color: var(--ink-muted); font-family: var(--font-sans); }
 /* the page was on screen before the app started: don't play its entrance a second time */
-.iv-drawn :is(.iv-page, .iv-hero__title, .iv-hero__sub, .iv-hero__actions, .iv-hero__team, .iv-trip__pane, .iv-nav__bar, .iv-nav__logo, .iv-nav__links a, .iv-nav__search, .iv-nav__bar > .iv-btn, .iv-nav__burger) { animation: none; }
+.iv-drawn :is(.iv-page, .iv-hero__title, .iv-hero__sub, .iv-hero__actions, .iv-hero__people, .iv-hero__services, .iv-trip__pane, .iv-nav__bar, .iv-nav__logo, .iv-nav__links a, .iv-nav__search, .iv-nav__bar > .iv-btn, .iv-nav__burger) { animation: none; }
 
 /* is there still a place: trip cards and trip pages */
 .iv-status { display: inline-block; padding: 4px var(--space-3); border-radius: var(--radius-pill); background: var(--lime); color: var(--black); font: 600 13px/20px var(--font-sans); white-space: nowrap; }

@@ -5,7 +5,6 @@ import { NavLink } from './NavLink'
 import { NavSearch } from './NavSearch'
 import { LangSwitch } from './LangSwitch'
 import { links } from '../data/links'
-import { Button } from './Button'
 import logo from '../assets/logos/wordmark.png'
 import { tr } from '../lib/lang'
 
@@ -60,7 +59,6 @@ export function Nav() {
       </nav>
       <NavSearch className="iv-nav__searchform" inputClassName="iv-nav__search" />
       <LangSwitch />
-      <Button href="/trips">{tr('Book now')}</Button>
       <button ref={burger} className="iv-nav__burger" aria-label={tr(open ? 'Close menu' : 'Open menu')} aria-expanded={open} aria-controls={open ? 'iv-menu' : undefined} onClick={() => setOpen(!open)}>
         {open ? <X size={24} strokeWidth={2.25} /> : <Menu size={24} strokeWidth={2.25} />}
       </button>
@@ -76,7 +74,6 @@ export function Nav() {
           </nav>
           <div className="iv-nav__mfoot">
           <NavSearch className="iv-nav__msearch" onDone={() => setOpen(false)} />
-          <Button href="/trips" onClick={() => setOpen(false)}>{tr('Book now')}</Button>
           </div>
         </div>
       )}

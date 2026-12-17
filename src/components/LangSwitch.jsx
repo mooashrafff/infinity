@@ -5,5 +5,10 @@ import { isAr } from '../lib/lang'
 export function LangSwitch() {
   const { pathname, search, hash } = useLocation()
   const href = (isAr ? pathname : `/ar${pathname === '/' ? '' : pathname}`) + search + hash
-  return <a className="iv-lang" href={href} lang={isAr ? 'en' : 'ar'} hrefLang={isAr ? 'en' : 'ar'}>{isAr ? 'English' : 'عربي'}</a>
+  // both languages are always shown and the current one is filled; pressing anywhere goes to the other one
+  return (
+    <a className="iv-lang" dir="ltr" href={href} hrefLang={isAr ? 'en' : 'ar'} aria-label={isAr ? 'English' : 'عربي'} lang={isAr ? 'en' : 'ar'}>
+      <span data-on={!isAr || undefined}>EN</span><span data-on={isAr || undefined}>عربي</span>
+    </a>
+  )
 }

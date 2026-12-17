@@ -1,27 +1,13 @@
-import { Suspense, use, useEffect, useRef, useState } from 'react'
-import { Headline } from './Headline'
+import { use, useEffect, useRef, useState } from 'react'
 import { Popup } from './Popup'
-import { photo, tripsPromise } from '../lib/api'
-import { useContent } from '../lib/content'
+import { tripsPromise } from '../lib/api'
 import { tr } from '../lib/lang'
 
 // the gallery photos, then the photos of the trips on the site. Trips that can't load are just left out
 let tripPhotos
 const tripPhotosPromise = () => (tripPhotos ??= tripsPromise().then((trips) => trips.flatMap((t) => t.images), () => []))
 
-export function Barrel() {
-  const c = useContent('gallery')
-  if (c.hidden || !c.photos.length) return null
-  return (
-    <section className="iv-barrel" id="gallery">
-      <Headline as="h2" size="l">{c.title}<span className="iv-dot">.</span></Headline>
-      <Suspense fallback={<div className="iv-barrel__view" />}><Ring own={c.photos.map(photo)} title={c.title} /></Suspense>
-      <p className="iv-barrel__hint">{tr('Drag to spin. Tap a photo to see it bigger.')}</p>
-    </section>
-  )
-}
-
-function Ring({ own, title }) {
+export function Ring({ own, title }) {
   const trips = use(tripPhotosPromise())
   const photos = [...new Set([...own, ...trips])].slice(0, 16)
   const total = photos.length * Math.ceil(10 / photos.length) // repeat a short list until it fills the ring

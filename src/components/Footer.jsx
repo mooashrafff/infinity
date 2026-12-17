@@ -21,7 +21,7 @@ export function Footer() {
         <div className="iv-footer__brand">
           <img src={logo} alt="Infinity Vibes" width="88" height="88" />
           <p className="body">{c.footer}</p>
-          <Button href="/trips">{tr('Book now')}</Button>
+          <Button href="/contact">{tr('Contact Us')}</Button>
         </div>
         <nav className="iv-footer__col" aria-label={tr('Footer')}>
           <span className="caption">{tr('Explore')}</span>

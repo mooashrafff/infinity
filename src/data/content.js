@@ -8,18 +8,49 @@ export const defaults = {
     whatsapp: '201043216775', // international format
     instagram: 'https://www.instagram.com/infinityvibes.eg/',
     email: 'info@infinityvibes.net',
-    footer: 'Group trips out of Cairo, and events from idea to reality.',
+    footer: 'Trips, events and brand experiences that bring people together.',
   },
   payment: { link: '', address: '', deposit: 0 }, // InstaPay. Both empty = no payment step after booking
   trip_links: {}, // Google Drive links: { package id: hotel photos, trip id: program }. Edited in /admin, Trips
 
   /* home */
   hero: {
-    title: 'Travel together\nfeel the vibe',
-    text: 'Infinity Vibes creates trips, events and brand experiences out of Cairo. Join a trip, plan your event, or partner with us.',
-    photo: '', // empty = the built-in photo with the cut-out effect
+    title: 'More than just experiences.\nWe create vibes.',
+    text: 'We bring people, brands and ideas together through unforgettable trips, events and creative experiences.',
+    button: 'Our Journey',
+    photo: '', // empty = the built-in pictures
   },
-  vision_popup: { button: "Let's go" },
+  home_who: {
+    kicker: 'Who we are', title: 'One team for people and brands',
+    text: 'Infinity Vibes is a creative experiences, events and marketing company from Cairo. We take groups on trips, produce events from idea to reality, and put brands in front of the people they want to meet.',
+    items: [
+      { title: 'For you', body: 'Trips, adventures and events with good people. Come alone or bring your group.', button: 'Join a trip' },
+      { title: 'For brands', body: 'Activations, launches, content and collaborations that people want to be part of.', button: 'Work with us' },
+    ],
+  },
+  home_services: {
+    kicker: 'What we do', title: 'Three ways we create vibes',
+    items: [
+      { photo: '/imgs/home/desert-jeep.webp', title: 'Experiences & Travel', body: 'Group trips and adventures out of Cairo, where strangers leave as friends.', points: ['Group trips', 'University trips', 'Custom trips'], button: 'Explore the trips' },
+      { photo: '/imgs/home/wave-pool.webp', title: 'Events & Brand Activations', body: 'We plan, produce and run the whole event, from the first idea to the last guest.', points: ['Product launches', 'Brand activations', 'Corporate & university events'], button: 'Plan an event' },
+      { photo: '', title: 'Marketing & Collaborations', body: 'We connect brands with real communities, through people who talk about them.', points: ['Creators & influencers', 'UGC & social media', 'Brand partnerships'], button: 'Grow your brand' },
+    ],
+  },
+  home_work: {
+    kicker: 'Our work', title: 'Made to be felt',
+    feature: "Wave X × Gold's Gym",
+    text: "We planned and ran the launch of Wave X in Egypt, a floating fitness concept born in the UK, with invited guests at Gold's Gym Privado.",
+    items: [], // past trips: { title, body, photos }
+  },
+  home_community: {
+    kicker: 'Our community', title: 'It starts with people',
+    text: 'Everything we do is built around a community that travels together, comes to our events and shares what it loves.',
+    items: ['Students', 'Travellers', 'Creators', 'Universities', 'Brands'],
+  },
+  home_cta: {
+    title: "Let's create\nsomething together.", text: 'A launch, a campaign, a trip for your group or just an idea. Tell us about it and we will take it from there.',
+    button: 'Partner with us',
+  },
   custom_trip: {
     title: 'Customize your trip',
     text: "Can't find your date or destination? Tell us where, when and your budget, and we will plan it around you.",
@@ -35,11 +66,6 @@ export const defaults = {
     ],
   },
   offer: { big: '', small: '', button: 'Book a trip now' },
-  events_banner: {
-    title: 'We do events too',
-    text: 'From the first idea to the event day: planning, production, ushers, ticketing and attendance systems.',
-    button: 'See our events',
-  },
   reviews: { kicker: 'Real vibes', title: 'Travellers say', items: [] },
 
   /* events */
@@ -66,6 +92,33 @@ export const defaults = {
       { title: 'Event day', body: 'We run everything on the ground from setup to the last guest, so you can enjoy it.' },
     ],
     cta: 'Have an event in mind?', button: 'Plan it on WhatsApp',
+  },
+
+  /* our journey */
+  journey: {
+    kicker: 'Our Journey', title: 'Every great journey has a beginning.',
+    text: 'From our first trips in 2022 to the events, experiences and creative collaborations we build today. This is the story of Infinity Vibes.',
+    button: 'Start the journey', start: 'The beginning',
+    // scene: the drawn landscape of the stop (JourneyScenes.jsx)
+    stops: [
+      { scene: 'station', name: '2022', title: 'Where it all started', text: 'We started with a simple idea: bringing people together through travel and shared experiences. Our first chapter was about organizing trips, building a community and creating memorable moments.', photos: ['/imgs/journey/desert-group.webp'] },
+      { scene: 'dahab', name: 'Dahab', title: 'Where the mountains meet the sea', text: 'Our journey took us to Dahab, for adventures, group trips and days shared as one community.', photos: [] },
+      { scene: 'nuweiba', name: 'Nuweiba', title: 'Slow days by the shore', text: 'Quiet beaches, desert behind us and the sea in front. Another destination on our road.', photos: [] },
+      { scene: 'siwa', name: 'Siwa', title: 'An oasis like no other', text: 'Salt lakes, palm trees and open desert. We went to explore the unique beauty of Siwa Oasis.', photos: ['/imgs/journey/siwa-salt.webp', '/imgs/journey/siwa-jeep.webp'] },
+      { scene: 'sokhna', name: 'Sokhna', title: 'Summer, close to home', text: 'More experiences along the Red Sea, with sun, sand and good company.', photos: [] },
+      { scene: 'alexandria', name: 'Alexandria', title: 'The city by the Mediterranean', text: 'We took our community to Alexandria, to walk by the sea and live the city together.', photos: [] },
+      { scene: 'fayoum', name: 'Fayoum', title: 'Dunes, lakes and adventure', text: 'Magic Lake, desert landscapes and the kind of adventure that turns a group into friends.', photos: [] },
+      { scene: 'white', name: 'White Desert', title: 'A night on another planet', text: 'White rocks, open sky and a camp under the stars. One of our most distinctive travel experiences.', photos: [] },
+    ],
+    now_title: 'A new chapter begins', now_lead: 'From trips to experiences. From destinations to possibilities.',
+    now_text: "We started by taking people to new places. Today, we're creating experiences, producing events, and connecting brands with people. And we're only getting started.",
+    now_sign: 'The journey continues',
+    pillars: [
+      { photo: '/imgs/journey/siwa-lake.webp', title: 'Trips & Experiences', body: 'Still on the road. We keep organizing trips and adventures that bring people together.' },
+      { photo: '/imgs/journey/wave-stage.webp', title: 'Events & Brand Activations', body: "Events, product launches and activations, like Wave X × Gold's Gym." },
+      { photo: '', title: 'Marketing & Brand Collaborations', body: 'Creative marketing, brand partnerships, influencers, UGC and campaigns.' },
+    ],
+    end_title: 'This is only the beginning.', end_text: 'Where will the journey take us next?', end_button: 'Explore Infinity Vibes',
   },
 
   /* about */
@@ -115,6 +168,16 @@ export const defaults = {
     number: 600, reach: 'Student marketers all over Egypt',
     reach_text: 'A network of students ready to spread the word about your brand to the people around them.',
     button: 'Ask about marketing',
+  },
+  marketing_proof: {
+    kicker: 'From our events', title: "Your brand in people's hands",
+    text: 'Real moments from Wave X, with MYVI, Anagen Care and Optima.',
+    items: [
+      { photo: '/imgs/marketing/gift.webp', title: 'Gifts that guests post themselves' },
+      { photo: '/imgs/marketing/winner.webp', title: 'Winners who hold your products' },
+      { photo: '/imgs/marketing/prizes.webp', title: 'Prizes worth showing off' },
+      { photo: '/imgs/marketing/display.webp', title: 'A display nobody walks past' },
+    ],
   },
   marketing_services: {
     kicker: 'We do everything in marketing.', title: 'Just not the traditional way',
