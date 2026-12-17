@@ -1,8 +1,7 @@
 .iv-dest { display: grid; grid-template-columns: 1fr auto; gap: var(--space-8); padding: var(--space-12) var(--space-6) var(--space-16); }
 .iv-dest__more { align-self: end; }
 .iv-dest__grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); }
-.iv-dest__card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); min-height: 360px; padding: var(--space-8); border-radius: var(--radius-lg); background: center / cover; }
-.iv-dest__card .iv-btn { margin-top: auto; }
+.iv-dest__card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); min-height: 280px; padding: var(--space-6); border-radius: var(--radius-lg); position: relative; overflow: hidden; }
 .iv-dest__card--blue { background-color: var(--blue); }
 .iv-dest__card--lime { background-color: var(--lime); }
 .iv-dest__card--grey { background-color: var(--light-grey); }
@@ -10,16 +9,13 @@
 @media (max-width: 640px) { .iv-dest { padding: var(--space-8) var(--space-4) var(--space-12); } }
 .iv-dest .iv-dot { color: var(--blue); }
 .iv-dest__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
-@media (max-width: 640px) { .iv-dest__head { flex-wrap: wrap; align-items: flex-start; } .iv-dest__card { min-height: 280px; padding: var(--space-6); } }
+@media (max-width: 640px) { .iv-dest__head { flex-wrap: wrap; align-items: flex-start; } }
 @media (max-width: 640px) { .iv-dest { grid-template-columns: 1fr; } .iv-dest__more { order: 1; justify-self: center; } }
 .iv-dest__intro { grid-column: 1 / -1; display: grid; gap: var(--space-4); }
 .iv-dest__intro p { margin: 0; max-width: 520px; color: var(--ink-muted); }
 .iv-dest--page { padding-top: var(--space-8); min-height: 60vh; }
 .iv-dest .iv-headline__kicker { font-weight: 800; opacity: .3; }
 .iv-dest .iv-headline--l { line-height: .85; }
-.iv-dest__card--photo { position: relative; overflow: hidden; background-position: center 72%; }
-.iv-dest__card--photo::before { content: ""; position: absolute; inset: 0; background: var(--black); opacity: .25; }
-.iv-dest__card--photo > * { position: relative; }
 .iv-dest__tools { grid-column: 1 / -1; display: grid; gap: var(--space-4); }
 .iv-dest__search { width: min(440px, 100%); padding: var(--space-3) var(--space-6); border: 0; border-radius: var(--radius-pill); background: var(--light-grey); color: var(--black); font: 400 15px var(--font-sans); }
 .iv-dest__search:focus-visible { outline: 3px solid var(--blue); outline-offset: 0; }
@@ -27,8 +23,37 @@
 .iv-dest--page .iv-dest__intro { justify-items: center; text-align: center; }
 .iv-dest--page .iv-dest__intro p { margin-inline: auto; }
 .iv-dest--page .iv-dest__tools { justify-items: center; }
-/* wide screens: keep the shape of the 1200 x 1000 cover photo, so a designed one is never cut off. A lone trip gets a big, wider card */
-@media (min-width: 641px) {
-  .iv-dest__card { min-height: 0; aspect-ratio: 6 / 5; }
-  .iv-dest__card:only-child { justify-self: center; width: min(900px, 100%); aspect-ratio: 12 / 7; }
+
+.iv-dest__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* phones: name and button on top of the photo */
+@media (max-width: 640px) {
+  .iv-dest__photo { position: absolute; inset: 0; }
+  .iv-dest__photo img { object-position: center 72%; }
+  .iv-dest__photo::after { content: ""; position: absolute; inset: 0; background: var(--black); opacity: .25; }
+  .iv-dest__card .iv-headline { position: relative; color: var(--white); }
+  .iv-dest__card .iv-dest__book { position: relative; margin-top: auto; }
+  .iv-dest__lengths, .iv-dest__price, .iv-dest__text, .iv-dest__card .iv-dest__view { display: none; }
 }
+
+/* wide screens: photo on top in the shape of the 1200 x 1000 cover, so a designed one is never cut off, details underneath */
+@media (min-width: 641px) {
+  .iv-dest__grid { display: flex; flex-wrap: wrap; justify-content: center; }
+  .iv-dest__card { flex: 0 0 clamp(270px, (100% - 2 * var(--space-6)) / 3, 420px); box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr auto; align-items: center; gap: var(--space-3) var(--space-4); min-height: 0; padding: 0 var(--space-6) var(--space-6); border: 1px solid var(--border); background: var(--surface); transition: border-color .2s; }
+  .iv-dest__card:hover { border-color: var(--blue); }
+  .iv-dest__photo { position: relative; grid-column: 1 / -1; margin: 0 calc(-1 * var(--space-6)) var(--space-2); aspect-ratio: 6 / 5; overflow: hidden; background: var(--light-grey); }
+  .iv-dest__card--blue .iv-dest__photo { background: var(--blue); }
+  .iv-dest__card--lime .iv-dest__photo { background: var(--lime); }
+  .iv-dest__photo img { transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .iv-dest__card:hover .iv-dest__photo img { transform: scale(1.04); }
+  .iv-dest__lengths { position: absolute; top: var(--space-4); left: var(--space-4); display: grid; justify-items: start; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .iv-dest__lengths li { padding: 4px var(--space-3); border-radius: var(--radius-pill); background: var(--lime); color: var(--black); font: 600 13px/20px var(--font-sans); }
+  .iv-dest__card .iv-headline { font-size: 24px; overflow-wrap: anywhere; }
+  .iv-dest__price { margin: 0; padding: 4px var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-pill); font: 600 14px/20px var(--font-sans); white-space: nowrap; }
+  .iv-dest__text { grid-column: 1 / -1; align-self: start; display: -webkit-box; overflow: hidden; margin: 0; color: var(--ink-muted); font: 400 15px/1.5 var(--font-sans); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .iv-dest__card .iv-dest__book { display: none; }
+  .iv-dest__card .iv-dest__view { grid-column: 1 / -1; justify-self: end; padding: 0; border: 0; background: none; color: var(--blue); }
+  .iv-dest__card .iv-dest__view:hover { text-decoration: underline; }
+  .iv-dest__view::after { content: ""; position: absolute; inset: 0; } /* the whole card is clickable */
+}
+@media (prefers-reduced-motion: reduce) { .iv-dest__photo img { transition: none; } .iv-dest__card:hover .iv-dest__photo img { transform: none; } }

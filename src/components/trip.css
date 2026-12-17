@@ -19,11 +19,17 @@
 .iv-trip__poster .iv-headline { position: relative; z-index: 1; margin: 0; }
 .iv-trip__poster .iv-headline__kicker { font-weight: 800; opacity: .6; }
 .iv-trip__poster .iv-dot { color: var(--lime); }
+.iv-trip__about { margin: 0; white-space: pre-line; }
 .iv-trip__sub { margin: var(--space-4) 0 0; font: 800 22px/1.1 var(--font-display); }
 .iv-trip__list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .iv-trip__list li { position: relative; padding-left: 32px; font: 500 16px/1.4 var(--font-sans); }
 .iv-trip__list li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--lime); }
 .iv-trip__list li::after { content: ""; position: absolute; left: 7px; top: 5px; width: 4px; height: 9px; border: solid var(--black); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.iv-trip__extras { padding: var(--space-4) var(--space-6); border: 2px solid var(--black); border-radius: var(--radius-md); }
+.iv-trip__extras .iv-trip__sub { margin: 0 0 var(--space-3); font-size: 18px; }
+.iv-trip__extras ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.iv-trip__extras li { position: relative; padding-left: 24px; font: 500 16px/1.4 var(--font-sans); }
+.iv-trip__extras li::before { content: "+"; position: absolute; left: 0; color: var(--blue); font-weight: 800; }
 .iv-trip__meet { display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--light-grey); font: 500 15px var(--font-sans); }
 
 /* wizard */
@@ -70,7 +76,7 @@
 .iv-trip__form label { display: grid; gap: var(--space-2); font: 600 14px var(--font-sans); }
 .iv-trip__form input, .iv-trip__form textarea { width: 100%; box-sizing: border-box; padding: var(--space-3) var(--space-4); border: 2px solid transparent; border-radius: var(--radius-md); background: var(--light-grey); color: var(--black); font: 400 15px var(--font-sans); transition: border-color .2s; }
 .iv-trip__form input:focus-visible, .iv-trip__form textarea:focus-visible { outline: 0; border-color: var(--blue); }
-.iv-trip__error { margin: 0; color: #b3261e; font-size: 14px; }
+.iv-trip__error { margin: 0; color: #b3261e; font: 500 14px var(--font-sans); }
 
 /* ticket */
 .iv-trip__done { justify-items: start; }

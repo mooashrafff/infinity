@@ -14,7 +14,7 @@ export async function rest(path, init = {}) {
   return body
 }
 
-const tripQuery = 'trips?published=eq.true&order=sort&select=slug,name,tone,cover_image,images,inclusions,meeting_point,'
+const tripQuery = 'trips?published=eq.true&order=sort&select=*,' // * keeps the site working before the description and extras columns are added
   + 'trip_options(label,departures(id,departs_on,seats)),packages(id,name,board,price_egp)'
   + '&trip_options.order=sort&trip_options.departures.order=departs_on&packages.order=sort'
 
@@ -27,7 +27,9 @@ const toTrip = (t) => ({
   tone: t.tone,
   image: t.cover_image ? photo(t.cover_image) : undefined,
   images: t.images.map(photo),
+  description: t.description ?? '',
   inclusions: t.inclusions,
+  extras: t.extras ?? [],
   meeting: t.meeting_point,
   options: t.trip_options.map((o) => ({ length: o.label, departures: o.departures })),
   packages: t.packages.map((p) => ({ id: p.id, name: p.name, board: p.board, price: p.price_egp })),
@@ -42,6 +44,8 @@ export const createReservation = (args) => rest('rpc/create_reservation', { meth
 
 // shared by the nav search and the destinations page
 export const matches = (trip, q) => trip.name.toLowerCase().includes(q.trim().toLowerCase())
+
+export const egp = (n) => `${n.toLocaleString('en-US')} EGP`
 
 // '2026-11-05' -> '5 November' (date only, so no timezone shift)
 export const day = (iso, month = 'long') => new Date(`${iso}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month })

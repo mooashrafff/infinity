@@ -5,14 +5,13 @@ import { Button } from '../components/Button'
 import { CustomTrip } from '../components/CustomTrip'
 import { Faq } from '../components/Faq'
 import { TripPhotos } from '../components/TripPhotos'
-import { createReservation, day, tripsPromise } from '../lib/api'
+import { createReservation, day, egp, tripsPromise } from '../lib/api'
 import { setSeo } from '../lib/seo'
 
 // ponytail: shared placeholder photo until a trip sets `images` or `cover_image` in Supabase
 const placeholder = '/imgs/about-sunset.jpg'
 
 const steps = ['Choose Package', 'Guest Details', 'Reservation Ticket']
-const egp = (n) => `${n.toLocaleString('en-US')} EGP`
 const months = (deps) => [...new Set(deps.map((d) => day(d.departs_on, 'long').split(' ')[1]))].join(' & ')
 
 export default function TripPage() {
@@ -78,10 +77,17 @@ export default function TripPage() {
           <TripPhotos key={trip.slug} name={trip.name} images={trip.images.length ? trip.images : [trip.image ?? placeholder]}>
             <Headline as="h1" size="xl" tone="white" kicker="Trip to">{trip.name}<span className="iv-dot">.</span></Headline>
           </TripPhotos>
+          {trip.description && <p className="body-l iv-trip__about">{trip.description}</p>}
           <h2 className="iv-trip__sub">Program Inclusions</h2>
           <ul className="iv-trip__list">
             {trip.inclusions.map((x) => <li key={x}>{x}</li>)}
           </ul>
+          {trip.extras.length > 0 && (
+            <div className="iv-trip__extras">
+              <h2 className="iv-trip__sub">Not included / extra cost</h2>
+              <ul>{trip.extras.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          )}
           <div className="iv-trip__meet">
             <b>Meeting Point:</b>
             <span>{trip.meeting ?? 'Cairo pickup, details sent after booking'}</span>

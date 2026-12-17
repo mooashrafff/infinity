@@ -308,12 +308,25 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
         </label>
         <label>Order on site<input type="number" defaultValue={trip.sort} onBlur={onBlurSave('sort', Number)} /></label>
         <label className="mgr__wide">Meeting point<input defaultValue={trip.meeting_point ?? ''} onBlur={onBlurSave('meeting_point', (v) => v.trim() || null)} /></label>
+        {'description' in trip && (
+          <label className="mgr__wide">Short text about the trip <small>the card shows the first two lines, the trip page shows all of it</small>
+            <textarea rows="3" maxLength="2000" defaultValue={trip.description ?? ''} onBlur={onBlurSave('description', (v) => v.trim() || null)} />
+          </label>
+        )}
         <label className="mgr__wide">What's included <small>one per line</small>
           <textarea rows="5" defaultValue={trip.inclusions.join('\n')} onBlur={(e) => {
             const v = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean)
             if (v.join('\n') !== trip.inclusions.join('\n')) saveTrip({ inclusions: v })
           }} />
         </label>
+        {'extras' in trip && (
+          <label className="mgr__wide">Not included / extra cost <small>one per line, with the price. Example: Safari: 1,350 EGP</small>
+            <textarea rows="3" defaultValue={trip.extras.join('\n')} onBlur={(e) => {
+              const v = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean)
+              if (v.join('\n') !== trip.extras.join('\n')) saveTrip({ extras: v })
+            }} />
+          </label>
+        )}
       </fieldset>
 
       <fieldset>
