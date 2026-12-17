@@ -27,3 +27,8 @@
 .iv-dest--page .iv-dest__intro { justify-items: center; text-align: center; }
 .iv-dest--page .iv-dest__intro p { margin-inline: auto; }
 .iv-dest--page .iv-dest__tools { justify-items: center; }
+/* wide screens: keep the shape of the 1200 x 1000 cover photo, so a designed one is never cut off. A lone trip gets a big, wider card */
+@media (min-width: 641px) {
+  .iv-dest__card { min-height: 0; aspect-ratio: 6 / 5; }
+  .iv-dest__card:only-child { justify-self: center; width: min(900px, 100%); aspect-ratio: 12 / 7; }
+}

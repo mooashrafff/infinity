@@ -317,7 +317,7 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
       </fieldset>
 
       <fieldset>
-        <legend>Photos <small>jpg, png or webp, made smaller automatically</small></legend>
+        <legend>Photos <small>card cover 1200 x 1000, trip page photos 1200 x 1500. Visitors can swipe through all trip page photos</small></legend>
         <div className="mgr-photos">
           <figure>
             {trip.cover_image ? <img src={photo(trip.cover_image)} alt="" /> : <div className="mgr-photos__empty">No cover</div>}

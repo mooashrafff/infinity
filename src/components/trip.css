@@ -2,9 +2,20 @@
 .iv-trip { display: grid; grid-template-columns: 5fr 6fr; gap: var(--space-12); align-items: start; max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-16); }
 .iv-trip .iv-dot { color: var(--blue); }
 .iv-trip__info { display: grid; gap: var(--space-4); }
-.iv-trip__poster { position: relative; overflow: hidden; display: flex; align-items: flex-end; aspect-ratio: 4 / 5; padding: var(--space-8); border-radius: var(--radius-lg); background: var(--blue); }
-.iv-trip__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.iv-trip__poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .62), rgb(0 0 0 / 0) 60%); }
+.iv-trip__photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.iv-trip__poster { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); background: var(--blue); }
+.iv-trip__track { display: flex; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.iv-trip__slide { position: relative; display: flex; flex: 0 0 100%; align-items: flex-end; box-sizing: border-box; min-width: 0; padding: var(--space-8); scroll-snap-align: start; scroll-snap-stop: always; }
+.iv-trip__arrow { position: absolute; z-index: 2; top: 50%; left: var(--space-3); display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0 0 4px; border: 0; border-radius: 50%; background: var(--white); color: var(--black); font: 500 28px/1 var(--font-sans); cursor: pointer; transition: background-color .2s; }
+.iv-trip__arrow--next { right: var(--space-3); left: auto; }
+.iv-trip__arrow:hover { background: var(--lime); }
+.iv-trip__thumbs { display: flex; gap: var(--space-2); padding: 3px; overflow-x: auto; scrollbar-width: none; }
+.iv-trip__thumbs button { flex: 0 0 64px; height: 64px; padding: 0; border: 0; border-radius: var(--radius-sm); overflow: hidden; background: var(--light-grey); opacity: .6; cursor: pointer; }
+.iv-trip__thumbs button[aria-current] { outline: 3px solid var(--blue); opacity: 1; }
+.iv-trip__thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.iv-trip__arrow:focus-visible, .iv-trip__thumbs button:focus-visible { outline: 3px solid var(--black); outline-offset: 0; }
+.iv-trip__slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.iv-trip__slide:first-child::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .62), rgb(0 0 0 / 0) 60%); }
 .iv-trip__poster .iv-headline { position: relative; z-index: 1; margin: 0; }
 .iv-trip__poster .iv-headline__kicker { font-weight: 800; opacity: .6; }
 .iv-trip__poster .iv-dot { color: var(--lime); }

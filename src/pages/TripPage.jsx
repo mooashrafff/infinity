@@ -4,6 +4,7 @@ import { Headline } from '../components/Headline'
 import { Button } from '../components/Button'
 import { CustomTrip } from '../components/CustomTrip'
 import { Faq } from '../components/Faq'
+import { TripPhotos } from '../components/TripPhotos'
 import { createReservation, day, tripsPromise } from '../lib/api'
 import { setSeo } from '../lib/seo'
 
@@ -74,10 +75,9 @@ export default function TripPage() {
     <>
       <section className="iv-trip">
         <aside className="iv-trip__info">
-          <div className="iv-trip__poster">
-            <img src={trip.images[0] ?? trip.image ?? placeholder} alt="" />
+          <TripPhotos key={trip.slug} name={trip.name} images={trip.images.length ? trip.images : [trip.image ?? placeholder]}>
             <Headline as="h1" size="xl" tone="white" kicker="Trip to">{trip.name}<span className="iv-dot">.</span></Headline>
-          </div>
+          </TripPhotos>
           <h2 className="iv-trip__sub">Program Inclusions</h2>
           <ul className="iv-trip__list">
             {trip.inclusions.map((x) => <li key={x}>{x}</li>)}
