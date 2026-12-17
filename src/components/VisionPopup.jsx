@@ -4,24 +4,21 @@ import { Button } from './Button'
 import { Popup } from './Popup'
 import { useContent } from '../lib/content'
 
-const KEY = 'iv-vision-seen'
-// storage can be blocked by the browser: then it simply shows again on the next page load
-const seen = () => { try { return sessionStorage.getItem(KEY) } catch { return null } }
-const remember = () => { try { sessionStorage.setItem(KEY, '1') } catch { /* blocked */ } }
+let seen = false // until the page is loaded again
 
-// Opens on the first real scroll of the home page, once per visit (browser tab)
+// Opens on the first real scroll of the home page, once per page load: not again when a guest comes back from a trip page
 export function VisionPopup() {
   const c = useContent('vision')
   const { hidden, button } = useContent('vision_popup')
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    if (hidden || seen()) return
+    if (hidden || seen) return
     const onScroll = () => {
       if (window.scrollY < 120 || location.hash) return // a #link scrolls on its own: don't interrupt it
       window.removeEventListener('scroll', onScroll)
       if (document.querySelector('dialog[open]')) return
-      remember()
+      seen = true
       setOpen(true)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
