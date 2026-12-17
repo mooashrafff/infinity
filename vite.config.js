@@ -48,5 +48,7 @@ function seoFiles(env) {
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
+  // a dot before the hash: browsers kept a wrong answer under the old names (name-hash.js) for up to a year
+  build: { rollupOptions: { output: { chunkFileNames: 'assets/[name].[hash].js' } } },
   plugins: [react(), seoFiles(loadEnv(mode, import.meta.dirname, 'VITE_'))],
 }))
