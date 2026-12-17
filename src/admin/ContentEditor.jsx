@@ -46,7 +46,7 @@ export function Content({ act, dirty, only, except }) {
 
   if (missing) {
     return (
-      <div className="ad-setup">
+      <div className="mgr-setup">
         <h1>One step left</h1>
         <p>The database needs one new table before you can edit the website here.</p>
         <ol>
@@ -67,10 +67,10 @@ export function Content({ act, dirty, only, except }) {
   }
 
   return (
-    <section className="ad-trips">
-      <aside className="ad-trips__list">
+    <section className="mgr-trips">
+      <aside className="mgr-trips__list">
         {shown.map((g) => (
-          <div key={g.name} className="ad-group">
+          <div key={g.name} className="mgr-group">
             <h2>{g.name}</h2>
             <ul>
               {g.sections.map((s) => (
@@ -156,17 +156,17 @@ function SectionEditor({ section, page, row, act, dirty, onSaved }) {
   }
 
   return (
-    <form className="ad-edit" onSubmit={onSubmit}>
-      <div className="ad__bar ad-savebar">
+    <form className="mgr-edit" onSubmit={onSubmit}>
+      <div className="mgr__bar mgr-savebar">
         <h1>{label}</h1>
         {hide && (
-          <label className="ad__toggle">
+          <label className="mgr__toggle">
             <input type="checkbox" disabled={busy} checked={!draft.hidden} onChange={(e) => change({ ...draft, hidden: !e.target.checked })} />
             {draft.hidden ? 'Hidden' : 'Shown on site'}
           </label>
         )}
-        <a className="ad__link" href={page} target="_blank" rel="noreferrer">View on site ↗</a>
-        <span className="ad-savebar__actions">
+        <a className="mgr__link" href={page} target="_blank" rel="noreferrer">View on site ↗</a>
+        <span className="mgr-savebar__actions">
           {changed && <Button type="button" variant="outline" disabled={busy} onClick={undo}>Undo</Button>}
           <Button type="submit" disabled={busy || !changed}>{busy ? 'Please wait...' : changed ? 'Save' : 'Saved'}</Button>
         </span>
@@ -182,7 +182,7 @@ function SectionEditor({ section, page, row, act, dirty, onSaved }) {
 function Fields({ fields, value, onChange, upload }) {
   const set = (name, v) => onChange({ ...value, [name]: v })
   return (
-    <div className="ad__grid">
+    <div className="mgr__grid">
       {fields.map((f) => {
         const v = value[f.name] ?? (isArray(f) ? [] : '')
         const hint = f.hint && <small>{f.hint}</small>
@@ -190,10 +190,10 @@ function Fields({ fields, value, onChange, upload }) {
         if (f.type === 'list') return <List key={f.name} field={f} items={v} onChange={(x) => set(f.name, x)} upload={upload} />
         if (f.type === 'photos') return <Photos key={f.name} field={f} list={v} upload={upload} onChange={(x) => set(f.name, x)} />
         if (f.type === 'photo') return <Photos key={f.name} field={f} list={v ? [v] : []} upload={upload} onChange={(x) => set(f.name, x[0] ?? '')} />
-        if (f.type === 'area') return <label key={f.name} className="ad__wide">{f.label}{hint}<textarea rows={f.rows ?? 3} {...common} /></label>
+        if (f.type === 'area') return <label key={f.name} className="mgr__wide">{f.label}{hint}<textarea rows={f.rows ?? 3} {...common} /></label>
         if (f.type === 'lines') {
           return (
-            <label key={f.name} className="ad__wide">{f.label}{hint}
+            <label key={f.name} className="mgr__wide">{f.label}{hint}
               <textarea rows={f.rows ?? 4} {...common} value={v.join('\n')} onChange={(e) => set(f.name, e.target.value ? e.target.value.split('\n') : [])} />
             </label>
           )
@@ -237,18 +237,18 @@ function List({ field, items, onChange, upload }) {
     for (const d of list.current.querySelectorAll(':scope > details')) d.open = false
   }
   return (
-    <div ref={list} className="ad__wide ad-list" role="group" aria-label={label}>
+    <div ref={list} className="mgr__wide mgr-list" role="group" aria-label={label}>
       <b>{label}</b>{hint && <small>{hint}</small>}
-      {items.length === 0 && <p className="ad__muted">Nothing here yet.</p>}
+      {items.length === 0 && <p className="mgr__muted">Nothing here yet.</p>}
       {items.map((x, i) => (
         // a required field inside a closed item can't show its error, so open the item first
-        <details key={i} className="ad-item" onInvalidCapture={(e) => { e.currentTarget.open = true }}>
+        <details key={i} className="mgr-item" onInvalidCapture={(e) => { e.currentTarget.open = true }}>
           <summary>{name(x, i)}</summary>
           <Fields fields={fields} value={x} upload={upload} onChange={(v) => onChange(items.map((y, j) => (j === i ? v : y)))} />
-          <div className="ad-row">
-            <button type="button" className="ad__link" disabled={i === 0} onClick={() => move(i, -1)}>Move up</button>
-            <button type="button" className="ad__link" disabled={i === items.length - 1} onClick={() => move(i, 1)}>Move down</button>
-            <button type="button" className="ad__danger" onClick={() => remove(i)}>Delete</button>
+          <div className="mgr-row">
+            <button type="button" className="mgr__link" disabled={i === 0} onClick={() => move(i, -1)}>Move up</button>
+            <button type="button" className="mgr__link" disabled={i === items.length - 1} onClick={() => move(i, 1)}>Move down</button>
+            <button type="button" className="mgr__danger" onClick={() => remove(i)}>Delete</button>
           </div>
         </details>
       ))}
@@ -268,20 +268,20 @@ function Photos({ field, list, onChange, upload }) {
     if (paths.length) onChange(many ? [...list, ...paths] : paths)
   }
   return (
-    <div className="ad__wide" role="group" aria-label={field.label}>
+    <div className="mgr__wide" role="group" aria-label={field.label}>
       <b>{field.label}</b>{field.hint && <small> {field.hint}</small>}
-      <div className="ad-photos">
+      <div className="mgr-photos">
         {list.map((p, i) => (
           <figure key={i}>
             <img src={photo(p)} alt="" />
             <figcaption>
-              {many && (i === 0 ? 'First' : <button type="button" className="ad__link" onClick={() => onChange([p, ...list.filter((_, j) => j !== i)])}>Make first</button>)}
-              {(many || !field.required) && <button type="button" className="ad__danger" onClick={() => onChange(list.filter((_, j) => j !== i))}>Remove</button>}
+              {many && (i === 0 ? 'First' : <button type="button" className="mgr__link" onClick={() => onChange([p, ...list.filter((_, j) => j !== i)])}>Make first</button>)}
+              {(many || !field.required) && <button type="button" className="mgr__danger" onClick={() => onChange(list.filter((_, j) => j !== i))}>Remove</button>}
             </figcaption>
           </figure>
         ))}
         {!(field.max && list.length >= field.max) && (
-          <label className="ad-photos__add">{many ? '+ Add photos' : list.length ? 'Replace photo' : '+ Add photo'}<input type="file" multiple={many} accept={photoTypes} onChange={pick} /></label>
+          <label className="mgr-photos__add">{many ? '+ Add photos' : list.length ? 'Replace photo' : '+ Add photo'}<input type="file" multiple={many} accept={photoTypes} onChange={pick} /></label>
         )}
       </div>
     </div>

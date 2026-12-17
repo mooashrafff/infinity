@@ -56,12 +56,12 @@ export default function AdminPage() {
     }
   }, [])
 
-  if (session === undefined) return <p className="ad-center">Loading...</p>
+  if (session === undefined) return <p className="mgr-center">Loading...</p>
   if (!session) return <Login />
-  if (isAdmin === null) return <p className="ad-center">Checking access...</p>
+  if (isAdmin === null) return <p className="mgr-center">Checking access...</p>
   if (!isAdmin) {
     return (
-      <div className="ad-center">
+      <div className="mgr-center">
         <p>{session.user.email} is not an admin.</p>
         <Button variant="outline" onClick={() => db.auth.signOut()}>Sign out</Button>
       </div>
@@ -69,19 +69,19 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="ad">
-      <header className="ad__top">
-        <Link to="/" className="ad__brand">Infinity Vibes <span>admin</span></Link>
-        <nav className="ad__tabs" aria-label="Admin sections">
+    <div className="mgr">
+      <header className="mgr__top">
+        <Link to="/" className="mgr__brand">Infinity Vibes <span>admin</span></Link>
+        <nav className="mgr__tabs" aria-label="Admin sections">
           {[['reservations', 'Reservations'], ['trips', 'Trips'], ['events', 'Events'], ['website', 'Website']].map(([k, label]) => (
             <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => { if (!dirty.current || confirm('Leave without saving your changes?')) setTab(k) }}>{label}</button>
           ))}
         </nav>
-        <span className="ad__who">{session.user.email}</span>
-        <button type="button" className="ad__link" onClick={() => db.auth.signOut()}>Sign out</button>
+        <span className="mgr__who">{session.user.email}</span>
+        <button type="button" className="mgr__link" onClick={() => db.auth.signOut()}>Sign out</button>
       </header>
-      {flash && <p className={`ad__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
-      <main className="ad__main">
+      {flash && <p className={`mgr__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
+      <main className="mgr__main">
         {tab === 'reservations' && <Reservations act={act} />}
         {tab === 'trips' && <Trips act={act} />}
         {tab === 'events' && <Content key="events" act={act} dirty={dirty} only="Events" />}
@@ -103,11 +103,11 @@ function Login() {
     setError(error ? error.message : '')
   }
   return (
-    <form className="ad-login" onSubmit={onSubmit}>
+    <form className="mgr-login" onSubmit={onSubmit}>
       <h1>Admin sign in</h1>
       <label>Email<input name="email" type="email" required autoComplete="username" /></label>
       <label>Password<input name="password" type="password" required autoComplete="current-password" /></label>
-      {error && <p className="ad__error" role="alert">{error}</p>}
+      {error && <p className="mgr__error" role="alert">{error}</p>}
       <Button type="submit" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</Button>
     </form>
   )
@@ -148,22 +148,22 @@ function Reservations({ act }) {
 
   return (
     <section>
-      <div className="ad__bar">
+      <div className="mgr__bar">
         <h1>Reservations</h1>
         <Button variant="outline" onClick={load}>Refresh</Button>
       </div>
-      <div className="ad__chips" role="group" aria-label="Filter by status">
+      <div className="mgr__chips" role="group" aria-label="Filter by status">
         {[['open', 'All open', rows.length - counts.cancelled], ...statuses.map(([k, l]) => [k, l, counts[k]]), ['all', 'Everything', rows.length]].map(([k, l, n]) => (
           <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}>{l} <b>{n}</b></button>
         ))}
       </div>
-      <input className="ad__search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, phone, email or trip..." aria-label="Search reservations" />
+      <input className="mgr__search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, phone, email or trip..." aria-label="Search reservations" />
 
-      {shown.length === 0 ? <p className="ad__muted">No reservations here.</p> : (
-        <div className="ad__tablewrap">
-          <table className="ad__table">
+      {shown.length === 0 ? <p className="mgr__muted">No reservations here.</p> : (
+        <div className="mgr__tablewrap">
+          <table className="mgr__table">
             <thead>
-              <tr><th>Booked</th><th>Guest</th><th>Trip</th><th>Package</th><th>Pax</th><th>Total</th><th>Status</th><th><span className="ad__sr">Actions</span></th></tr>
+              <tr><th>Booked</th><th>Guest</th><th>Trip</th><th>Package</th><th>Pax</th><th>Total</th><th>Status</th><th><span className="mgr__sr">Actions</span></th></tr>
             </thead>
             <tbody>
               {shown.map((r) => (
@@ -173,7 +173,7 @@ function Reservations({ act }) {
                     <b>{r.name}</b>
                     <a href={`tel:${r.phone.replace(/[^\d+]/g, '')}`}>{r.phone}</a>
                     {r.email && <a href={`mailto:${r.email}`}>{r.email}</a>}
-                    {r.notes && <small className="ad__note">{r.notes}</small>}
+                    {r.notes && <small className="mgr__note">{r.notes}</small>}
                   </td>
                   <td>
                     <b>{r.departure?.option?.trip?.name ?? '?'}</b>
@@ -187,7 +187,7 @@ function Reservations({ act }) {
                       {statuses.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                     </select>
                   </td>
-                  <td><button type="button" className="ad__danger" onClick={() => remove(r)} aria-label={`Delete ${r.name}'s reservation`}>Delete</button></td>
+                  <td><button type="button" className="mgr__danger" onClick={() => remove(r)} aria-label={`Delete ${r.name}'s reservation`}>Delete</button></td>
                 </tr>
               ))}
             </tbody>
@@ -230,21 +230,21 @@ function Trips({ act }) {
   const trip = trips.find((t) => t.id === selected)
 
   return (
-    <section className="ad-trips">
-      <aside className="ad-trips__list">
-        <div className="ad__bar"><h1>Trips</h1><Button onClick={addTrip}>+ New</Button></div>
+    <section className="mgr-trips">
+      <aside className="mgr-trips__list">
+        <div className="mgr__bar"><h1>Trips</h1><Button onClick={addTrip}>+ New</Button></div>
         <ul>
           {trips.map((t) => (
             <li key={t.id}>
               <button type="button" aria-current={t.id === selected ? 'true' : undefined} onClick={() => setSelected(t.id)}>
-                <span className={`ad__dot ad__dot--${t.tone}`} aria-hidden="true" />{t.name}
+                <span className={`mgr__dot mgr__dot--${t.tone}`} aria-hidden="true" />{t.name}
                 {!t.published && <small>hidden</small>}
               </button>
             </li>
           ))}
         </ul>
       </aside>
-      {trip ? <TripEditor key={trip.id} trip={trip} booked={booked} act={act} reload={load} onDeleted={() => setSelected(null)} /> : <p className="ad__muted">Pick a trip or create one.</p>}
+      {trip ? <TripEditor key={trip.id} trip={trip} booked={booked} act={act} reload={load} onDeleted={() => setSelected(null)} /> : <p className="mgr__muted">Pick a trip or create one.</p>}
     </section>
   )
 }
@@ -289,17 +289,17 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
   }, `${trip.name} deleted`)
 
   return (
-    <div className="ad-edit">
-      <div className="ad__bar">
+    <div className="mgr-edit">
+      <div className="mgr__bar">
         <h2>{trip.name}</h2>
-        <label className="ad__toggle">
+        <label className="mgr__toggle">
           <input type="checkbox" checked={trip.published} onChange={(e) => saveTrip({ published: e.target.checked })} />
           {trip.published ? 'Published' : 'Hidden'}
         </label>
-        {trip.published && <a className="ad__link" href={`/destinations/${trip.slug}`} target="_blank" rel="noreferrer">View on site ↗</a>}
+        {trip.published && <a className="mgr__link" href={`/destinations/${trip.slug}`} target="_blank" rel="noreferrer">View on site ↗</a>}
       </div>
 
-      <fieldset className="ad__grid">
+      <fieldset className="mgr__grid">
         <legend>Details</legend>
         <label>Name<input defaultValue={trip.name} required onBlur={onBlurSave('name', (v) => v.trim())} /></label>
         <label>URL slug<input defaultValue={trip.slug} pattern="[a-z0-9-]+" title="lowercase letters, numbers and dashes" onBlur={onBlurSave('slug', slugify)} /><small>/destinations/{trip.slug}</small></label>
@@ -307,8 +307,8 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
           <select value={trip.tone} onChange={(e) => saveTrip({ tone: e.target.value })}>{tones.map((t) => <option key={t}>{t}</option>)}</select>
         </label>
         <label>Order on site<input type="number" defaultValue={trip.sort} onBlur={onBlurSave('sort', Number)} /></label>
-        <label className="ad__wide">Meeting point<input defaultValue={trip.meeting_point ?? ''} onBlur={onBlurSave('meeting_point', (v) => v.trim() || null)} /></label>
-        <label className="ad__wide">What's included <small>one per line</small>
+        <label className="mgr__wide">Meeting point<input defaultValue={trip.meeting_point ?? ''} onBlur={onBlurSave('meeting_point', (v) => v.trim() || null)} /></label>
+        <label className="mgr__wide">What's included <small>one per line</small>
           <textarea rows="5" defaultValue={trip.inclusions.join('\n')} onBlur={(e) => {
             const v = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean)
             if (v.join('\n') !== trip.inclusions.join('\n')) saveTrip({ inclusions: v })
@@ -318,34 +318,35 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
 
       <fieldset>
         <legend>Photos <small>jpg, png or webp, made smaller automatically</small></legend>
-        <div className="ad-photos">
+        <div className="mgr-photos">
           <figure>
-            {trip.cover_image ? <img src={photo(trip.cover_image)} alt="" /> : <div className="ad-photos__empty">No cover</div>}
-            <figcaption>Card cover <label className="ad__file">Replace<input type="file" accept={photoTypes} onChange={(e) => { setCover(e.target.files[0]); e.target.value = '' }} /></label></figcaption>
+            {trip.cover_image ? <img src={photo(trip.cover_image)} alt="" /> : <div className="mgr-photos__empty">No cover</div>}
+            <figcaption>Card cover <label className="mgr__file">Replace<input type="file" accept={photoTypes} onChange={(e) => { setCover(e.target.files[0]); e.target.value = '' }} /></label></figcaption>
           </figure>
           {trip.images.map((p, i) => (
             <figure key={p}>
               <img src={photo(p)} alt="" />
               <figcaption>
-                {i === 0 ? 'Trip page main' : <button type="button" className="ad__link" onClick={() => movePhoto(i)}>Make main</button>}
-                <button type="button" className="ad__danger" onClick={() => removePhoto(p)}>Remove</button>
+                {i === 0 ? 'Trip page main' : <button type="button" className="mgr__link" onClick={() => movePhoto(i)}>Make main</button>}
+                <button type="button" className="mgr__danger" onClick={() => removePhoto(p)}>Remove</button>
               </figcaption>
             </figure>
           ))}
-          <label className="ad-photos__add">+ Add trip page photos<input type="file" multiple accept={photoTypes} onChange={(e) => { addPhotos([...e.target.files]); e.target.value = '' }} /></label>
+          <label className="mgr-photos__add">+ Add trip page photos<input type="file" multiple accept={photoTypes} onChange={(e) => { addPhotos([...e.target.files]); e.target.value = '' }} /></label>
         </div>
       </fieldset>
 
       <fieldset>
         <legend>Durations &amp; departure dates</legend>
+        {trip.trip_options.length === 0 && <p className="mgr__muted">First add how long the trip is. Then you can add its dates.</p>}
         {trip.trip_options.map((o) => (
-          <div key={o.id} className="ad-option">
-            <div className="ad-row">
+          <div key={o.id} className="mgr-option">
+            <div className="mgr-row">
               <input aria-label="Duration" defaultValue={o.label} onBlur={(e) => e.target.value.trim() !== o.label && save('trip_options', o.id, { label: e.target.value.trim() })} />
-              <button type="button" className="ad__danger" onClick={() => del('trip_options', o.id, `${o.label} and its dates`)}>Delete duration</button>
+              <button type="button" className="mgr__danger" onClick={() => del('trip_options', o.id, `${o.label} and its dates`)}>Delete duration</button>
             </div>
-            <table className="ad__table ad__table--compact">
-              <thead><tr><th>Date</th><th>Seats</th><th>Booked</th><th><span className="ad__sr">Actions</span></th></tr></thead>
+            <table className="mgr__table mgr__table--compact">
+              <thead><tr><th>Date</th><th>Seats</th><th>Booked</th><th><span className="mgr__sr">Actions</span></th></tr></thead>
               <tbody>
                 {o.departures.map((d) => {
                   const taken = booked[d.id] ?? 0
@@ -358,13 +359,13 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
                         if (v !== d.seats) save('departures', d.id, { seats: v })
                       }} /></td>
                       <td className={d.seats && taken >= d.seats ? 'is-full' : ''}>{taken}{d.seats ? ` / ${d.seats}` : ''}</td>
-                      <td><button type="button" className="ad__danger" onClick={() => del('departures', d.id, `the ${day(d.departs_on)} departure`)}>Delete</button></td>
+                      <td><button type="button" className="mgr__danger" onClick={() => del('departures', d.id, `the ${day(d.departs_on)} departure`)}>Delete</button></td>
                     </tr>
                   )
                 })}
               </tbody>
             </table>
-            <form className="ad-row" onSubmit={(e) => {
+            <form className="mgr-row" onSubmit={(e) => {
               e.preventDefault()
               const f = new FormData(e.currentTarget)
               insert('departures', { option_id: o.id, departs_on: f.get('date'), seats: f.get('seats') ? Number(f.get('seats')) : null }, 'Date added')
@@ -376,7 +377,7 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
             </form>
           </div>
         ))}
-        <form className="ad-row" onSubmit={(e) => {
+        <form className="mgr-row" onSubmit={(e) => {
           e.preventDefault()
           insert('trip_options', { trip_id: trip.id, label: new FormData(e.currentTarget).get('label').trim(), sort: trip.trip_options.length + 1 }, 'Duration added')
           e.currentTarget.reset()
@@ -387,9 +388,9 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
       </fieldset>
 
       <fieldset>
-        <legend>Packages <small>price per person, empty = on request</small></legend>
-        <table className="ad__table ad__table--compact">
-          <thead><tr><th>Name</th><th>Board</th><th>Price (EGP)</th><th><span className="ad__sr">Actions</span></th></tr></thead>
+        <legend>Packages <small>one per hotel or option. Price per person, empty = on request</small></legend>
+        <table className="mgr__table mgr__table--compact">
+          <thead><tr><th>Name</th><th>Board</th><th>Price (EGP)</th><th><span className="mgr__sr">Actions</span></th></tr></thead>
           <tbody>
             {trip.packages.map((p) => (
               <tr key={p.id}>
@@ -399,26 +400,26 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
                   const v = e.target.value ? Number(e.target.value) : null
                   if (v !== p.price_egp) save('packages', p.id, { price_egp: v })
                 }} /></td>
-                <td><button type="button" className="ad__danger" onClick={() => del('packages', p.id, p.name)}>Delete</button></td>
+                <td><button type="button" className="mgr__danger" onClick={() => del('packages', p.id, p.name)}>Delete</button></td>
               </tr>
             ))}
           </tbody>
         </table>
-        <form className="ad-row" onSubmit={(e) => {
+        <form className="mgr-row" onSubmit={(e) => {
           e.preventDefault()
           const f = new FormData(e.currentTarget)
           insert('packages', { trip_id: trip.id, name: f.get('name').trim(), board: f.get('board').trim() || 'As described', price_egp: f.get('price') ? Number(f.get('price')) : null, sort: trip.packages.length + 1 }, 'Package added')
           e.currentTarget.reset()
         }}>
-          <input name="name" required placeholder="Package name" aria-label="New package name" />
+          <input name="name" required placeholder="Package or hotel name" aria-label="New package name" />
           <input name="board" placeholder="Board (e.g. Half Board)" aria-label="New package board" />
           <input name="price" type="number" min="0" placeholder="Price" aria-label="New package price" />
           <Button type="submit" variant="outline">Add package</Button>
         </form>
       </fieldset>
 
-      <div className="ad__dangerzone">
-        <button type="button" className="ad__danger" onClick={deleteTrip}>Delete trip</button>
+      <div className="mgr__dangerzone">
+        <button type="button" className="mgr__danger" onClick={deleteTrip}>Delete trip</button>
       </div>
     </div>
   )
