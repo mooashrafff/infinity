@@ -1,0 +1,42 @@
+.iv-mkt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); padding: var(--space-12) var(--space-6) var(--space-8); }
+.iv-mkt .iv-dot { color: var(--blue); }
+.iv-mkt__head { display: grid; justify-items: center; gap: var(--space-6); text-align: center; }
+.iv-mkt__head .iv-headline { font-size: clamp(40px, 7vw, 88px); }
+.iv-mkt__head .iv-headline__kicker { font-weight: 800; opacity: .3; }
+.iv-mkt__head p { margin: 0; max-width: 640px; color: var(--ink-muted); }
+
+/* the student network: the one thing on this page a brand has to notice */
+.iv-mkt__reach { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-8) var(--space-12); padding: var(--space-16) var(--space-12); border-radius: var(--radius-lg); background: var(--lime); color: var(--black); }
+.iv-mkt__number { margin: 0; }
+.iv-mkt__number .iv-numbers__value { color: var(--blue); font-size: clamp(96px, 19vw, 260px); line-height: .85; }
+.iv-mkt__about { display: grid; gap: var(--space-4); }
+.iv-mkt__about h2 { margin: 0; font: 800 clamp(30px, 4vw, 56px)/1 var(--font-display); text-transform: uppercase; }
+.iv-mkt__about p { margin: 0; max-width: 480px; }
+.iv-mkt__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.iv-mkt__actions .iv-btn--outline { border-color: var(--black); color: var(--black); }
+.iv-mkt__actions .iv-btn--outline:hover { background: var(--black); color: var(--white); }
+@media (max-width: 800px) {
+  .iv-mkt { gap: var(--space-8); padding: var(--space-8) var(--space-4); }
+  .iv-mkt__reach { grid-template-columns: minmax(0, 1fr); padding: var(--space-8) var(--space-6); }
+  .iv-mkt__number .iv-numbers__value { font-size: clamp(72px, 27vw, 200px); }
+}
+
+/* what we do: traditional agency vs us */
+.iv-ways { display: grid; gap: var(--space-8); margin: var(--space-8) var(--space-6) var(--space-12); padding: var(--space-16) var(--space-12); border-radius: var(--radius-lg); background: var(--black); color: var(--white); }
+.iv-ways__head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: var(--space-4) var(--space-12); }
+.iv-ways .iv-headline { color: var(--white); line-height: .95; }
+.iv-ways .iv-headline__kicker { font-weight: 800; opacity: .5; }
+.iv-ways .iv-dot { color: var(--lime); }
+.iv-ways__head p { margin: 0; max-width: 480px; }
+.iv-ways__list { margin: 0; padding: 0; list-style: none; }
+.iv-ways__list li { display: grid; grid-template-columns: 1fr 1fr 1.2fr; align-items: center; gap: var(--space-4) var(--space-8); padding: var(--space-6) 0; border-top: 1px solid #333; }
+.iv-ways__list h3 { margin: 0; font: 800 clamp(20px, 2vw, 26px)/1.1 var(--font-display); text-transform: uppercase; }
+.iv-ways__list p { display: grid; gap: var(--space-1); margin: 0; font: 400 16px/1.45 var(--font-sans); }
+.iv-ways__list span { font: 600 12px/1.4 var(--font-sans); }
+.iv-ways__old { color: #b3b3b3; }
+.iv-ways__old s { text-decoration-thickness: 2px; }
+.iv-ways__list .iv-ways__ours { padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--lime); color: var(--black); font-weight: 600; }
+@media (max-width: 800px) {
+  .iv-ways { margin: var(--space-4) var(--space-4) var(--space-8); padding: var(--space-8) var(--space-6); }
+  .iv-ways__head, .iv-ways__list li { grid-template-columns: minmax(0, 1fr); }
+}

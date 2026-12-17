@@ -1,10 +1,10 @@
 import { Suspense } from 'react'
+import { Navigate, useLocation } from 'react-router-dom'
 import { Lines } from '../components/Lines'
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
 import { Headline } from '../components/Headline'
 import ScrollExpand from '../components/ScrollExpand'
-import { Partners } from '../components/Partners'
 import { Vision } from '../components/Vision'
 import { Values } from '../components/Values'
 import { Numbers } from '../components/Numbers'
@@ -18,6 +18,7 @@ const crop = { '/imgs/hero.jpeg': '58% 50%', '/imgs/about-sunset.jpg': '50% 70%'
 export default function AboutPage() {
   const intro = useContent('about_intro')
   const big = useContent('about_photo')
+  if (useLocation().hash === '#partners') return <Navigate to="/marketing#partners" replace /> // links shared before the partners part moved
   return (
     <>
       <section className="iv-abouthero">
@@ -45,7 +46,6 @@ export default function AboutPage() {
       <Vision />
       <Values />
       <Numbers />
-      <Partners />
       <Gallery />
       <Faq />
       <Suspense fallback={null}><CtaBanner /></Suspense>

@@ -14,9 +14,13 @@ export const pages = {
     title: 'Event Planning, Ushers and Ticketing in Egypt | Infinity Vibes',
     description: 'Infinity Vibes plans, produces and runs events in Egypt: ushers, production, ticketing and attendance systems for any event.',
   },
+  '/marketing': {
+    title: 'Marketing Services and Student Marketers in Egypt | Infinity Vibes',
+    description: 'Marketing in Egypt, not the traditional way: 600+ student marketers, social media content, brand activations, launches, campaigns and partnerships.',
+  },
   '/about': {
-    title: 'About Infinity Vibes | Travel, Events and Brand Partnerships',
-    description: 'One vision, infinite experiences. Meet Infinity Vibes, the Cairo team behind group trips, events and brand partnerships in Egypt.',
+    title: 'About Infinity Vibes | Travel, Events and Marketing',
+    description: 'One vision, infinite experiences. Meet Infinity Vibes, the Cairo team behind group trips, events and marketing in Egypt.',
   },
   '/terms': { title: 'Terms & Conditions | Infinity Vibes', description: 'Terms and conditions for booking a trip with Infinity Vibes.' },
   '/privacy': { title: 'Privacy Policy | Infinity Vibes', description: 'How Infinity Vibes collects and uses your personal data.' },

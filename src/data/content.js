@@ -109,6 +109,28 @@ export const defaults = {
       { to: 4, suffix: '', label: 'Years in events' },
     ],
   },
+
+  /* marketing services */
+  marketing: {
+    kicker: 'Marketing services', title: 'powered by students',
+    text: 'We help brands reach students across Egypt through people their own age, and through the trips and events they love.',
+    number: 600, reach: 'Student marketers all over Egypt',
+    reach_text: 'A network of students ready to spread the word about your brand to the people around them.',
+    button: 'Ask about marketing',
+  },
+  marketing_services: {
+    kicker: 'We do everything in marketing.', title: 'Just not the traditional way',
+    text: 'We are not a traditional agency. We put your brand inside real experiences, with real people who talk about it.',
+    old_label: 'Traditional agency', our_label: 'Infinity Vibes',
+    items: [
+      { title: 'Student marketing', old: 'Posters and flyers nobody reads.', ours: 'Students who tell other students about you, face to face and online.' },
+      { title: 'Social media & content', old: 'Stock photos and scripted ads.', ours: 'Reels, stories and photos of real people living the moment with your brand.' },
+      { title: 'Brand activations', old: 'A booth people walk past.', ours: 'Games, challenges and experiences people want to join.' },
+      { title: 'Product launches', old: 'A press release and a banner.', ours: 'Your product in the hands of the right people, on a trip or at an event.' },
+      { title: 'Event marketing', old: 'Buy ads and hope people come.', ours: 'A community that invites its friends and fills the place with energy.' },
+      { title: 'Full campaigns', old: 'The same plan for every brand.', ours: 'One idea built around you, from the first thought to the last post.' },
+    ],
+  },
   partners: {
     kicker: 'What can a partnership', title: 'look like?',
     items: [
@@ -118,8 +140,10 @@ export const defaults = {
       { title: 'Exclusive Offers & Experiences', body: 'Give travelers access to special discounts, exclusive offers, and experiences designed around your brand.' },
     ],
     form: "Let's work together",
-    interests: ['Sponsor an event', 'Sponsor a trip', 'Become a partner', 'Something else'],
+    interests: ['Run a marketing campaign', 'Sponsor an event', 'Sponsor a trip', 'Become a partner', 'Something else'],
   },
+
+  /* about */
   gallery: {
     title: 'Moments from the road',
     photos: ['/imgs/about-group.jpg', '/imgs/gallery-snorkel-wide.jpg', '/imgs/about-sunset.jpg', '/imgs/gallery-snorkel-tall.jpg', '/imgs/about-group.jpg'],
@@ -141,7 +165,7 @@ export const defaults = {
       { topic: 'Partners & sponsors', q: 'How can my brand work with Infinity Vibes?', a: 'You can sponsor an event, sponsor a trip or become a partner. If you have a different idea, we would love to hear it.' },
       { topic: 'Partners & sponsors', q: 'What can a sponsorship include?', a: 'Product placement and gifts, social media content, brand activities during the trip or event, and special offers for our community. We agree on the details together.' },
       { topic: 'Partners & sponsors', q: 'What is the difference between a sponsor and a partner?', a: 'A sponsor usually supports one event or trip. A partner works with us over a longer time, across more than one experience.' },
-      { topic: 'Partners & sponsors', q: 'How do I send a partnership request?', a: 'Fill in the short form in the Partners section. It opens WhatsApp with your message ready, and you just press send. The form does not save your details on our website.' },
+      { topic: 'Partners & sponsors', q: 'How do I send a partnership request?', a: 'Fill in the short form on the Marketing Services page, under Partners. It opens WhatsApp with your message ready, and you just press send. The form does not save your details on our website.' },
     ],
   },
   cta: { title: 'Your next trip is already on the calendar', button: 'Browse all destinations' },

@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import DestinationsPage from './pages/DestinationsPage'
 import AboutPage from './pages/AboutPage'
 import EventsPage from './pages/EventsPage'
+import MarketingPage from './pages/MarketingPage'
 import TripPage from './pages/TripPage'
 import LegalPage from './pages/LegalPage'
 import { Headline } from './components/Headline'
@@ -88,6 +89,7 @@ export default function App() {
         <Route path="destinations" element={<DestinationsPage />} />
         <Route path="destinations/:slug" element={<TripPage />} />
         <Route path="events" element={<EventsPage />} />
+        <Route path="marketing" element={<MarketingPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="terms" element={<LegalPage doc="terms" />} />
         <Route path="privacy" element={<LegalPage doc="privacy" />} />

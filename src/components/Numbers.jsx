@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useContent } from '../lib/content'
 
 // counts from 0 to `to` once, the first time it scrolls into view
-function CountUp({ to, suffix = '', duration = 1600 }) {
+export function CountUp({ to, suffix = '', duration = 1600 }) {
   const ref = useRef(null)
   const [n, setN] = useState(0)
 

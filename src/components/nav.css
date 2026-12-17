@@ -2,7 +2,7 @@
 .iv-nav { display: flow-root; position: sticky; top: 0; z-index: 20; height: 80px; pointer-events: none; background: var(--surface); font-family: var(--font-sans); transition: background-color .2s; }
 .iv-nav.is-scrolled { background: transparent; }
 .iv-nav__bar { pointer-events: auto; display: flex; align-items: center; gap: var(--space-8); width: 100%; max-width: 100%; height: 80px; margin: 0 auto; padding: var(--space-3) var(--space-8); border: 2px solid transparent; border-radius: var(--radius-pill); background: var(--surface); transition: max-width .3s ease, height .3s ease, margin .3s ease, padding .3s ease, box-shadow .3s ease, transform .3s ease; }
-.is-scrolled .iv-nav__bar { max-width: min(920px, calc(100% - 32px)); height: 64px; margin-top: var(--space-2); padding: 6px 10px 6px var(--space-6); gap: var(--space-6); box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
+.is-scrolled .iv-nav__bar { max-width: min(1080px, calc(100% - 32px)); height: 64px; margin-top: var(--space-2); padding: 6px 10px 6px var(--space-6); gap: var(--space-6); box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
 .is-hidden .iv-nav__bar { transform: translateY(-130%); }
 .iv-nav__logo img { transition: height .3s ease; }
 .is-scrolled .iv-nav__logo img { height: 44px; }
@@ -36,7 +36,7 @@
 .iv-search__all:hover, .iv-search__all:focus-visible { text-decoration: underline; outline: none; }
 .iv-nav__search:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .iv-nav__burger, .iv-nav__menu { display: none; }
-@media (max-width: 1000px) {
+@media (max-width: 1120px) {
   .iv-nav__bar { padding: var(--space-3) var(--space-4); gap: var(--space-3); }
   .is-scrolled .iv-nav__bar { padding: 6px 8px 6px var(--space-4); }
   .iv-nav__links, .iv-nav__searchform { display: none; }
@@ -82,7 +82,7 @@
 .iv-nav__links a:nth-child(n+4) { animation-delay: .56s; }
 .iv-nav__search { animation-delay: .55s; }
 .iv-nav__bar > .iv-btn, .iv-nav__burger { animation-delay: .65s; }
-@media (max-width: 1000px) {
+@media (max-width: 1120px) {
   .iv-nav__menu nav a { animation: iv-nav-in .5s cubic-bezier(.16, 1, .3, 1) backwards; }
   .iv-nav__menu nav a:nth-child(2) { animation-delay: .06s; }
   .iv-nav__menu nav a:nth-child(3) { animation-delay: .12s; }

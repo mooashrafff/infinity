@@ -11,7 +11,7 @@ export function Footer() {
   const contact = [
     ...(c.instagram ? [{ label: 'Instagram', href: c.instagram, external: true }] : []),
     { label: 'WhatsApp', href: waLink(c.whatsapp), external: true },
-    { label: 'Partner with us', href: '/about#partners' },
+    { label: 'Partner with us', href: '/marketing#partners' },
   ]
   return (
     <footer className="iv-footer">

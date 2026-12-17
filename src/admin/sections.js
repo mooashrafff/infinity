@@ -84,16 +84,28 @@ const about = [
     name: 'items', label: 'Numbers', one: 'Number', type: 'list',
     fields: [text('label', 'Label', must), { name: 'to', label: 'Number', type: 'number', required: true }, text('suffix', 'After the number', { hint: 'Example: +' })],
   }] },
-  { key: 'partners', label: 'Partners & brand form', fields: [
-    kicker, title2, cards('Card'), text('form', 'Form title', must),
-    { name: 'interests', label: '"I want to" choices', type: 'lines', required: true, hint: 'One per line' },
-  ] },
   { key: 'gallery', label: 'Photo gallery', hide: true, fields: [title, { name: 'photos', label: 'Photos', type: 'photos' }] },
   { key: 'faq', label: 'Questions & answers', hide: true, fields: [kicker, title2, {
     name: 'items', label: 'Questions', one: 'Question', type: 'list', hint: 'Trip pages show the "Trips" questions only.',
     fields: [text('q', 'Question', must), { name: 'topic', label: 'Topic', type: 'select', options: ['Trips', 'Events', 'Partners & sponsors'] }, area('a', 'Answer', must)],
   }] },
   { key: 'cta', label: 'Next trips banner', hide: true, fields: [title, text('button', 'Button', must)] },
+]
+
+const marketing = [
+  { key: 'marketing', label: 'Top text & student marketers', fields: [
+    kicker, title2, area('text', 'Text'),
+    { name: 'number', label: 'Number of student marketers', type: 'number', required: true, hint: 'The site adds the +' },
+    text('reach', 'Title next to the number', must), area('reach_text', 'Text next to the number'), text('button', 'Button', must),
+  ] },
+  { key: 'marketing_services', label: 'What we do', hide: true, page: '/marketing#services', fields: [
+    kicker, title2, area('text', 'Text'), text('old_label', 'Label for the traditional way', must), text('our_label', 'Label for our way', must),
+    { name: 'items', label: 'Services', one: 'Service', type: 'list', fields: [text('title', 'Service', must), area('old', 'The traditional way (crossed out)'), area('ours', 'Our way', must)] },
+  ] },
+  { key: 'partners', label: 'Partners & brand form', page: '/marketing#partners', fields: [
+    kicker, title2, cards('Card'), text('form', 'Form title', must),
+    { name: 'interests', label: '"I want to" choices', type: 'lines', required: true, hint: 'One per line' },
+  ] },
 ]
 
 const legal = [['terms', 'Terms & Conditions'], ['privacy', 'Privacy Policy']].map(([key, label]) => ({
@@ -118,6 +130,7 @@ const site = [
 export const groups = [
   { name: 'Home page', page: '/', sections: home },
   { name: 'Events', page: '/events', sections: events },
+  { name: 'Marketing services', page: '/marketing', sections: marketing },
   { name: 'About us', page: '/about', sections: about },
   { name: 'Whole site', page: '/', sections: site },
 ]
