@@ -1,8 +1,7 @@
 /* meet the team: event badges hanging on lanyards */
-.iv-team { display: grid; gap: var(--space-12); margin: var(--space-8) var(--space-6); padding: var(--space-16) var(--space-8); border-radius: var(--radius-lg); background: var(--blue); color: var(--white); overflow: hidden; }
+.iv-team { display: grid; gap: var(--space-8); padding: var(--space-12) var(--space-6); overflow: hidden; }
 .iv-team__head { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
 .iv-team__head p { margin: 0; max-width: 520px; }
-.iv-team .iv-dot { color: var(--lime); }
 .iv-team__list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
 .iv-team__list li { width: 240px; opacity: 0; }
 .iv-team__list.is-in li { opacity: 1; animation: iv-team-drop 1.1s calc(var(--i) * 110ms) cubic-bezier(.16, 1, .3, 1) backwards; }
@@ -10,9 +9,9 @@
 /* everything turns around the top of the lanyard, like a real badge */
 .iv-team__swing { transform-origin: 50% 0; animation: iv-team-sway 5s calc(var(--i) * -1.3s) ease-in-out infinite; }
 .iv-team__lanyard { display: block; width: 120px; margin: 0 auto -22px; position: relative; z-index: 1; }
-.iv-team__lanyard path { fill: var(--lime); }
+.iv-team__lanyard path { fill: var(--blue); }
 .iv-team__lanyard rect { fill: var(--black); }
-.iv-team__badge { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-6); border-radius: var(--radius-lg); background: var(--white); color: var(--black); text-align: center; }
+.iv-team__badge { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-6); border: 4px solid var(--blue); border-radius: var(--radius-lg); background: var(--white); color: var(--black); text-align: center; }
 .iv-team__slot { width: 48px; height: 10px; border-radius: var(--radius-pill); background: var(--blue); }
 .iv-team__photo { display: grid; place-items: center; overflow: hidden; width: 100%; margin: var(--space-1) 0 var(--space-2); aspect-ratio: 4 / 5; border-radius: var(--radius-md); background: var(--light-grey); color: var(--blue); font: 800 56px/1 var(--font-display); }
 .iv-team__list li:nth-child(3n + 2) .iv-team__photo { background: var(--lime); }
@@ -27,11 +26,11 @@
 .iv-team__list li:active .iv-team__swing { animation: iv-team-swing 1.6s ease-in-out; }
 
 @media (max-width: 640px) {
-  .iv-team { gap: var(--space-8); margin: var(--space-4); padding: var(--space-12) var(--space-3) var(--space-8); }
+  .iv-team { gap: var(--space-6); padding: var(--space-8) var(--space-4); }
   .iv-team__list { gap: var(--space-6) var(--space-3); }
   .iv-team__list li { width: calc(50% - var(--space-3) / 2); }
   .iv-team__lanyard { width: 96px; margin-bottom: -18px; }
-  .iv-team__badge { gap: 6px; padding: var(--space-2) var(--space-2) var(--space-4); border-radius: 20px; }
+  .iv-team__badge { gap: 6px; padding: var(--space-2) var(--space-2) var(--space-4); border-width: 3px; border-radius: 20px; }
   .iv-team__slot { width: 36px; height: 8px; }
   .iv-team__photo { border-radius: 14px; font-size: 40px; }
   .iv-team__badge h3 { font-size: 16px; }

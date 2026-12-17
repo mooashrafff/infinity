@@ -29,7 +29,7 @@ export function Team() {
   return (
     <section className="iv-team" id="team">
       <div className="iv-team__head">
-        <Headline as="h2" size="l" tone="white" kicker={kicker}>{title}<span className="iv-dot">.</span></Headline>
+        <Headline as="h2" size="l" kicker={kicker}>{title}<span className="iv-dot">.</span></Headline>
         {text && <p className="body-l">{text}</p>}
       </div>
       <ul ref={list} className={`iv-team__list${seen ? ' is-in' : ''}`}>
