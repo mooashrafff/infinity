@@ -12,10 +12,7 @@ import { tr } from '../lib/lang'
 export default function Home() {
   return (
     <>
-      <Hero
-        image={{ desktop: '/imgs/hero-desktop.webp', mobile: '/imgs/hero-mobile.webp' }}
-        cutout={{ desktop: '/imgs/hero-cutout-desktop-t.webp', mobile: '/imgs/hero-cutout-mobile-t.webp' }}
-      />
+      <Hero />
       <Suspense fallback={<p className="iv-loading" role="status">{tr('Loading...')}</p>}><Destinations /><CustomTrip /></Suspense>
       <HowItWorks />
       <About />

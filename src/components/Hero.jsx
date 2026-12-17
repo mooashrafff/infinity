@@ -5,27 +5,20 @@ import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
 import { tr } from '../lib/lang'
 
-// Layers: photo (z0) < headline (z1) < cutout (z2) < sub/buttons (z3).
-// `image` / `cutout` = { desktop, mobile } urls. cutout = same photo, background removed (transparent PNG, same framing) so the headline sits behind the subject.
-// ponytail: flat blue + spark until photos exist
-export function Hero(builtIn) {
+// The built-in look: brand blue, a lime star, and the team cut out of their photo (transparent, so it works on both sides for Arabic).
+// A photo chosen in the admin replaces all of that and fills the box.
+export function Hero() {
   const c = useContent('hero')
-  // a photo chosen in the admin has no cut-out, so the headline simply sits on top of it
-  const image = c.photo ? { desktop: photo(c.photo), mobile: photo(c.photo) } : builtIn.image
-  const cutout = c.photo ? null : builtIn.cutout
   return (
-    <section className={`iv-hero${image ? " iv-hero--photo" : ""}`} style={image ? { '--hero-d': `url(${image.desktop})`, '--hero-m': `url(${image.mobile})` } : undefined}>
-      {!image && (
-        <svg className="iv-hero__spark" viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M50 0C54 32 68 46 100 50C68 54 54 68 50 100C46 68 32 54 0 50C32 46 46 32 50 0Z" />
-        </svg>
-      )}
+    <section className={`iv-hero ${c.photo ? 'iv-hero--photo' : 'iv-hero--team'}`} style={c.photo ? { '--hero': `url(${photo(c.photo)})` } : undefined}>
       <Headline size="xl" tone="white" className="iv-hero__title"><Lines text={c.title} /></Headline>
-      {cutout && (
-        <picture>
-          <source media="(max-width: 640px)" srcSet={cutout.mobile} />
-          <img className="iv-hero__cutout" src={cutout.desktop} alt="" />
-        </picture>
+      {!c.photo && (
+        <>
+          <svg className="iv-hero__spark" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 0C54 32 68 46 100 50C68 54 54 68 50 100C46 68 32 54 0 50C32 46 46 32 50 0Z" />
+          </svg>
+          <img className="iv-hero__team" src="/imgs/hero-team.webp" width="1360" height="896" fetchPriority="high" alt={tr('The Infinity Vibes team')} />
+        </>
       )}
       <div className="iv-hero__content">
         <p className="body-l iv-hero__sub">

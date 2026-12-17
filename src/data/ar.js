@@ -142,6 +142,7 @@ const texts = {
   /* home */
   'Travel together feel the vibe': 'سافر مع الصحبة\nوعِش الأجواء',
   'Infinity Vibes creates trips, events and brand experiences out of Cairo. Join a trip, plan your event, or partner with us.': 'Infinity Vibes تنظم الرحلات والفعاليات وتجارب العلامات التجارية من القاهرة. انضم إلى رحلة، أو خطط لفعاليتك، أو كن شريكًا لنا.',
+  'The Infinity Vibes team': 'فريق Infinity Vibes',
   'Book a trip': 'احجز رحلة',
   'How it works': 'كيف تحجز؟',
   "Let's go": 'هيا بنا',
