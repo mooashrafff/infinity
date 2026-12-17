@@ -19,7 +19,7 @@ const home = [
     { name: 'photo', label: 'Photo', type: 'photo', hint: 'Use a wide photo. "Remove" brings back the original one with the cut-out effect.' },
   ] },
   { key: 'vision_popup', label: 'Vision pop-up', hide: true, fields: [text('button', 'Button', { required: true, hint: 'Opens on the first scroll of the home page. Its texts are in About us, Our vision.' })] },
-  { key: 'custom_trip', label: 'Customize your trip', hide: true, fields: [title, area('text', 'Text', { hint: 'Also shown on the destinations and trip pages' }), text('button', 'Button', must)] },
+  { key: 'custom_trip', label: 'Customize your trip', hide: true, fields: [title, area('text', 'Text', { hint: 'Also shown on the trips pages' }), text('button', 'Button', must)] },
   { key: 'steps', label: 'How it works', hide: true, fields: [title, area('text', 'Text'), cards('Step', { max: 3, hint: 'The text shows only on the blue card in the middle.' })] },
   { key: 'offer', label: 'Offer', fields: [
     text('big', 'Offer', { hint: 'Example: 20% OFF. Leave it empty when there is no offer.' }),
@@ -123,8 +123,10 @@ const site = [
   { key: 'contact', label: 'Contact & footer', fields: [
     { name: 'whatsapp', label: 'WhatsApp number', type: 'tel', required: true, hint: 'With the country code, for example +20 10 1234 5678. Every WhatsApp button uses it.' },
     { name: 'instagram', label: 'Instagram link', type: 'url' },
+    text('email', 'Email', { required: true, hint: 'Shown on the contact page and in the footer. The contact form always sends to the inbox set in its Google script.' }),
     area('footer', 'Footer text'),
   ] },
+  { key: 'contact_page', label: 'Contact page', page: '/contact', fields: [kicker, title2, area('text', 'Text'), text('form', 'Form title', must)] },
   ...legal,
 ]
 

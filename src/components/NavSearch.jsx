@@ -46,7 +46,7 @@ export function NavSearch({ className, inputClassName, onDone }) {
     >
       <input
         className={inputClassName} name="q" type="search" value={q} onChange={(e) => { setQ(e.target.value); setOpen(true) }}
-        placeholder={tr('Search for a destination...')} aria-label={tr('Search destinations')} enterKeyHint="search"
+        placeholder={tr('Search for a trip...')} aria-label={tr('Search trips')} enterKeyHint="search"
         autoComplete="off" aria-controls={show ? id : undefined} aria-expanded={show}
       />
       {show && (
@@ -72,7 +72,7 @@ export function NavSearch({ className, inputClassName, onDone }) {
               })}
             </ul>
           )}
-          <Link to="/destinations" className="iv-search__all" onClick={reset}>{tr('See all destinations')}</Link>
+          <Link to="/destinations" className="iv-search__all" onClick={reset}>{tr('See all trips')}</Link>
         </div>
       )}
     </form>

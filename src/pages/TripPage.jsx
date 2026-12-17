@@ -167,7 +167,7 @@ export default function TripPage() {
                 {total != null && <><dt>{tr('Total')}</dt><dd>{egp(total)}</dd></>}
               </dl>
               <p>{tr('Thanks! We will contact you shortly to confirm your spot.')}</p>
-              <Button href="/destinations" variant="outline">{tr('See more destinations')}</Button>
+              <Button href="/destinations" variant="outline">{tr('See more trips')}</Button>
             </div>
           )}
         </div>

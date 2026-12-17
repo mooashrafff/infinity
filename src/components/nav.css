@@ -95,3 +95,5 @@
 
 /* a keyboard user tabbing into the hidden nav brings it back into view (:focus-visible, so a mouse click doesn't keep it pinned) */
 .iv-nav:has(:focus-visible) .iv-nav__bar { transform: none; }
+/* smaller laptops: the logo already goes home, so that link makes room for the search */
+@media (max-width: 1439px) { .iv-nav__links a[href="/"], .iv-nav__links a[href="/ar"], .iv-nav__links a[href="/ar/"] { display: none; } }

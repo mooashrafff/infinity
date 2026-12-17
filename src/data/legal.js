@@ -45,6 +45,7 @@ export const legal = {
       { h: 'What we collect', p: [
         'When you send a reservation request we collect your name, phone number, optional email address, the trip, date and package you chose, the number of travellers and any notes you write.',
         'The brand partnership and customize your trip forms are not stored on this website. They prepare a WhatsApp message with the details you typed, and we receive it only if you send it.',
+        'When you use the contact form, your name, email, optional phone number and message are sent to our email inbox, which is run by Google. They are not stored on this website.',
         'We do not collect payment card details on this website.',
       ] },
       { h: 'Why we use it', p: ['We use your details only to handle your reservation: to contact you, confirm your place, arrange payment and run the trip. We do not sell your data and do not use it for unrelated marketing without asking you.'] },

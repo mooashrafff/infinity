@@ -9,6 +9,7 @@ import EventsPage from './pages/EventsPage'
 import MarketingPage from './pages/MarketingPage'
 import TripPage from './pages/TripPage'
 import LegalPage from './pages/LegalPage'
+import ContactPage from './pages/ContactPage'
 import { Headline } from './components/Headline'
 import { Button } from './components/Button'
 import { pages } from './data/seo'
@@ -92,6 +93,7 @@ export default function App() {
         <Route path="events" element={<EventsPage />} />
         <Route path="marketing" element={<MarketingPage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="contact" element={<ContactPage />} />
         <Route path="terms" element={<LegalPage doc="terms" />} />
         <Route path="privacy" element={<LegalPage doc="privacy" />} />
         <Route path="*" element={<NotFound />} />

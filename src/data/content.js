@@ -7,6 +7,7 @@ export const defaults = {
   contact: {
     whatsapp: '201043216775', // international format
     instagram: 'https://www.instagram.com/infinityvibes.eg/',
+    email: 'info@infinityvibes.net',
     footer: 'Group trips out of Cairo, and events from idea to reality.',
   },
 
@@ -163,7 +164,13 @@ export const defaults = {
       { topic: 'Partners & sponsors', q: 'How do I send a partnership request?', a: 'Fill in the short form on the Marketing Services page, under Partners. It opens WhatsApp with your message ready, and you just press send. The form does not save your details on our website.' },
     ],
   },
-  cta: { title: 'Your next trip is already on the calendar', button: 'Browse all destinations' },
+  cta: { title: 'Your next trip is already on the calendar', button: 'Browse all trips' },
+
+  contact_page: {
+    kicker: 'Contact', title: 'us',
+    text: 'Book a trip, plan an event or partner with us. Send a message here, or reach us directly.',
+    form: 'Send us a message',
+  },
 
   /* legal */
   terms: legal.terms,

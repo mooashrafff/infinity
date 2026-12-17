@@ -12,6 +12,7 @@ export function Footer() {
   const contact = [
     ...(c.instagram ? [{ label: 'Instagram', href: c.instagram, external: true }] : []),
     { label: 'WhatsApp', href: waLink(c.whatsapp), external: true },
+    ...(c.email ? [{ label: 'Email', href: `mailto:${c.email}` }] : []),
     { label: 'Partner with us', href: path('/marketing#partners') },
   ]
   return (

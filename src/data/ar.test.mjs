@@ -10,7 +10,7 @@ const src = join(import.meta.dirname, '..')
 const { defaults } = await import('data:text/javascript,' + encodeURIComponent(readFileSync(join(src, 'data/content.js'), 'utf8').replace(/import .*\n/, `const legal = ${JSON.stringify(legal)}\n`)))
 const missing = new Set()
 const check = (v) => {
-  if (typeof v === 'string') { if (/[a-z]{2}/i.test(v) && !/^(https?:|\/)/.test(v) && !arabic(v, ar) && !/^Infinity( Vibes)?$/.test(v)) missing.add(v) }
+  if (typeof v === 'string') { if (/[a-z]{2}/i.test(v) && !/^(https?:|\/)|@/.test(v) && !arabic(v, ar) && !/^Infinity( Vibes)?$/.test(v)) missing.add(v) }
   else if (v && typeof v === 'object') Object.values(v).forEach(check)
 }
 check(defaults); check(pages)

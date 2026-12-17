@@ -28,7 +28,7 @@
   .iv-footer__col { align-items: stretch; }
   .iv-footer__col .caption { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
   .iv-footer__col ul { align-items: stretch; }
-  nav.iv-footer__col ul { display: grid; grid-auto-flow: column; grid-template: repeat(3, auto) / 1fr auto; gap: var(--space-3) var(--space-4); }
+  nav.iv-footer__col ul { display: grid; grid-auto-flow: column; grid-template: repeat(4, auto) / 1fr auto; gap: var(--space-3) var(--space-4); }
   div.iv-footer__col ul { flex-flow: row wrap; gap: 6px; }
   div.iv-footer__col li { flex: 1 1 auto; }
   div.iv-footer__col a { flex: 1; padding: 10px 6px; border-radius: var(--radius-pill); background: var(--white); font-size: 13px; text-align: center; white-space: nowrap; }
