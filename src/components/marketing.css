@@ -28,15 +28,23 @@
 .iv-ways .iv-headline__kicker { font-weight: 800; opacity: .5; }
 .iv-ways .iv-dot { color: var(--lime); }
 .iv-ways__head p { margin: 0; max-width: 480px; }
-.iv-ways__list { margin: 0; padding: 0; list-style: none; }
-.iv-ways__list li { display: grid; grid-template-columns: 1fr 1fr 1.2fr; align-items: center; gap: var(--space-4) var(--space-8); padding: var(--space-6) 0; border-top: 1px solid #333; }
-.iv-ways__list h3 { margin: 0; font: 800 clamp(20px, 2vw, 26px)/1.1 var(--font-display); text-transform: uppercase; }
-.iv-ways__list p { display: grid; gap: var(--space-1); margin: 0; font: 400 16px/1.45 var(--font-sans); }
+.iv-ways__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+/* every service is its own white box, with our way as a lime box inside it */
+.iv-ways__list li { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--white); color: var(--black); }
+.iv-ways__list h3 { margin: 0; padding: var(--space-4) var(--space-4) 0; font: 800 clamp(19px, 1.7vw, 24px)/1.15 var(--font-display); text-transform: uppercase; }
+.iv-ways__list p { display: grid; align-content: start; gap: var(--space-1); margin: 0; font: 400 16px/1.45 var(--font-sans); }
 .iv-ways__list span { font: 600 12px/1.4 var(--font-sans); }
-.iv-ways__old { color: #b3b3b3; }
+.iv-ways__old { padding: 0 var(--space-4); color: var(--ink-muted); }
 .iv-ways__old s { text-decoration-thickness: 2px; }
-.iv-ways__list .iv-ways__ours { padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--lime); color: var(--black); font-weight: 600; }
+.iv-ways__list .iv-ways__ours { flex: 1; padding: var(--space-4); border-radius: var(--radius-md); background: var(--lime); color: var(--black); font-weight: 600; }
+@media (max-width: 1000px) { .iv-ways__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 800px) {
-  .iv-ways { margin: var(--space-4) var(--space-4) var(--space-8); padding: var(--space-8) var(--space-6); }
-  .iv-ways__head, .iv-ways__list li { grid-template-columns: minmax(0, 1fr); }
+  .iv-ways { margin: var(--space-4) var(--space-4) var(--space-8); padding: var(--space-8) var(--space-4) var(--space-4); }
+  .iv-ways__head { grid-template-columns: minmax(0, 1fr); padding: 0 var(--space-2); }
+}
+@media (max-width: 640px) {
+  .iv-ways__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .iv-ways__list li { gap: var(--space-3); }
+  .iv-ways__list h3 { padding-top: var(--space-3); }
+  .iv-ways__list p { font-size: 15px; }
 }
