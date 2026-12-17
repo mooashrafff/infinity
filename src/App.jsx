@@ -10,12 +10,12 @@ import TripPage from './pages/TripPage'
 import LegalPage from './pages/LegalPage'
 import { Headline } from './components/Headline'
 import { Button } from './components/Button'
+import { pages } from './data/seo'
+import { setSeo } from './lib/seo'
 
 // own chunk: visitors never download the admin code or supabase-js
 const AdminPage = lazy(() => import('./admin/AdminPage'))
 
-// trip pages set their own title
-const titles = { '/': 'Infinity Vibes | Trips, events and experiences', '/destinations': 'Destinations', '/events': 'Events', '/about': 'About us', '/terms': 'Terms & Conditions', '/privacy': 'Privacy Policy' }
 
 function Notice({ title, text, children }) {
   return (
@@ -47,9 +47,9 @@ class ErrorBoundary extends Component {
 function Layout() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    const t = titles[pathname]
-    if (t) document.title = pathname === '/' ? t : `${t} | Infinity Vibes`
-    else if (!pathname.startsWith('/destinations/')) document.title = 'Page not found | Infinity Vibes'
+    const path = pathname.replace(/(.)\/$/, '$1')
+    if (pages[path]) setSeo({ ...pages[path], path })
+    else if (!path.startsWith('/destinations/')) setSeo({ title: 'Page not found | Infinity Vibes', path: null }) // trip pages set their own
   }, [pathname])
   useEffect(() => {
     if (!hash) {

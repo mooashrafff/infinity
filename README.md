@@ -73,3 +73,9 @@ in the build environment.
 `index.html` for every route, which the router needs.
 
 **Vercel:** `vercel.json` does the same there.
+
+## Search engines
+
+Titles and descriptions per page are in `src/data/seo.js` (trip pages build theirs in `TripPage.jsx`). The build writes one html file
+per fixed page and `sitemap.xml` (see `vite.config.js`). The main address is `https://www.infinityvibes.net`; to change it, edit
+`SITE` there plus `index.html` and `public/robots.txt`.

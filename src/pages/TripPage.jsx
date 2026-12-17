@@ -5,6 +5,7 @@ import { Button } from '../components/Button'
 import { CustomTrip } from '../components/CustomTrip'
 import { Faq } from '../components/Faq'
 import { createReservation, day, tripsPromise } from '../lib/api'
+import { setSeo } from '../lib/seo'
 
 // ponytail: shared placeholder photo until a trip sets `images` or `cover_image` in Supabase
 const placeholder = '/imgs/about-sunset.jpg'
@@ -33,7 +34,15 @@ export default function TripPage() {
   const sent = step === 2 // ponytail: ticket is final, earlier steps lock so a reservation can't be sent twice
   const [status, setStatus] = useState('idle') // idle | sending | error
   const [error, setError] = useState('')
-  useEffect(() => { if (trip) document.title = `${trip.name} trip | Infinity Vibes` }, [trip])
+  useEffect(() => {
+    if (!trip) return
+    const lengths = trip.options.map((x) => x.length).filter(Boolean).join(' or ')
+    setSeo({
+      title: `${trip.name} Trip from Cairo | Infinity Vibes`,
+      description: `Join the Infinity Vibes group trip from Cairo to ${trip.name}${lengths ? `: ${lengths}` : ''}. See dates and packages, and book your place online.`,
+      path: `/destinations/${trip.slug}`,
+    })
+  }, [trip])
   if (!trip) return <Navigate to="/destinations" replace />
 
   const { options, packages } = trip

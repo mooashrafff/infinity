@@ -1,0 +1,23 @@
+// What Google and link previews (WhatsApp, Facebook) read for each page. Used by the app and, at build time, by vite.config.js.
+export const SITE = 'https://www.infinityvibes.net'
+
+export const pages = {
+  '/': {
+    title: 'Infinity Vibes | Group Trips and Events in Egypt',
+    description: 'Infinity Vibes runs group trips from Cairo to Dahab, Siwa, Fayoum and Ain El Sokhna, and plans events from idea to reality. Book your trip or plan your event.',
+  },
+  '/destinations': {
+    title: 'Group Trips from Cairo | Infinity Vibes',
+    description: 'See all Infinity Vibes group trips from Cairo, with dates, packages and prices. Solo travellers welcome, or customize your own trip.',
+  },
+  '/events': {
+    title: 'Event Planning, Ushers and Ticketing in Egypt | Infinity Vibes',
+    description: 'Infinity Vibes plans, produces and runs events in Egypt: ushers, production, ticketing and attendance systems for any event.',
+  },
+  '/about': {
+    title: 'About Infinity Vibes | Travel, Events and Brand Partnerships',
+    description: 'One vision, infinite experiences. Meet Infinity Vibes, the Cairo team behind group trips, events and brand partnerships in Egypt.',
+  },
+  '/terms': { title: 'Terms & Conditions | Infinity Vibes', description: 'Terms and conditions for booking a trip with Infinity Vibes.' },
+  '/privacy': { title: 'Privacy Policy | Infinity Vibes', description: 'How Infinity Vibes collects and uses your personal data.' },
+}

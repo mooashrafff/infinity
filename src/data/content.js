@@ -13,7 +13,7 @@ export const defaults = {
   /* home */
   hero: {
     title: 'Travel together\nfeel the vibe',
-    text: 'Trips, events and brand experiences out of Cairo. Join a trip, plan your event, or partner with us.',
+    text: 'Infinity Vibes creates trips, events and brand experiences out of Cairo. Join a trip, plan your event, or partner with us.',
     photo: '', // empty = the built-in photo with the cut-out effect
   },
   vision_popup: { button: "Let's go" },

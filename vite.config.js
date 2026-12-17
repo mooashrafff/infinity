@@ -1,7 +1,43 @@
-import { defineConfig } from 'vite'
+import { writeFileSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { SITE, pages } from './src/data/seo.js'
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+// After the build: one html file per fixed page, so link previews and crawlers that don't run JavaScript get the right
+// title and description (Cloudflare serves events.html at /events), plus sitemap.xml. Trip pages set theirs in the browser.
+function seoFiles(env) {
+  let out
+  return {
+    name: 'seo-files',
+    apply: 'build',
+    configResolved(c) { out = join(c.root, c.build.outDir) },
+    async closeBundle() {
+      const html = readFileSync(join(out, 'index.html'), 'utf8')
+      for (const [path, { title, description }] of Object.entries(pages)) {
+        if (path === '/') continue
+        const page = html
+          .replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>\n    <link rel="canonical" href="${SITE}${path}" />\n    <meta property="og:url" content="${SITE}${path}" />`)
+          .replace(/(<meta (?:property="og:title") content=")[^"]*/, (_, a) => a + esc(title))
+          .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, (_, a) => a + esc(description))
+        writeFileSync(join(out, `${path.slice(1)}.html`), page)
+      }
+      // published trips at build time; new ones are still found through the links on the site
+      let trips = []
+      try {
+        const key = env.VITE_SUPABASE_ANON_KEY
+        const res = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/trips?published=eq.true&select=slug`, { headers: { apikey: key }, signal: AbortSignal.timeout(10000) })
+        if (res.ok) trips = (await res.json()).map((t) => `/destinations/${t.slug}`)
+      } catch { console.warn('sitemap: trips could not be loaded, listing the fixed pages only') }
+      const urls = [...Object.keys(pages), ...trips].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')
+      writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
+    },
+  }
+}
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-})
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), seoFiles(loadEnv(mode, import.meta.dirname, 'VITE_'))],
+}))
