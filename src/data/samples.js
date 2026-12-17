@@ -1,4 +1,4 @@
-// Example events and clients: they show the design until real ones are added in /admin -> Events.
+// Example events, clients and team: they show the design until real ones are added in /admin -> Events.
 // Development only, never on the live site, and never loaded into the admin forms (so they can't be saved by mistake).
 const DEV = import.meta.env.DEV
 
@@ -25,3 +25,5 @@ export const sampleEvents = DEV ? [
 ] : []
 
 export const sampleClients = DEV ? Array.from({ length: 8 }, (_, i) => ({ name: `Client ${i + 1}` })) : []
+
+export const sampleTeam = DEV ? ['/imgs/hero.jpeg', '/imgs/gallery-snorkel-tall.jpg', '', '/imgs/about-group.jpg', '/imgs/hero.jpeg', '', '/imgs/gallery-snorkel-tall.jpg'].map((photo, i) => ({ name: `Member ${i + 1}`, title: i % 2 ? 'Title' : 'A longer title', photo })) : []

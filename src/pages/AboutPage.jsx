@@ -6,6 +6,7 @@ import { useContent } from '../lib/content'
 import { Headline } from '../components/Headline'
 import ScrollExpand from '../components/ScrollExpand'
 import { Vision } from '../components/Vision'
+import { Team } from '../components/Team'
 import { Values } from '../components/Values'
 import { Numbers } from '../components/Numbers'
 import { Gallery } from '../components/Gallery'
@@ -45,6 +46,7 @@ export default function AboutPage() {
         <p className="body-l iv-expand__text">{big.text}</p>
       </ScrollExpand>}
       <Vision />
+      <Team />
       <Values />
       <Numbers />
       <Gallery />

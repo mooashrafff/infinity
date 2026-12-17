@@ -79,6 +79,13 @@ const about = [
     area('text2', 'Second text'),
     text('close1', 'Green box, line 1'), text('close2', 'Green box, line 2', must), text('sign', 'Green box, small text'),
   ] },
+  { key: 'team', label: 'Meet the team', hide: true, page: '/about#team', fields: [kicker, title2, area('text', 'Text'), {
+    name: 'items', label: 'Team members', one: 'Member', type: 'list', hint: 'Shown in this order. The section appears on the site once you add the first member.',
+    fields: [
+      text('name', 'Name', must), text('title', 'Title', { required: true, hint: 'Example: Events Manager' }),
+      { name: 'photo', label: 'Photo', type: 'photo', hint: 'A portrait photo with the face near the top, about 800 x 1000. Without a photo the badge shows the initials.' },
+    ],
+  }] },
   { key: 'values', label: 'What a trip feels like', hide: true, fields: [title, cards('Card')] },
   { key: 'numbers', label: 'Numbers', hide: true, fields: [{
     name: 'items', label: 'Numbers', one: 'Number', type: 'list',

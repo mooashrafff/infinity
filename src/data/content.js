@@ -92,6 +92,7 @@ export const defaults = {
     text2: 'From travel to events, from marketing to partnerships, we bring people, ideas, and brands together.',
     close1: "We don't follow the vibe.", close2: 'We create it.', sign: 'This is Infinity Vibes.',
   },
+  team: { kicker: 'Meet', title: 'the team', text: 'The people behind every trip, event and vibe.', items: [] },
   values: {
     title: 'What a trip with us feels like',
     items: [
