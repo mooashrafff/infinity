@@ -28,6 +28,7 @@ import './styles/arabic.css'
 import App from './App.jsx'
 import { tripsPromise } from './lib/api'
 import { contentPromise } from './lib/content'
+import { load } from './lib/load'
 import { base, isAr, setBuiltIn } from './lib/lang'
 
 contentPromise()
@@ -38,7 +39,7 @@ if (isAr) {
   document.documentElement.lang = 'ar'
   document.documentElement.dir = 'rtl'
   // only Arabic visitors download the Arabic texts
-  const [{ ar }] = await Promise.all([import('./data/ar'), contentPromise()])
+  const [{ ar }] = await Promise.all([load(() => import('./data/ar')), contentPromise()])
   setBuiltIn(ar)
 }
 

@@ -13,11 +13,11 @@ import { Headline } from './components/Headline'
 import { Button } from './components/Button'
 import { pages } from './data/seo'
 import { setSeo } from './lib/seo'
+import { load } from './lib/load'
 import { tr } from './lib/lang'
 
 // own chunk: visitors never download the admin code or supabase-js
-const AdminPage = lazy(() => import('./admin/AdminPage'))
-
+const AdminPage = lazy(() => load(() => import('./admin/AdminPage')))
 
 function Notice({ title, text, children }) {
   return (
