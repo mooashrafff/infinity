@@ -37,7 +37,12 @@ Check the live security rules and booking flow (leaves one `TEST check.mjs` rese
 node --env-file=.env supabase/check.mjs
 ```
 
-Want an email on every booking? Dashboard → Database → Webhooks on `reservations` insert.
+### Telegram alert for every booking
+
+`20261217010000_telegram_alerts.sql` sends a Telegram message for each new reservation. Connect it once: create a bot with
+@BotFather, send the bot a message (or add it to a group), then run `select private.connect_telegram('<bot token>');` in the SQL
+editor. The token stays encrypted in Supabase Vault. If Telegram is down the booking is still saved, so `/admin` remains the
+full list. Delivery log (last hours): `select * from net._http_response order by id desc;`
 
 ## Admin
 
