@@ -33,7 +33,7 @@ export function NavSearch({ className, inputClassName, onDone }) {
   function onSubmit(e) {
     e.preventDefault()
     if (!q.trim()) return
-    go(results.length === 1 ? `/destinations/${results[0].slug}` : `/destinations?q=${encodeURIComponent(q.trim())}`)
+    go(results.length === 1 ? `/trips/${results[0].slug}` : `/trips?q=${encodeURIComponent(q.trim())}`)
   }
 
   return (
@@ -60,7 +60,7 @@ export function NavSearch({ className, inputClassName, onDone }) {
                 const next = nextDeparture(t)
                 return (
                   <li key={t.slug}>
-                    <Link to={`/destinations/${t.slug}`} className="iv-search__item" onClick={reset}>
+                    <Link to={`/trips/${t.slug}`} className="iv-search__item" onClick={reset}>
                       <span className={`iv-search__thumb iv-search__thumb--${t.tone}`} style={t.image ? { backgroundImage: `url(${t.image})` } : undefined} aria-hidden="true" />
                       <span>
                         <b>{t.name}</b>
@@ -72,7 +72,7 @@ export function NavSearch({ className, inputClassName, onDone }) {
               })}
             </ul>
           )}
-          <Link to="/destinations" className="iv-search__all" onClick={reset}>{tr('See all trips')}</Link>
+          <Link to="/trips" className="iv-search__all" onClick={reset}>{tr('See all trips')}</Link>
         </div>
       )}
     </form>

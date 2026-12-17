@@ -1,9 +1,9 @@
 export const links = [
   { label: 'Home', href: '/' },
-  { label: 'Trips', href: '/destinations' },
+  { label: 'Trips', href: '/trips' },
   { label: 'Events', href: '/events' },
   { label: 'Marketing Services', href: '/marketing' },
-  { label: 'Partners', href: '/marketing#partners' },
+  { label: 'Partners', href: '/partners' },
   { label: 'About Us', href: '/about' },
   { label: 'Contact Us', href: '/contact' },
 ]

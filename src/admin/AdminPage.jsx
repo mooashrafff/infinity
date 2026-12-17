@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { day, photo } from '../lib/api'
@@ -205,13 +205,16 @@ function Reservations({ act }) {
 function Trips({ act }) {
   const [trips, setTrips] = useState(null)
   const [booked, setBooked] = useState({}) // departure id -> seats taken
+  const [links, setLinks] = useState({})
   const [selected, setSelected] = useState(null)
 
   const load = useCallback(async () => {
-    const [t, r] = await Promise.all([
+    const [t, r, l] = await Promise.all([
       q(db.from('trips').select('*, trip_options(*, departures(*)), packages(*)').order('sort').order('sort', { referencedTable: 'trip_options' }).order('departs_on', { referencedTable: 'trip_options.departures' }).order('sort', { referencedTable: 'packages' })),
       q(db.from('reservations').select('departure_id, travellers').neq('status', 'cancelled')),
+      q(db.from('page_content').select('value').eq('key', 'trip_links')),
     ])
+    setLinks(l[0]?.value ?? {})
     setTrips(t)
     setBooked(r.reduce((m, x) => ({ ...m, [x.departure_id]: (m[x.departure_id] ?? 0) + x.travellers }), {}))
     setSelected((s) => s ?? t[0]?.id ?? null)
@@ -246,13 +249,27 @@ function Trips({ act }) {
           ))}
         </ul>
       </aside>
-      {trip ? <TripEditor key={trip.id} trip={trip} booked={booked} act={act} reload={load} onDeleted={() => setSelected(null)} /> : <p className="mgr__muted">Pick a trip or create one.</p>}
+      {trip ? <TripEditor key={trip.id} trip={trip} links={links} booked={booked} act={act} reload={load} onDeleted={() => setSelected(null)} /> : <p className="mgr__muted">Pick a trip or create one.</p>}
     </section>
   )
 }
 
+// Google Drive links of trips and packages: one page_content row, { trip or package id: link }. The files stay on Drive
+async function saveLink(id, text) {
+  const link = text.trim()
+  if (link && !/^https:\/\/\S+$/.test(link)) throw new Error('Not saved: paste the full link, it starts with https://')
+  const [row] = await q(db.from('page_content').select('value, updated_at').eq('key', 'trip_links'))
+  const value = { ...row?.value, [id]: link }
+  if (!link) delete value[id]
+  const next = { key: 'trip_links', value, updated_at: new Date().toISOString() }
+  const done = await q(row
+    ? db.from('page_content').update(next).eq('key', 'trip_links').eq('updated_at', row.updated_at).select()
+    : db.from('page_content').insert(next).select())
+  if (!done.length) throw new Error('Not saved: someone else saved a link at the same moment. Please try again.')
+}
+
 // fields save on blur / change, so there is no "save" button to forget
-function TripEditor({ trip, booked, act, reload, onDeleted }) {
+function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
   const save = (table, id, patch, label) => act(async () => { await q(db.from(table).update(patch).eq('id', id)); await reload() }, label)
   const saveTrip = (patch) => save('trips', trip.id, patch)
   const onBlurSave = (field, parse = (v) => v) => (e) => {
@@ -261,6 +278,11 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
   }
   const insert = (table, row, label) => act(async () => { await q(db.from(table).insert(row)); await reload() }, label)
   const del = (table, id, what) => confirm(`Delete ${what}?`) && act(async () => { await q(db.from(table).delete().eq('id', id)); await reload() }, `Deleted ${what}`)
+
+  const driveLink = (id) => ({
+    type: 'url', placeholder: 'https://drive.google.com/...', defaultValue: links[id] ?? '',
+    onBlur: (e) => e.target.value.trim() !== (links[id] ?? '') && act(async () => { await saveLink(id, e.target.value); await reload() }, 'Link saved'),
+  })
 
   const upload = (file) => uploadPhoto(trip.slug, file)
 
@@ -298,13 +320,13 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
           <input type="checkbox" checked={trip.published} onChange={(e) => saveTrip({ published: e.target.checked })} />
           {trip.published ? 'Published' : 'Hidden'}
         </label>
-        {trip.published && <a className="mgr__link" href={`/destinations/${trip.slug}`} target="_blank" rel="noreferrer">View on site ↗</a>}
+        {trip.published && <a className="mgr__link" href={`/trips/${trip.slug}`} target="_blank" rel="noreferrer">View on site ↗</a>}
       </div>
 
       <fieldset className="mgr__grid">
         <legend>Details</legend>
         <label>Name<input defaultValue={trip.name} required onBlur={onBlurSave('name', (v) => v.trim())} /></label>
-        <label>URL slug<input defaultValue={trip.slug} pattern="[a-z0-9-]+" title="lowercase letters, numbers and dashes" onBlur={onBlurSave('slug', slugify)} /><small>/destinations/{trip.slug}</small></label>
+        <label>URL slug<input defaultValue={trip.slug} pattern="[a-z0-9-]+" title="lowercase letters, numbers and dashes" onBlur={onBlurSave('slug', slugify)} /><small>/trips/{trip.slug}</small></label>
         <label>Card colour
           <select value={trip.tone} onChange={(e) => saveTrip({ tone: e.target.value })}>{tones.map((t) => <option key={t}>{t}</option>)}</select>
         </label>
@@ -408,7 +430,8 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
           <thead><tr><th>Name</th><th>Board</th><th>Price (EGP)</th><th><span className="mgr__sr">Actions</span></th></tr></thead>
           <tbody>
             {trip.packages.map((p) => (
-              <tr key={p.id}>
+              <Fragment key={p.id}>
+              <tr>
                 <td><input aria-label="Package name" defaultValue={p.name} onBlur={(e) => e.target.value.trim() !== p.name && save('packages', p.id, { name: e.target.value.trim() })} /></td>
                 <td><input aria-label="Board" defaultValue={p.board} onBlur={(e) => e.target.value.trim() !== p.board && save('packages', p.id, { board: e.target.value.trim() })} /></td>
                 <td><input type="number" min="0" aria-label="Price per person" placeholder="on request" defaultValue={p.price_egp ?? ''} onBlur={(e) => {
@@ -417,7 +440,10 @@ function TripEditor({ trip, booked, act, reload, onDeleted }) {
                 }} /></td>
                 <td><button type="button" className="mgr__danger" onClick={() => del('packages', p.id, p.name)}>Delete</button></td>
               </tr>
+              <tr><td colSpan="4"><label>Hotel photos link, {p.name} <small>Google Drive folder, shared as "Anyone with the link". Empty = no button</small><input {...driveLink(p.id)} /></label></td></tr>
+              </Fragment>
             ))}
+            <tr><td colSpan="4"><label>Trip program link <small>Google Drive file or folder, shared as "Anyone with the link". One for the whole trip. Empty = no button</small><input {...driveLink(trip.id)} /></label></td></tr>
           </tbody>
         </table>
         <form className="mgr-row" onSubmit={(e) => {

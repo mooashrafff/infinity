@@ -45,8 +45,14 @@ if (isAr) {
   setBuiltIn(ar)
 }
 
-tripsPromise().catch(() => {}) // start loading trips before React renders; pages show the error themselves
-createRoot(document.getElementById('root')).render(
+const trips = tripsPromise().catch(() => {}) // start loading trips before React renders; pages show the error themselves
+const root = document.getElementById('root')
+// the page already shows its text (vite.config.js put it there): keep it until everything is here, so nothing flashes or moves
+if (root.hasChildNodes()) {
+  await Promise.all([contentPromise(), trips])
+  document.documentElement.classList.add('iv-drawn')
+}
+createRoot(root).render(
   <StrictMode>
     <BrowserRouter basename={base}><App /></BrowserRouter>
   </StrictMode>,

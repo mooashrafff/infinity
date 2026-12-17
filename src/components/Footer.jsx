@@ -13,7 +13,7 @@ export function Footer() {
     ...(c.instagram ? [{ label: 'Instagram', href: c.instagram, external: true }] : []),
     { label: 'WhatsApp', href: waLink(c.whatsapp), external: true },
     ...(c.email ? [{ label: 'Email', href: `mailto:${c.email}` }] : []),
-    { label: 'Partner with us', href: path('/marketing#partners') },
+    { label: 'Partner with us', href: path('/partners') },
   ]
   return (
     <footer className="iv-footer">
@@ -21,7 +21,7 @@ export function Footer() {
         <div className="iv-footer__brand">
           <img src={logo} alt="Infinity Vibes" width="88" height="88" />
           <p className="body">{c.footer}</p>
-          <Button href="/destinations">{tr('Book now')}</Button>
+          <Button href="/trips">{tr('Book now')}</Button>
         </div>
         <nav className="iv-footer__col" aria-label={tr('Footer')}>
           <span className="caption">{tr('Explore')}</span>

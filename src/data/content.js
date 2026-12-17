@@ -10,6 +10,8 @@ export const defaults = {
     email: 'info@infinityvibes.net',
     footer: 'Group trips out of Cairo, and events from idea to reality.',
   },
+  payment: { link: '', address: '', deposit: 0 }, // InstaPay. Both empty = no payment step after booking
+  trip_links: {}, // Google Drive links: { package id: hotel photos, trip id: program }. Edited in /admin, Trips
 
   /* home */
   hero: {

@@ -1,15 +1,16 @@
+import { Navigate, useLocation } from 'react-router-dom'
 import { Headline } from '../components/Headline'
 import { Button } from '../components/Button'
 import { CountUp } from '../components/Numbers'
 import { MarketingServices } from '../components/MarketingServices'
-import { Partners } from '../components/Partners'
-import { Faq } from '../components/Faq'
 import { useContent, waLink } from '../lib/content'
 import { tr } from '../lib/lang'
 
 export default function MarketingPage() {
+  const { hash } = useLocation()
   const c = useContent('marketing')
   const { whatsapp } = useContent('contact')
+  if (hash === '#partners') return <Navigate to="/partners" replace /> // links shared before partners got their own page
   return (
     <>
       <section className="iv-mkt">
@@ -24,14 +25,12 @@ export default function MarketingPage() {
             <p className="body-l">{c.reach_text}</p>
             <div className="iv-mkt__actions">
               <Button href={waLink(whatsapp, tr('Hi Infinity Vibes! I would like to know more about your marketing services.'))} target="_blank" rel="noreferrer">{c.button}</Button>
-              <Button variant="outline" href="#partners">{tr('Become a partner')}</Button>
+              <Button variant="outline" href="/partners">{tr('Become a partner')}</Button>
             </div>
           </div>
         </div>
       </section>
       <MarketingServices />
-      <Partners />
-      <Faq topic="Partners & sponsors" />
     </>
   )
 }

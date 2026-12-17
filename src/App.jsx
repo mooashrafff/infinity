@@ -1,5 +1,5 @@
-import { Component, Suspense, lazy, useEffect } from 'react'
-import { Outlet, Route, Routes, useLocation } from 'react-router-dom'
+import { Component, Suspense, lazy, useEffect, useLayoutEffect, useRef } from 'react'
+import { Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
 import Home from './pages/Home'
@@ -7,6 +7,7 @@ import DestinationsPage from './pages/DestinationsPage'
 import AboutPage from './pages/AboutPage'
 import EventsPage from './pages/EventsPage'
 import MarketingPage from './pages/MarketingPage'
+import PartnersPage from './pages/PartnersPage'
 import TripPage from './pages/TripPage'
 import LegalPage from './pages/LegalPage'
 import ContactPage from './pages/ContactPage'
@@ -32,6 +33,12 @@ function Notice({ title, text, children }) {
 
 const NotFound = () => <Notice title={tr('Page not found')} text={tr('That page does not exist or has moved.')}><Button href="/" variant="primary">{tr('Back home')}</Button></Notice>
 
+// links from before /destinations became /trips (Cloudflare redirects them too, see public/_redirects)
+function OldTrip() {
+  const { slug = '' } = useParams()
+  return <Navigate to={`/trips${slug && `/${slug}`}${useLocation().search}`} replace />
+}
+
 // catches render errors and failed data loads (tripsPromise rejects) for the page below it; retry reloads to refetch
 class ErrorBoundary extends Component {
   state = { error: null }
@@ -49,10 +56,13 @@ class ErrorBoundary extends Component {
 
 function Layout() {
   const { pathname, hash } = useLocation()
+  // the first page was already on screen when the app took over (main.jsx), so its entrance animations only run on the next ones
+  const first = useRef(pathname)
+  useLayoutEffect(() => { if (pathname !== first.current) document.documentElement.classList.remove('iv-drawn') }, [pathname])
   useEffect(() => {
     const path = pathname.replace(/(.)\/$/, '$1')
     if (pages[path]) setSeo({ ...pages[path], path })
-    else if (!path.startsWith('/destinations/')) setSeo({ title: 'Page not found | Infinity Vibes', path: null }) // trip pages set their own
+    else if (!path.startsWith('/trips/')) setSeo({ title: 'Page not found | Infinity Vibes', path: null }) // trip pages set their own
   }, [pathname])
   useEffect(() => {
     if (!hash) {
@@ -88,10 +98,12 @@ export default function App() {
       <Route path="admin" element={<ErrorBoundary><Suspense fallback={<p className="iv-loading">{tr('Loading...')}</p>}><AdminPage /></Suspense></ErrorBoundary>} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="destinations" element={<DestinationsPage />} />
-        <Route path="destinations/:slug" element={<TripPage />} />
+        <Route path="trips" element={<DestinationsPage />} />
+        <Route path="trips/:slug" element={<TripPage />} />
+        <Route path="destinations/:slug?" element={<OldTrip />} />
         <Route path="events" element={<EventsPage />} />
         <Route path="marketing" element={<MarketingPage />} />
+        <Route path="partners" element={<PartnersPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="terms" element={<LegalPage doc="terms" />} />

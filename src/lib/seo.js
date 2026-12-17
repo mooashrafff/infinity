@@ -14,9 +14,12 @@ function tag(selector, create, attr, value) {
 const meta = (key, name, value) => tag(`meta[${key}="${name}"]`, { tag: 'meta', attrs: { [key]: name } }, 'content', value)
 
 // path = null: a page that should not be in search results (not found)
-export function setSeo({ title, description, path }) {
+// data: facts about a trip for Google (JSON-LD)
+export function setSeo({ title, description, path, image = `${SITE}/imgs/og.jpg`, data }) {
   title = tr(title)
   description = description && tr(description)
+  document.getElementById('iv-data')?.remove()
+  if (data) document.head.append(Object.assign(document.createElement('script'), { type: 'application/ld+json', id: 'iv-data', textContent: JSON.stringify(data) }))
   document.title = title
   const url = path == null ? null : SITE + (isAr ? arPath(path) : path)
   for (const [lang, p] of [['en', path], ['ar', path && arPath(path)], ['x-default', path]]) {
@@ -26,6 +29,7 @@ export function setSeo({ title, description, path }) {
   meta('property', 'og:url', url)
   meta('name', 'robots', path == null ? 'noindex' : null)
   meta('property', 'og:title', title)
+  meta('property', 'og:image', image)
   if (description) {
     meta('name', 'description', description)
     meta('property', 'og:description', description)

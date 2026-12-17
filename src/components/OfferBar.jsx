@@ -11,7 +11,7 @@ export function OfferBar() {
         <span className="iv-offer__big">{c.big}</span>
         {c.small && <span className="iv-offer__small">{c.small}</span>}
       </div>
-      <a className="iv-offer__cta" href={path('/destinations')}>{c.button} <span className="iv-offer__arrow" aria-hidden="true">→</span></a>
+      <a className="iv-offer__cta" href={path('/trips')}>{c.button} <span className="iv-offer__arrow" aria-hidden="true">→</span></a>
     </section>
   )
 }

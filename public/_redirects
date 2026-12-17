@@ -1,0 +1,5 @@
+# links shared before the trips moved from /destinations to /trips
+/destinations /trips 301
+/ar/destinations /ar/trips 301
+/destinations/* /trips/:splat 301
+/ar/destinations/* /ar/trips/:splat 301

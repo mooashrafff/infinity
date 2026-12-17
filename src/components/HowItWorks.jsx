@@ -22,7 +22,7 @@ export function HowItWorks() {
             <div className="iv-how__text">
               <Headline as="h3" size="s" tone={featured ? 'white' : 'ink'}><Lines text={title} /></Headline>
               {featured && <p className="body">{body}</p>}
-              {featured && <Button variant="highlight" href="/destinations">{tr('Book by request')}</Button>}
+              {featured && <Button variant="highlight" href="/trips">{tr('Book by request')}</Button>}
             </div>
           </li>
         ))}

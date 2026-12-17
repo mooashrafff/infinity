@@ -20,7 +20,7 @@ const crop = { '/imgs/hero.jpeg': '58% 50%', '/imgs/about-sunset.jpg': '50% 70%'
 export default function AboutPage() {
   const intro = useContent('about_intro')
   const big = useContent('about_photo')
-  if (useLocation().hash === '#partners') return <Navigate to="/marketing#partners" replace /> // links shared before the partners part moved
+  if (useLocation().hash === '#partners') return <Navigate to="/partners" replace /> // links shared before the partners part moved
   return (
     <>
       <section className="iv-abouthero">

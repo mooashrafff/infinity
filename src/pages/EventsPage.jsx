@@ -32,7 +32,7 @@ export default function EventsPage() {
           <Button variant="highlight" href={waLink(whatsapp, tr('Hi Infinity Vibes! I would like to plan an event with you.'))} target="_blank" rel="noreferrer">{c.button}</Button>
         </li>
       </ol>
-      <p className="iv-events__brands body-l">{tr('Are you a brand?')} <a href={path('/marketing#partners')}>{tr('Sponsor an event or partner with us')}</a></p>
+      <p className="iv-events__brands body-l">{tr('Are you a brand?')} <a href={path('/partners')}>{tr('Sponsor an event or partner with us')}</a></p>
     </section>
   )
 }

@@ -4,7 +4,7 @@ import { useContent } from '../lib/content'
 // counts from 0 to `to` once, the first time it scrolls into view
 export function CountUp({ to, suffix = '', duration = 1600 }) {
   const ref = useRef(null)
-  const [n, setN] = useState(0)
+  const [n, setN] = useState(typeof window === 'undefined' ? to : 0) // the html made by the build has the real number
 
   useEffect(() => {
     const el = ref.current

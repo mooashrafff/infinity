@@ -26,20 +26,29 @@
 
 .iv-dest__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* phones: name and button on top of the photo */
+.iv-dest__when { display: flex; align-items: center; gap: var(--space-2); margin: 0; font: 600 15px/20px var(--font-sans); }
+.iv-dest__when svg { flex: none; color: var(--blue); }
+
+/* phones: name, dates, price and button on top of the photo */
 @media (max-width: 640px) {
   .iv-dest__photo { position: absolute; inset: 0; }
   .iv-dest__photo img { object-position: center 72%; }
   .iv-dest__photo::after { content: ""; position: absolute; inset: 0; background: var(--black); opacity: .25; }
-  .iv-dest__card .iv-headline { position: relative; color: var(--white); }
-  .iv-dest__card .iv-dest__book { position: relative; margin-top: auto; }
-  .iv-dest__lengths, .iv-dest__price, .iv-dest__text, .iv-dest__card .iv-dest__view { display: none; }
+  .iv-dest__card .iv-headline { color: var(--white); }
+  .iv-dest__lengths, .iv-dest__text, .iv-dest__card .iv-dest__view { display: none; }
+  .iv-dest__card { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; align-items: start; min-height: 320px; }
+  .iv-dest__card > :not(.iv-dest__photo) { position: relative; z-index: 1; }
+  .iv-dest__card .iv-headline, .iv-dest__when { grid-column: 1; }
+  .iv-dest__photo .iv-status { position: absolute; z-index: 1; top: var(--space-6); inset-inline-end: var(--space-6); }
+  .iv-dest__card .iv-dest__when { padding: 4px var(--space-3); border-radius: var(--radius-pill); background: var(--white); justify-self: start; }
+  .iv-dest__card .iv-dest__price { grid-area: 3 / 2; align-self: end; margin: 0; padding: 10px var(--space-4); border-radius: var(--radius-pill); background: var(--white); font: 700 15px/20px var(--font-sans); }
+  .iv-dest__card .iv-dest__book { grid-area: 3 / 1; align-self: end; justify-self: start; }
 }
 
 /* wide screens: photo on top in the shape of the 1200 x 1000 cover, so a designed one is never cut off, details underneath */
 @media (min-width: 641px) {
   .iv-dest__grid { display: flex; flex-wrap: wrap; justify-content: center; }
-  .iv-dest__card { flex: 0 0 clamp(270px, (100% - 2 * var(--space-6)) / 3, 420px); box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr auto; align-items: center; gap: var(--space-3) var(--space-4); min-height: 0; padding: 0 var(--space-6) var(--space-6); border: 1px solid var(--border); background: var(--surface); transition: border-color .2s; }
+  .iv-dest__card { flex: 0 0 clamp(270px, (100% - 2 * var(--space-6)) / 3, 420px); box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto auto 1fr auto; align-items: center; gap: var(--space-3) var(--space-4); min-height: 0; padding: 0 var(--space-6) var(--space-6); border: 1px solid var(--border); background: var(--surface); transition: border-color .2s; }
   .iv-dest__card:hover { border-color: var(--blue); }
   .iv-dest__photo { position: relative; grid-column: 1 / -1; margin: 0 calc(-1 * var(--space-6)) var(--space-2); aspect-ratio: 6 / 5; overflow: hidden; background: var(--light-grey); }
   .iv-dest__card--blue .iv-dest__photo { background: var(--blue); }
@@ -49,6 +58,9 @@
   .iv-dest__lengths { position: absolute; top: var(--space-4); inset-inline-start: var(--space-4); display: grid; justify-items: start; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
   .iv-dest__lengths li { padding: 4px var(--space-3); border-radius: var(--radius-pill); background: var(--lime); color: var(--black); font: 600 13px/20px var(--font-sans); }
   .iv-dest__card .iv-headline { font-size: 24px; overflow-wrap: anywhere; }
+  .iv-dest__photo .iv-status { position: absolute; top: var(--space-4); inset-inline-end: var(--space-4); }
+  .iv-dest__when { grid-column: 1 / -1; }
+  .iv-dest__card .iv-dest__view { grid-row: 5; }
   .iv-dest__price { margin: 0; padding: 4px var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-pill); font: 600 14px/20px var(--font-sans); white-space: nowrap; }
   .iv-dest__text { grid-column: 1 / -1; align-self: start; display: -webkit-box; overflow: hidden; margin: 0; color: var(--ink-muted); font: 400 15px/1.5 var(--font-sans); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .iv-dest__card .iv-dest__book { display: none; }

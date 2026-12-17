@@ -15,12 +15,12 @@ export function CtaBanner() {
     <section className="iv-cta">
       <div className="iv-cta__lead">
         <Headline as="h2" size="l" tone="white">{c.title}<span className="iv-cta__dot">.</span></Headline>
-        <Button variant="highlight" href="/destinations">{c.button}</Button>
+        <Button variant="highlight" href="/trips">{c.button}</Button>
       </div>
       <ul className="iv-cta__list">
         {upcoming.map(({ name, slug, next }) => (
           <li key={slug}>
-            <Link className="iv-cta__row" to={`/destinations/${slug}`}>
+            <Link className="iv-cta__row" to={`/trips/${slug}`}>
               <span className="iv-cta__name">{name}</span>
               <span className="iv-cta__meta">{day(next.date, 'short')} · {next.length.split('/')[0]}</span>
               <ArrowUpRight size={22} strokeWidth={2.25} aria-hidden="true" />

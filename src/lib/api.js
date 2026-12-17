@@ -1,4 +1,5 @@
 import { contentPromise } from './content'
+import { availability, photoUrl, seatMap, tripQuery } from './head'
 import { isAr, locale, tr, trAll } from './lang'
 
 // Plain PostgREST calls to Supabase, no client lib. Schema: supabase/migrations
@@ -17,14 +18,14 @@ export async function rest(path, init = {}) {
   return body
 }
 
-const tripQuery = 'trips?published=eq.true&order=sort&select=*,' // * keeps the site working before the description and extras columns are added
-  + 'trip_options(label,departures(id,departs_on,seats)),packages(id,name,board,price_egp)'
-  + '&trip_options.order=sort&trip_options.departures.order=departs_on&packages.order=sort'
+export const photo = (v) => photoUrl(url, v)
 
-// trips.cover_image / images hold a path in the "trips" Storage bucket ('dahab/cover.webp'), a full URL, or a site path ('/imgs/x.jpg')
-export const photo = (v) => (/^(https?:)?\/|^data:/.test(v) ? v : `${url}/storage/v1/object/public/trips/${v.split('/').map(encodeURIComponent).join('/')}`)
+// places left on the dates that have a limit. If it can't be read the dates simply show as available: booking checks again
+let left
+export const seatsPromise = () => (left ??= rest('rpc/seats_left').then(seatMap, () => ({})))
 
-const toTrip = (t) => ({
+const toTrip = (t, seats) => ({
+  row: t,
   slug: t.slug,
   name: tr(t.name),
   search: `${t.name} ${tr(t.name)}`.toLowerCase(), // both languages find it
@@ -35,13 +36,14 @@ const toTrip = (t) => ({
   inclusions: trAll(t.inclusions),
   extras: trAll(t.extras ?? []),
   meeting: t.meeting_point && tr(t.meeting_point),
-  options: t.trip_options.map((o) => ({ length: tr(o.label), departures: o.departures })),
+  options: t.trip_options.map((o) => ({ length: tr(o.label), departures: o.departures.map((d) => ({ ...d, left: seats[d.id] ?? null })) })),
+  status: availability(t.trip_options.flatMap((o) => o.departures.map((d) => seats[d.id] ?? null))),
   packages: t.packages.map((p) => ({ id: p.id, name: tr(p.name), board: tr(p.board ?? ''), price: p.price_egp })),
 })
 
 // one fetch per page load, shared by every component. A failure stays cached (React's use() needs a stable promise), retry = reload
 let trips
-export const tripsPromise = () => (trips ??= Promise.all([rest(tripQuery), isAr && contentPromise()]).then(([rows]) => rows.map(toTrip)))
+export const tripsPromise = () => (trips ??= Promise.all([rest(tripQuery), seatsPromise(), isAr && contentPromise()]).then(([rows, seats]) => rows.map((r) => toTrip(r, seats))))
 
 // -> reservation id
 export const createReservation = (args) => rest('rpc/create_reservation', { method: 'POST', body: JSON.stringify(args) })
@@ -54,6 +56,9 @@ export const egp = (n) => `${n.toLocaleString('en-US')} ${tr('EGP')}`
 // '2026-11-05' -> '5 November' (date only, so no timezone shift)
 export const day = (iso, month = 'long') => new Date(`${iso}T00:00`).toLocaleDateString(locale, { day: 'numeric', month })
 export const month = (iso) => new Date(`${iso}T00:00`).toLocaleDateString(locale, { month: 'long' })
+export const statusText = { open: 'Available', few: 'Few spots left', full: 'Sold out', soon: 'New dates soon' }
+// '21 & 28 January', '30 January & 6 February'
+export const dates = (list, style = 'long') => list.map((d, i) => (list[i + 1]?.slice(0, 7) === d.slice(0, 7) ? String(Number(d.slice(8))) : day(d, style))).join(isAr ? ' و' : ' & ')
 export const nextDeparture = (trip) => trip.options
   .flatMap((o) => o.departures.map((d) => ({ date: d.departs_on, length: o.length })))
   .sort((a, b) => a.date.localeCompare(b.date))[0]

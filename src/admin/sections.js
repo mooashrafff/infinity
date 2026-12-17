@@ -104,7 +104,7 @@ const marketing = [
     kicker, title2, area('text', 'Text'), text('old_label', 'Label for the traditional way', must), text('our_label', 'Label for our way', must),
     { name: 'items', label: 'Services', one: 'Service', type: 'list', fields: [text('title', 'Service', must), area('old', 'The traditional way (crossed out)'), area('ours', 'Our way', must)] },
   ] },
-  { key: 'partners', label: 'Partners & brand form', page: '/marketing#partners', fields: [
+  { key: 'partners', label: 'Partners & brand form', page: '/partners', fields: [
     kicker, title2, cards('Card'), text('form', 'Form title', must),
     { name: 'interests', label: '"I want to" choices', type: 'lines', required: true, hint: 'One per line' },
   ] },
@@ -126,6 +126,11 @@ const site = [
     text('email', 'Email', { required: true, hint: 'Shown on the contact page and in the footer. The contact form always sends to the inbox set in its Google script.' }),
     area('footer', 'Footer text'),
   ] },
+  { key: 'payment', label: 'InstaPay payment', page: '/trips', fields: [
+    { name: 'link', label: 'InstaPay payment link', type: 'url', hint: 'In the InstaPay app, share your payment link and paste it here. Guests see it after they book. Leave the link and the address empty to switch payment off.' },
+    text('address', 'InstaPay address', { hint: 'Example: name@instapay. Guests can copy it if the link does not open.' }),
+    { name: 'deposit', label: 'Deposit to pay now, in %', type: 'number', hint: 'Example: 50. Write 0 to ask for the full price.' },
+  ] },
   { key: 'contact_page', label: 'Contact page', page: '/contact', fields: [kicker, title2, area('text', 'Text'), text('form', 'Form title', must)] },
   ...legal,
 ]
@@ -134,7 +139,7 @@ const site = [
 export const groups = [
   { name: 'Home page', page: '/', sections: home },
   { name: 'Events', page: '/events', sections: events },
-  { name: 'Marketing services', page: '/marketing', sections: marketing },
+  { name: 'Marketing & partners', page: '/marketing', sections: marketing },
   { name: 'About us', page: '/about', sections: about },
   { name: 'Whole site', page: '/', sections: site },
 ]

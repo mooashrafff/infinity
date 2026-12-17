@@ -25,7 +25,7 @@ export function Hero() {
           {c.text}
         </p>
         <div className="iv-hero__actions">
-          <Button variant="highlight" href="/destinations">{tr('Book a trip')}</Button>
+          <Button variant="highlight" href="/trips">{tr('Book a trip')}</Button>
           <Button variant="outline" href="#how-it-works" className="iv-btn--on-blue">{tr('How it works')}</Button>
         </div>
       </div>

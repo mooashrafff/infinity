@@ -60,7 +60,7 @@ export function Nav() {
       </nav>
       <NavSearch className="iv-nav__searchform" inputClassName="iv-nav__search" />
       <LangSwitch />
-      <Button href="/destinations">{tr('Book now')}</Button>
+      <Button href="/trips">{tr('Book now')}</Button>
       <button ref={burger} className="iv-nav__burger" aria-label={tr(open ? 'Close menu' : 'Open menu')} aria-expanded={open} aria-controls={open ? 'iv-menu' : undefined} onClick={() => setOpen(!open)}>
         {open ? <X size={24} strokeWidth={2.25} /> : <Menu size={24} strokeWidth={2.25} />}
       </button>
@@ -76,7 +76,7 @@ export function Nav() {
           </nav>
           <div className="iv-nav__mfoot">
           <NavSearch className="iv-nav__msearch" onDone={() => setOpen(false)} />
-          <Button href="/destinations" onClick={() => setOpen(false)}>{tr('Book now')}</Button>
+          <Button href="/trips" onClick={() => setOpen(false)}>{tr('Book now')}</Button>
           </div>
         </div>
       )}

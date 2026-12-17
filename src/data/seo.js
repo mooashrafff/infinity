@@ -9,7 +9,7 @@ export const pages = {
     title: 'Infinity Vibes | Group Trips and Events in Egypt',
     description: 'Infinity Vibes runs group trips from Cairo to Dahab, Siwa, Fayoum and Ain El Sokhna, and plans events from idea to reality. Book your trip or plan your event.',
   },
-  '/destinations': {
+  '/trips': {
     title: 'Group Trips from Cairo | Infinity Vibes',
     description: 'See all Infinity Vibes group trips from Cairo, with dates, packages and prices. Solo travellers welcome, or customize your own trip.',
   },
@@ -20,6 +20,10 @@ export const pages = {
   '/marketing': {
     title: 'Marketing Services and Student Marketers in Egypt | Infinity Vibes',
     description: 'Marketing in Egypt, not the traditional way: 600+ student marketers, social media content, brand activations, launches, campaigns and partnerships.',
+  },
+  '/partners': {
+    title: 'Partner With Us | Sponsor Trips and Events in Egypt | Infinity Vibes',
+    description: 'Put your brand inside real trips and events in Egypt: product placement, content, on-trip activations and offers for young travellers. Partner with Infinity Vibes.',
   },
   '/about': {
     title: 'About Infinity Vibes | Travel, Events and Marketing',

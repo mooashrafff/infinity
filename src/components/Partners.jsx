@@ -10,7 +10,7 @@ export function Partners() {
   const c = useContent('partners')
   return (
     <section className="iv-partners" id="partners">
-      <Headline as="h2" size="l" kicker={c.kicker}>{c.title}</Headline>
+      <Headline as="h1" size="l" kicker={c.kicker}>{c.title}</Headline>
       <div className="iv-partners__grid">
         {c.items.map((x, i) => [x, ...looks[i % looks.length]]).map(([{ title, body }, Icon, tone], i) => (
           <article key={i} className={`iv-partners__card iv-partners__card--${tone}`}>

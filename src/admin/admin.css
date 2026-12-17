@@ -50,6 +50,7 @@
 .mgr__table tr.is-new td:first-child { box-shadow: inset 4px 0 0 var(--blue); }
 .mgr__table--compact td { padding: 6px 8px; vertical-align: middle; }
 .mgr__table--compact th { padding: 6px 8px; }
+.mgr__table td > label { display: grid; gap: 6px; padding-bottom: var(--space-3); font-size: 13px; font-weight: 600; }
 .mgr__table tr.is-past { opacity: .5; }
 .mgr__table td.is-full { color: #c62828; font-weight: 700; }
 
