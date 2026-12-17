@@ -286,6 +286,8 @@ const texts = {
   'Trips run': 'رحلة نظمناها',
   'Happy travellers': 'مسافر سعيد',
   'Years in events': 'سنوات خبرة في الفعاليات',
+  'Drag to spin. Tap a photo to see it bigger.': 'اسحب لتدوير الصور، واضغط على أي صورة لتكبيرها.',
+  'Open photo {n}': 'افتح الصورة {n}',
   'Moments from the road': 'لحظات من الطريق',
   'Your next trip is already on the calendar': 'رحلتك القادمة في انتظارك',
   'Browse all trips': 'تصفح كل الرحلات',

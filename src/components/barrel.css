@@ -1,0 +1,15 @@
+/* home page: a turning 3D ring of photos (Barrel.jsx turns it) */
+.iv-barrel { --w: clamp(190px, 23vw, 330px); display: grid; gap: var(--space-8); padding: var(--space-12) 0 var(--space-16); overflow: hidden; }
+.iv-barrel .iv-headline { padding: 0 var(--space-6); text-align: center; }
+.iv-barrel .iv-dot { color: var(--blue); }
+/* seen from a little above, so the bottom edge curves like a real ring */
+.iv-barrel__view { height: calc(var(--w) * 1.32); perspective: calc(var(--w) * 4.6); perspective-origin: 50% 12%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.iv-barrel__view:active { cursor: grabbing; }
+.iv-barrel__ring { position: relative; width: var(--w); height: calc(var(--w) * 1.25); margin: 0 auto; transform-style: preserve-3d; transform: translateZ(calc(var(--w) * var(--r) * -1)); }
+.iv-barrel__ring button { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: inherit; transform: rotateY(var(--a)) translateZ(calc(var(--w) * var(--r))); }
+.iv-barrel__ring button:focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; }
+.iv-barrel__ring img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); }
+.iv-barrel__hint { margin: 0; padding: 0 var(--space-6); color: var(--ink-muted); font: 500 14px/1.4 var(--font-sans); text-align: center; }
+.iv-evpop.iv-barrel__pop { width: fit-content; max-width: calc(100% - 32px); overflow: hidden; }
+.iv-barrel__pop img { display: block; width: auto; max-width: calc(100vw - 32px); max-height: calc(100dvh - 48px); }
+@media (max-width: 800px) { .iv-barrel { gap: var(--space-6); padding: var(--space-8) 0 var(--space-12); } }

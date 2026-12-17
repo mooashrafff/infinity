@@ -86,7 +86,7 @@ const about = [
     name: 'items', label: 'Numbers', one: 'Number', type: 'list',
     fields: [text('label', 'Label', must), { name: 'to', label: 'Number', type: 'number', required: true }, text('suffix', 'After the number', { hint: 'Example: +' })],
   }] },
-  { key: 'gallery', label: 'Moments from the road', hide: true, fields: [{ ...title, hint: 'Also shown on the home page' }, { name: 'photos', label: 'Photos', type: 'photos' }] },
+  { key: 'gallery', label: 'Moments from the road', hide: true, fields: [{ ...title, hint: 'Also shown on the home page' }, { name: 'photos', label: 'Photos', type: 'photos', hint: 'The home page ring adds your trip photos after these.' }] },
   { key: 'faq', label: 'Questions & answers', hide: true, fields: [kicker, title2, {
     name: 'items', label: 'Questions', one: 'Question', type: 'list', hint: 'Trip pages show the "Trips" questions only.',
     fields: [text('q', 'Question', must), { name: 'topic', label: 'Topic', type: 'select', options: ['Trips', 'Events', 'Partners & sponsors'] }, area('a', 'Answer', must)],

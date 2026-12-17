@@ -1,5 +1,4 @@
 .iv-gallery { display: grid; justify-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-6) var(--space-16); }
-.iv-gallery:has(+ .iv-offer) { padding-bottom: var(--space-8); }
 .iv-gallery .iv-headline { text-align: center; }
 .iv-gallery .iv-light, .iv-gallery .iv-light .iv-headline__main { font-weight: 400; }
 .iv-gallery .iv-dot { color: var(--blue); }
