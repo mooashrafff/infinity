@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from './Button'
+import { Popup } from './Popup'
 import { MAIL_FORM } from '../data/links'
 import { tr } from '../lib/lang'
 
@@ -35,33 +36,35 @@ export function ContactForm({ title, email }) {
     }
   }
 
-  if (status === 'sent') {
-    return (
-      <div className="iv-contact__form iv-contact__sent" role="status">
-        <span className="iv-trip__tick" aria-hidden="true" />
-        <h2>{tr('Message sent')}</h2>
-        <p>{tr('Thank you! It is in our inbox, and we will reply to your email.')}</p>
-        <Button variant="outline" onClick={() => setStatus('idle')}>{tr('Send another message')}</Button>
-      </div>
-    )
-  }
   return (
-    <form className="iv-partners__form iv-contact__form" onSubmit={onSubmit} aria-labelledby="contact-form-title">
-      <h2 id="contact-form-title">{title}</h2>
-      <label>{tr('Your name')}<input name="name" required maxLength={120} pattern=".*\S.*" title={tr('Enter your name')} autoComplete="name" /></label>
-      <label>{tr('Your email')}<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
-      <label>{tr('Phone (optional)')}<input name="phone" type="tel" pattern="\+?[0-9 \(\)\-]{7,20}" title={tr('7 to 20 digits, optionally starting with +')} autoComplete="tel" /></label>
-      <label>{tr('What is it about?')}<select name="topic">{topics.map((t) => <option key={t} value={t}>{tr(t)}</option>)}</select></label>
-      <label className="iv-partners__wide">{tr('Your message')}<textarea name="message" rows="5" required minLength={5} maxLength={3000} /></label>
-      <input className="iv-contact__trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <div className="iv-partners__send iv-partners__wide">
-        <Button type="submit" disabled={status === 'sending'}>{status === 'sending' ? tr('Sending...') : tr('Send message')}</Button>
-        <p role="status">
-          {status === 'error' && <>{tr('The message was not sent. Try again, or')} <a href={mail}>{tr('send it from your email app')}</a>.</>}
-          {status === 'opened' && <>{tr('Your email app should open with the message ready. Press send there.')} <a href={mail}>{tr('Open it again')}</a></>}
-          {(status === 'idle' || status === 'sending') && (MAIL_FORM ? tr('Your message goes straight to our email. This website does not save it.') : tr('We open your email app with the message ready to send. This website does not save it.'))}
-        </p>
-      </div>
-    </form>
+    <>
+      <form className="iv-partners__form iv-contact__form" onSubmit={onSubmit} aria-labelledby="contact-form-title">
+        <h2 id="contact-form-title">{title}</h2>
+        <label>{tr('Your name')}<input name="name" required maxLength={120} pattern=".*\S.*" title={tr('Enter your name')} autoComplete="name" /></label>
+        <label>{tr('Your email')}<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
+        <label>{tr('Phone (optional)')}<input name="phone" type="tel" pattern="\+?[0-9 \(\)\-]{7,20}" title={tr('7 to 20 digits, optionally starting with +')} autoComplete="tel" /></label>
+        <label>{tr('What is it about?')}<select name="topic">{topics.map((t) => <option key={t} value={t}>{tr(t)}</option>)}</select></label>
+        <label className="iv-partners__wide">{tr('Your message')}<textarea name="message" rows="5" required minLength={5} maxLength={3000} /></label>
+        <input className="iv-contact__trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        <div className="iv-partners__send iv-partners__wide">
+          <Button type="submit" disabled={status === 'sending'}>{status === 'sending' ? tr('Sending...') : tr('Send message')}</Button>
+          <p role="status">
+            {status === 'error' && <>{tr('The message was not sent. Try again, or')} <a href={mail}>{tr('send it from your email app')}</a>.</>}
+            {status === 'opened' && <>{tr('Your email app should open with the message ready. Press send there.')} <a href={mail}>{tr('Open it again')}</a></>}
+            {['idle', 'sending', 'sent'].includes(status) && (MAIL_FORM ? tr('Your message goes straight to our email. This website does not save it.') : tr('We open your email app with the message ready to send. This website does not save it.'))}
+          </p>
+        </div>
+      </form>
+      {status === 'sent' && (
+        <Popup title="contact-sent-title" className="iv-contact__pop" onClose={() => setStatus('idle')}>
+          <div className="iv-contact__sent">
+            <span className="iv-trip__tick" aria-hidden="true" />
+            <h2 id="contact-sent-title">{tr('Message sent')}</h2>
+            <p>{tr('Your message was sent successfully. We will get back to you shortly.')}</p>
+            <form method="dialog"><Button type="submit">{tr('Done')}</Button></form>
+          </div>
+        </Popup>
+      )}
+    </>
   )
 }
