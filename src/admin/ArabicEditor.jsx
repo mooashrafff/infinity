@@ -32,7 +32,7 @@ function collect(rows, trips) {
 }
 
 // The Arabic tab: one page_content row ("arabic") with { English text: Arabic text }, only what differs from src/data/ar.js
-export function ArabicEditor({ act, dirty }) {
+export function ArabicEditor({ act, canEdit, dirty }) {
   const [rows, setRows] = useState(null)
   const [list, setList] = useState([])
   const [draft, setDraft] = useState({})
@@ -94,10 +94,10 @@ export function ArabicEditor({ act, dirty }) {
       <div className="mgr__bar mgr-savebar">
         <h1>Arabic</h1>
         <a className="mgr__link" href="/ar" target="_blank" rel="noreferrer">View Arabic site ↗</a>
-        <span className="mgr-savebar__actions" data-idle={!changed && !busy}>
+        {canEdit && <span className="mgr-savebar__actions" data-idle={!changed && !busy}>
           {changed && <Button type="button" variant="outline" disabled={busy} onClick={() => { setDraft(row?.value.texts ?? {}); setChanged(false) }}>Undo</Button>}
           <Button type="submit" disabled={busy || !changed}>{busy ? 'Please wait...' : changed ? 'Save' : 'Saved'}</Button>
-        </span>
+        </span>}
       </div>
       <fieldset disabled={busy} aria-label="Arabic texts">
         <p className="mgr__muted">The Arabic for every text on the site. A text without Arabic is shown in English. If you change an English text or add a trip, its new text appears under &quot;Not translated yet&quot;.</p>
@@ -110,7 +110,7 @@ export function ArabicEditor({ act, dirty }) {
                 {g.texts.length === 0 && <p className="mgr__muted">Everything is translated.</p>}
                 {g.texts.map((t) => (
                   <label key={t}>{t}
-                    <textarea dir="rtl" lang="ar" rows={Math.min(5, Math.ceil(t.length / 70))} value={value(t)} onChange={(e) => { setDraft({ ...draft, [t]: e.target.value }); setChanged(true) }} />
+                    <textarea dir="rtl" lang="ar" rows={Math.min(5, Math.ceil(t.length / 70))} value={value(t)} disabled={!canEdit} onChange={(e) => { setDraft({ ...draft, [t]: e.target.value }); setChanged(true) }} />
                   </label>
                 ))}
               </div>

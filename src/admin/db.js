@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 
 // Admin only. The public site talks to PostgREST with plain fetch; here supabase-js handles the login session,
-// token refresh and photo uploads. Access is enforced by RLS (public.is_admin()), not by the admin pages.
+// token refresh and photo uploads. Access is enforced by RLS (public.is_editor() to change, public.is_team() to look), not by the admin pages.
 export const db = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
 
 // supabase-js returns { data, error }; throw so callers can use try/catch
@@ -10,6 +10,20 @@ export async function q(promise) {
   if (error) throw error
   return data
 }
+
+// Supabase Edge Functions. The public key opens Supabase's lock on functions, the function itself checks who the signed-in user is
+export async function callFunction(name, body) {
+  const { data: { session } } = await db.auth.getSession()
+  const headers = { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`, ...(session && { 'x-admin-token': session.access_token }) }
+  const { data, error } = await db.functions.invoke(name, { body, headers })
+  if (error) throw error
+  return data
+}
+// the team function answers with a sentence for people when something is wrong
+export const callTeam = (body) => callFunction('admin-team', body).catch(async (e) => {
+  const answer = await e.context?.json?.().catch(() => null)
+  throw new Error(answer?.error ?? 'No connection. Please try again.', { cause: e })
+})
 
 /* photos: all of them live in the "trips" bucket, site content under site/ */
 

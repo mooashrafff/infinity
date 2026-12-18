@@ -30,7 +30,7 @@ const photosIn = (fields, value) => fields.flatMap((f) => {
 })
 
 // only: show a single group (the Events tab). except: everything but that group (the Website tab)
-export function Content({ act, dirty, only, except }) {
+export function Content({ act, canEdit, dirty, only, except }) {
   const shown = groups.filter((g) => (only ? g.name === only : g.name !== except))
   const [rows, setRows] = useState(null) // key -> { value, updated_at }
   const [missing, setMissing] = useState(false)
@@ -93,13 +93,13 @@ export function Content({ act, dirty, only, except }) {
           </div>
         ))}
       </aside>
-      <SectionEditor key={section.key} section={section} page={section.page ?? group.page} row={rows[section.key]} act={act} dirty={dirty}
+      <SectionEditor key={section.key} section={section} page={section.page ?? group.page} row={rows[section.key]} act={act} canEdit={canEdit} dirty={dirty}
         onSaved={(row) => setRows((all) => ({ ...all, [row.key]: row }))} />
     </section>
   )
 }
 
-function SectionEditor({ section, page, row, act, dirty, onSaved }) {
+function SectionEditor({ section, page, row, act, canEdit, dirty, onSaved }) {
   const { key, label, fields, hide } = section
   const saved = { ...defaults[key], ...row?.value }
   const [draft, setDraft] = useState(saved)
@@ -170,18 +170,18 @@ function SectionEditor({ section, page, row, act, dirty, onSaved }) {
         <h1>{label}</h1>
         {hide && (
           <label className="mgr__toggle">
-            <input type="checkbox" disabled={busy} checked={!draft.hidden} onChange={(e) => change({ ...draft, hidden: !e.target.checked })} />
+            <input type="checkbox" disabled={busy || !canEdit} checked={!draft.hidden} onChange={(e) => change({ ...draft, hidden: !e.target.checked })} />
             {draft.hidden ? 'Hidden' : 'Shown on site'}
           </label>
         )}
         <a className="mgr__link" href={page} target="_blank" rel="noreferrer">View on site ↗</a>
-        <span className="mgr-savebar__actions" data-idle={!changed && !busy}>
+        {canEdit && <span className="mgr-savebar__actions" data-idle={!changed && !busy}>
           {changed && <Button type="button" variant="outline" disabled={busy} onClick={undo}>Undo</Button>}
           <Button type="submit" disabled={busy || !changed}>{busy ? 'Please wait...' : changed ? 'Save' : 'Saved'}</Button>
-        </span>
+        </span>}
       </div>
       {/* locked while uploading or saving, so nothing typed meanwhile gets lost */}
-      <fieldset disabled={busy} aria-label={label}>
+      <fieldset className={canEdit ? undefined : 'mgr__lock'} disabled={busy || !canEdit} aria-label={label}>
         <Fields fields={fields} value={draft} onChange={change} upload={upload} />
       </fieldset>
     </form>

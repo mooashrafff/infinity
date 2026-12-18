@@ -2,7 +2,7 @@
    Never name classes "ad-..." here: ad blockers hide them, and with them the buttons. */
 .mgr, .mgr-center, .mgr-login { font-family: var(--font-sans); color: var(--ink); }
 .mgr { min-height: 100vh; background: var(--surface-subtle); }
-.mgr-center { display: grid; place-items: center; align-content: center; gap: var(--space-4); min-height: 100vh; margin: 0; }
+.mgr-center { display: grid; place-items: center; align-content: center; gap: var(--space-4); min-height: 100vh; margin: 0; padding: var(--space-4); box-sizing: border-box; text-align: center; }
 .mgr h1, .mgr h2 { margin: 0; font: 800 22px/1.2 var(--font-display, var(--font-sans)); text-transform: uppercase; }
 .mgr input, .mgr select, .mgr textarea, .mgr-login input { box-sizing: border-box; width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: 400 14px var(--font-sans); }
 .mgr input:focus-visible, .mgr select:focus-visible, .mgr textarea:focus-visible, .mgr button:focus-visible, .mgr-login input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
@@ -91,6 +91,30 @@
 .mgr-photos__add { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 2px dashed color-mix(in srgb, var(--blue) 50%, transparent); border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-align: center; }
 .mgr__dangerzone { display: flex; justify-content: flex-end; }
 
+/* view only: the same screens, locked and without the buttons that change things */
+.mgr__shell { min-width: 0; margin: 0; padding: 0; border: 0; }
+.mgr__lock button, .mgr__lock label:has(> input[type="file"]) { display: none; }
+.mgr :is(input, select, textarea):disabled { opacity: 1; background: var(--surface-subtle); color: var(--ink); }
+
+.mgr-team { display: grid; gap: var(--space-4); max-width: 760px; }
+.mgr-team .mgr__bar { margin: 0; }
+.mgr-team__box { display: grid; gap: var(--space-4); padding: var(--space-6); border-radius: var(--radius-md); background: var(--surface); }
+.mgr-team__box h2 { font-size: 18px; }
+.mgr-team__box small { font-size: 13px; line-height: 1.5; }
+.mgr-team__form { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; gap: var(--space-3); align-items: end; min-width: 0; margin: 0; padding: 0; border: 0; }
+.mgr-team__form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.mgr-team__sent { display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-sm); background: var(--lime); color: var(--black); font-size: 14px; line-height: 1.5; }
+.mgr-team__sent p { margin: 0; overflow-wrap: anywhere; }
+.mgr-team__list { display: grid; margin: 0; padding: 0 var(--space-6); border-radius: var(--radius-md); background: var(--surface); list-style: none; }
+.mgr-team__list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; }
+.mgr-team__list li + li { border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+.mgr-team__list li > :first-child { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.mgr-team__list small { display: block; margin-top: 2px; }
+.mgr-team__list select { width: auto; }
+.mgr-team__tag { padding: 4px 12px; border-radius: var(--radius-pill); background: var(--blue); color: var(--white); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.mgr-login p { margin: 0; font-size: 14px; line-height: 1.5; }
+.mgr-login small { color: var(--ink-muted); font-weight: 400; }
+
 @media (max-width: 800px) {
   .mgr__main { padding: var(--space-4); }
   .mgr__top { padding: var(--space-3) var(--space-4); }
@@ -147,8 +171,8 @@
   .mgr__phone.mgr__cta { display: inline-flex; }
   .mgr__top .mgr__link { min-height: 36px; }
 
-  .mgr__tabs { position: fixed; inset: auto 0 0; z-index: 7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0 var(--space-1) env(safe-area-inset-bottom); background: var(--surface); box-shadow: 0 -1px 0 color-mix(in srgb, var(--ink) 12%, transparent); }
-  .mgr__tabs button { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; height: 60px; padding: 0; border-radius: 0; color: var(--ink-muted); font-size: 11px; }
+  .mgr__tabs { position: fixed; inset: auto 0 0; z-index: 7; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; padding: 0 var(--space-1) env(safe-area-inset-bottom); background: var(--surface); box-shadow: 0 -1px 0 color-mix(in srgb, var(--ink) 12%, transparent); }
+  .mgr__tabs button { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; height: 60px; padding: 0; border-radius: 0; color: var(--ink-muted); font-size: 10px; letter-spacing: -.03em; }
   .mgr__tabs button[aria-current] { background: none; color: var(--blue); }
   .mgr__tabs svg { display: block; }
   .mgr__count { position: absolute; top: 5px; left: calc(50% + 5px); margin: 0; padding: 0 5px; min-width: 18px; font-size: 11px; line-height: 18px; }
@@ -197,4 +221,9 @@
   .mgr__packs tr:has(td[data-label]) { border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
   .mgr__packs td:first-child { grid-column: 1 / -1; }
   .mgr__packs td:last-child:not(:first-child) { grid-column: 1 / -1; justify-self: end; }
+  .mgr-team__form { grid-template-columns: minmax(0, 1fr); }
+  .mgr-team__form .iv-btn { justify-content: center; }
+  .mgr-team__box, .mgr-team__list { padding-inline: var(--space-4); }
+  .mgr-team__list li > :first-child { flex-basis: 100%; }
+  .mgr-team__list li > select { flex: 1; }
 }

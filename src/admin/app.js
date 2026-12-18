@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { db, q } from './db'
+import { callFunction, db, q } from './db'
 
 // The admin page as an app on the phone: the icon on the home screen, and notifications that also arrive when it is closed.
 export const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
@@ -31,14 +31,7 @@ export function useAppFiles() {
 
 // an iPhone has these only inside the installed app
 const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
-async function ask(body) {
-  const { data: { session } } = await db.auth.getSession()
-  // the public key opens Supabase's lock on functions, the function itself checks that the token belongs to an admin
-  const headers = { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`, 'x-admin-token': session.access_token }
-  const { data, error } = await db.functions.invoke('admin-push', { body, headers })
-  if (error) throw error
-  return data
-}
+const ask = (body) => callFunction('admin-push', body)
 const device = async () => (canPush ? (await navigator.serviceWorker.getRegistration('/admin'))?.pushManager.getSubscription() : null)
 const remember = async (sub) => {
   const { endpoint, keys } = sub.toJSON()

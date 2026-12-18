@@ -1,12 +1,13 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, CalendarCheck, Globe, Languages, Map, MessageCircle, PartyPopper, Phone, Smartphone } from 'lucide-react'
+import { Bell, CalendarCheck, Globe, Languages, Map, MessageCircle, PartyPopper, Phone, Smartphone, Users } from 'lucide-react'
 import { Button } from '../components/Button'
 import { Popup } from '../components/Popup'
 import { day, photo } from '../lib/api'
 import { waLink } from '../lib/content'
 import { Content } from './ContentEditor'
 import { ArabicEditor } from './ArabicEditor'
+import { Invite, Team } from './Team'
 import { install, installed, turnOff, useAppFiles, usePush } from './app'
 import { db, photoTypes, q, removePhotos, uploadPhoto } from './db'
 import './admin.css'
@@ -16,6 +17,7 @@ const statuses = [
 ]
 const statusLabel = Object.fromEntries(statuses)
 const tabs = [['reservations', 'Reservations', CalendarCheck], ['trips', 'Trips', Map], ['events', 'Events', PartyPopper], ['website', 'Website', Globe], ['arabic', 'Arabic', Languages]]
+const teamTab = ['team', 'Team', Users]
 const tones = ['blue', 'lime', 'grey']
 const egp = (n) => (n == null ? 'On request' : `${n.toLocaleString('en-US')} EGP`)
 const slugify = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -48,7 +50,9 @@ function useNewReservations(on, onNew) {
 
 export default function AdminPage() {
   const [session, setSession] = useState(undefined) // undefined = still checking
-  const [isAdmin, setIsAdmin] = useState(null)
+  const [role, setRole] = useState(null) // null = still checking, '' = not on the team, 'error' = could not check
+  const isAdmin = ['owner', 'editor', 'viewer'].includes(role), canEdit = role === 'owner' || role === 'editor'
+  const [invite, setInvite] = useState(() => new URLSearchParams(location.hash.slice(1)).get('invite'))
   const [tab, setTab] = useState('reservations')
   const [flash, setFlash] = useState(null) // { text, error }
   const dirty = useRef(false) // unsaved changes in the content editor
@@ -71,8 +75,8 @@ export default function AdminPage() {
     return () => data.subscription.unsubscribe()
   }, [])
   useEffect(() => {
-    setIsAdmin(null)
-    if (userId) db.from('admins').select('user_id').eq('user_id', userId).maybeSingle().then(({ data }) => setIsAdmin(Boolean(data)))
+    setRole(null)
+    if (userId) db.from('admins').select('role').eq('user_id', userId).maybeSingle().then(({ data, error }) => setRole(error ? 'error' : data?.role ?? ''))
   }, [userId])
   useEffect(() => {
     if (!flash) return
@@ -92,7 +96,7 @@ export default function AdminPage() {
       }
     } catch { /* Chrome on Android doesn't allow it from a page: the message on the page is enough */ }
   }, [])
-  const [waiting, checkNew] = useNewReservations(Boolean(isAdmin), onNew)
+  const [waiting, checkNew] = useNewReservations(isAdmin, onNew)
   useEffect(() => { document.title = `${waiting ? `(${waiting}) ` : ''}Admin | Infinity Vibes`; if (isAdmin) navigator.setAppBadge?.(waiting).catch(() => {}) }, [waiting, isAdmin])
 
   // every write goes through here so success and failure are always shown
@@ -108,13 +112,15 @@ export default function AdminPage() {
     }
   }, [])
 
+  if (invite) return <Invite token={invite} onDone={() => { history.replaceState(null, '', '/admin'); setInvite(null) }} />
   if (session === undefined) return <p className="mgr-center">Loading...</p>
   if (!session) return <Login />
-  if (isAdmin === null) return <p className="mgr-center">Checking access...</p>
+  if (role === null) return <p className="mgr-center">Checking access...</p>
   if (!isAdmin) {
     return (
       <div className="mgr-center">
-        <p>{session.user.email} is not an admin.</p>
+        <p>{role === 'error' ? 'Your access could not be checked. Check your internet and try again.' : `${session.user.email} is not an admin.`}</p>
+        {role === 'error' && <Button onClick={() => location.reload()}>Try again</Button>}
         <Button variant="outline" onClick={() => db.auth.signOut()}>Sign out</Button>
       </div>
     )
@@ -125,23 +131,25 @@ export default function AdminPage() {
       <header className="mgr__top">
         {installed ? <b className="mgr__brand">Infinity Vibes <span>admin</span></b> : <Link to="/" className="mgr__brand">Infinity Vibes <span>admin</span></Link>}
         <nav className="mgr__tabs" aria-label="Admin sections">
-          {tabs.map(([k, label, Icon]) => (
+          {(role === 'owner' ? [...tabs, teamTab] : tabs).map(([k, label, Icon]) => (
             <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => { if (!dirty.current || confirm('Leave without saving your changes?')) { setTab(k); scrollTo(0, 0) } }}><Icon size={22} aria-hidden="true" /><span>{label}</span>{k === 'reservations' && waiting > 0 && <b className="mgr__count" aria-label={`${waiting} new`}>{waiting}</b>}</button>
           ))}
         </nav>
         {push === 'off' && <button type="button" className="mgr__cta" onClick={() => act(turnOnPush, 'Notifications are on')}><Bell size={16} aria-hidden="true" />Turn on notifications</button>}
         {!installed && <button type="button" className="mgr__cta mgr__phone" onClick={async () => { if (!await install()) setSteps(true) }}><Smartphone size={16} aria-hidden="true" />Make it an app</button>}
         <span className="mgr__who">{session.user.email}</span>
+        {!canEdit && <span className="mgr-team__tag">View only</span>}
         <button type="button" className="mgr__link" onClick={async () => { await turnOff().catch(() => {}); db.auth.signOut() }}>Sign out</button>
       </header>
       {steps && <AppSteps onClose={() => setSteps(false)} />}
       {flash && <p className={`mgr__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
       <main className="mgr__main">
-        {tab === 'reservations' && <Reservations act={act} arrived={arrived} onChange={checkNew} />}
-        {tab === 'trips' && <Trips act={act} />}
-        {tab === 'events' && <Content key="events" act={act} dirty={dirty} only="Events" />}
-        {tab === 'website' && <Content key="website" act={act} dirty={dirty} except="Events" />}
-        {tab === 'arabic' && <ArabicEditor act={act} dirty={dirty} />}
+        {tab === 'reservations' && <Reservations act={act} canEdit={canEdit} arrived={arrived} onChange={checkNew} />}
+        {tab === 'trips' && <Trips act={act} canEdit={canEdit} />}
+        {tab === 'events' && <Content key="events" act={act} canEdit={canEdit} dirty={dirty} only="Events" />}
+        {tab === 'website' && <Content key="website" act={act} canEdit={canEdit} dirty={dirty} except="Events" />}
+        {tab === 'arabic' && <ArabicEditor act={act} canEdit={canEdit} dirty={dirty} />}
+        {tab === 'team' && role === 'owner' && <Team act={act} />}
       </main>
     </div>
   )
@@ -203,7 +211,7 @@ const whatsapp = (phone) => {
   return waLink(n.startsWith('0') ? `2${n}` : n)
 }
 
-function Reservations({ act, arrived, onChange }) {
+function Reservations({ act, canEdit, arrived, onChange }) {
   const [rows, setRows] = useState(null)
   const [filter, setFilter] = useState('open')
   const [search, setSearch] = useState('')
@@ -253,7 +261,7 @@ function Reservations({ act, arrived, onChange }) {
         <div className="mgr__tablewrap">
           <table className="mgr__table mgr__cards">
             <thead>
-              <tr><th>Booked</th><th>Guest</th><th>Trip</th><th>Package</th><th>Pax</th><th>Total</th><th>Status</th><th><span className="mgr__sr">Actions</span></th></tr>
+              <tr><th>Booked</th><th>Guest</th><th>Trip</th><th>Package</th><th>Pax</th><th>Total</th><th>Status</th>{canEdit && <th><span className="mgr__sr">Actions</span></th>}</tr>
             </thead>
             <tbody>
               {shown.map((r) => (
@@ -277,11 +285,11 @@ function Reservations({ act, arrived, onChange }) {
                   <td data-label="Travellers">{r.travellers}</td>
                   <td data-label="Total">{egp(r.total_egp)}</td>
                   <td>
-                    <select value={r.status} onChange={(e) => setStatus(r, e.target.value)} aria-label={`Status for ${r.name}`}>
+                    <select value={r.status} disabled={!canEdit} onChange={(e) => setStatus(r, e.target.value)} aria-label={`Status for ${r.name}`}>
                       {statuses.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                     </select>
                   </td>
-                  <td><button type="button" className="mgr__danger" onClick={() => remove(r)} aria-label={`Delete ${r.name}'s reservation`}>Delete</button></td>
+                  {canEdit && <td><button type="button" className="mgr__danger" onClick={() => remove(r)} aria-label={`Delete ${r.name}'s reservation`}>Delete</button></td>}
                 </tr>
               ))}
             </tbody>
@@ -294,7 +302,7 @@ function Reservations({ act, arrived, onChange }) {
 
 /* ---------- trips ---------- */
 
-function Trips({ act }) {
+function Trips({ act, canEdit }) {
   const [trips, setTrips] = useState(null)
   const [booked, setBooked] = useState({}) // departure id -> seats taken
   const [links, setLinks] = useState({})
@@ -333,10 +341,10 @@ function Trips({ act }) {
           {!trip && <option value="">Pick a trip</option>}
           {trips.map((t) => <option key={t.id} value={t.id}>{t.name}{t.published ? '' : ' (hidden)'}</option>)}
         </select>
-        <Button onClick={addTrip}>+ New</Button>
+        {canEdit && <Button onClick={addTrip}>+ New</Button>}
       </div>
       <aside className="mgr-trips__list">
-        <div className="mgr__bar"><h1>Trips</h1><Button onClick={addTrip}>+ New</Button></div>
+        <div className="mgr__bar"><h1>Trips</h1>{canEdit && <Button onClick={addTrip}>+ New</Button>}</div>
         <ul>
           {trips.map((t) => (
             <li key={t.id}>
@@ -348,7 +356,11 @@ function Trips({ act }) {
           ))}
         </ul>
       </aside>
-      {trip ? <TripEditor key={trip.id} trip={trip} links={links} booked={booked} act={act} reload={load} onDeleted={() => setSelected(null)} /> : <p className="mgr__muted">Pick a trip or create one.</p>}
+      {trip ? (
+        <fieldset className={`mgr__shell${canEdit ? '' : ' mgr__lock'}`} disabled={!canEdit} aria-label={trip.name}>
+          <TripEditor key={trip.id} trip={trip} links={links} booked={booked} act={act} reload={load} onDeleted={() => setSelected(null)} />
+        </fieldset>
+      ) : <p className="mgr__muted">Pick a trip or create one.</p>}
     </section>
   )
 }

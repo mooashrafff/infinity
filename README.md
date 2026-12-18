@@ -55,10 +55,14 @@ full list. Delivery log (last hours): `select * from net._http_response order by
 
 `/admin` (not linked from the site, `noindex`) manages reservations (status, delete), trips, durations, departure
 dates and seats, packages and photos. Access is enforced by RLS: only Supabase Auth users listed in `public.admins`
-can write. Add an admin:
+can get in, as `owner` (the main admin), `editor` or `viewer`. The main admin invites people by email in the **Team** tab:
 
-1. Dashboard → Authentication → Users → **Add user** (email + password, auto-confirm).
-2. SQL editor: `insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';`
+1. SQL editor: run `supabase/migrations/20261219000000_admin_team.sql`. The first admin becomes the owner.
+2. Deploy `supabase/functions/admin-team` as an Edge Function named `admin-team`. No keys to fill in.
+3. Put the new `docs/contact-form.gs` in the team's Google script and deploy a new version: it sends the invitation emails.
+
+Tests: `node supabase/functions/admin-team/test.mjs`. The very first admin is added by hand: Dashboard → Authentication → Users →
+**Add user**, then `insert into public.admins (user_id, email, role) select id, email, 'owner' from auth.users where email = 'you@example.com';`
 
 Turn off public sign-ups (Authentication → Sign In / Providers → "Allow new users to sign up") so nobody else can
 create accounts; non-admin accounts can't do anything, but there's no reason to allow them.
