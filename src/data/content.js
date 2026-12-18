@@ -18,7 +18,7 @@ export const defaults = {
     title: 'More than just experiences.\nWe create vibes.',
     text: 'We bring people, brands and ideas together through unforgettable trips, events and creative experiences.',
     button: 'Our Journey',
-    photo: '', // empty = the built-in pictures
+    photo: '/imgs/about-group.jpg', // behind the title, empty = plain blue
   },
   home_who: {
     kicker: 'Who we are', title: 'One team for people and brands',

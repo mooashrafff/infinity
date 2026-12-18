@@ -16,7 +16,7 @@ const home = [
   { key: 'hero', label: 'Top title & photo', fields: [
     area('title', 'Big title', { required: true, rows: 2, hint: 'The last line is green' }),
     area('text', 'Text', must), text('button', 'Button (opens Our Journey)', must),
-    { name: 'photo', label: 'Photo', type: 'photo', hint: 'Use a wide photo. "Remove" brings back the team picture.' },
+    { name: 'photo', label: 'Background photo', type: 'photo', hint: 'Use a wide photo, best 1600 x 900. The site makes it blue so the words stay easy to read. "Remove" = plain blue.' },
   ] },
   { key: 'home_who', label: 'Who we are', hide: true, fields: [kicker, title2, area('text', 'Text', must), {
     name: 'items', label: 'Boxes', one: 'Box', type: 'list', max: 2, hint: 'The first opens the trips, the second opens Partners.',
