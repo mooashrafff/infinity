@@ -4,7 +4,22 @@ import { Button } from './Button'
 import { PayBox } from './PayBox'
 import { createReservation, day, egp } from '../lib/api'
 import { useContent } from '../lib/content'
+import { MAIL_FORM } from '../data/links'
 import { tr } from '../lib/lang'
+
+// Emails the booking to the team's inbox, the same way as the contact form. The booking itself is already saved, so a problem here is
+// never shown to the guest. keepalive: it is still sent when the guest closes the page right away
+function emailTeam({ trip, length, departure, pack, count, total }, ref, guest, inbox) {
+  if (!MAIL_FORM) return
+  const message = [
+    `Trip: ${trip.name}, ${length}`, `Date: ${departure.departs_on}`, `Package: ${pack.name}`, `Travellers: ${count}`,
+    `Total: ${total != null ? `${total.toLocaleString('en-US')} EGP` : 'On request'}`, `Reference: ${ref}`, '',
+    ...(guest.email ? [] : ['The guest left no email: call or WhatsApp the phone number above.', '']),
+    `Notes: ${guest.notes || '-'}`, '', `See it in the admin page: ${location.origin}/admin`,
+  ].join('\n')
+  const mail = { topic: `NEW BOOKING, ${trip.name}`, name: guest.name, email: guest.email || inbox || 'info@infinityvibes.net', phone: guest.phone, message }
+  fetch(MAIL_FORM, { method: 'POST', body: JSON.stringify(mail), keepalive: true }).catch(() => {})
+}
 
 export function Counter({ count, setCount }) {
   return (
@@ -21,6 +36,7 @@ export function Counter({ count, setCount }) {
 // order: { trip, image, length, departure, pack, count, total }. booked: the same order plus { ref, name, phone }, once it is sent
 export function Checkout({ open, onClose, order, setCount, booked, onBooked }) {
   const { link, address } = useContent('payment')
+  const { email: inbox } = useContent('contact')
   const dialog = useRef(null)
   const heading = useRef(null)
   const outside = useRef(false) // the press must start outside too, so selecting text never closes the panel
@@ -43,9 +59,11 @@ export function Checkout({ open, onClose, order, setCount, booked, onBooked }) {
     const guest = { name: f.get('name'), phone: f.get('phone'), email: f.get('email') || null, notes: f.get('notes') || null }
     setStatus('sending')
     try {
-      const ref = await createReservation({ departure_id: order.departure.id, package_id: order.pack.id, travellers: order.count, ...guest })
+      const id = await createReservation({ departure_id: order.departure.id, package_id: order.pack.id, travellers: order.count, ...guest })
+      const ref = id.slice(0, 8).toUpperCase()
+      emailTeam(order, ref, guest, inbox)
       setStatus('idle')
-      onBooked({ ...order, ref: ref.slice(0, 8).toUpperCase(), name: guest.name, phone: guest.phone })
+      onBooked({ ...order, ref, name: guest.name, phone: guest.phone })
     } catch (err) {
       setError(tr(err.message))
       setStatus('error')

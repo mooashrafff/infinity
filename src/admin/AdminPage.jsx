@@ -15,6 +15,30 @@ const tones = ['blue', 'lime', 'grey']
 const egp = (n) => (n == null ? 'On request' : `${n.toLocaleString('en-US')} EGP`)
 const slugify = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
+// Looks for new reservations every 30 seconds while the admin page is open, also when another browser tab is in front.
+// Gives how many still have the status New, and calls onNew for the ones that just came in
+function useNewReservations(on, onNew) {
+  const [waiting, setWaiting] = useState([])
+  const seen = useRef(null) // time of the newest one we know, null = first look
+  const check = useCallback(async () => {
+    const { data } = await db.from('reservations')
+      .select('id, name, created_at, departure:departures(option:trip_options(trip:trips(name)))')
+      .eq('status', 'new').order('created_at', { ascending: false }).limit(99)
+    if (!data) return // offline or signed out: the next look tries again
+    const fresh = seen.current === null ? [] : data.filter((r) => r.created_at > seen.current)
+    seen.current = [seen.current ?? '', ...data.map((r) => r.created_at)].sort().at(-1)
+    setWaiting(data)
+    if (fresh.length) onNew(fresh)
+  }, [onNew])
+  useEffect(() => {
+    if (!on) return
+    check()
+    const t = setInterval(check, 30000)
+    return () => clearInterval(t)
+  }, [on, check])
+  return [waiting.length, check]
+}
+
 export default function AdminPage() {
   const [session, setSession] = useState(undefined) // undefined = still checking
   const [isAdmin, setIsAdmin] = useState(null)
@@ -40,9 +64,25 @@ export default function AdminPage() {
   }, [userId])
   useEffect(() => {
     if (!flash) return
-    const t = setTimeout(() => setFlash(null), flash.error ? 6000 : 2000)
+    const t = setTimeout(() => setFlash(null), flash.long ? 15000 : flash.error ? 6000 : 2000)
     return () => clearTimeout(t)
   }, [flash])
+
+  const [arrived, setArrived] = useState(0) // goes up when a reservation comes in, so the list loads again
+  const [canAsk, setCanAsk] = useState(() => 'Notification' in window && Notification.permission === 'default')
+  const onNew = useCallback((fresh) => {
+    const text = fresh.length > 1 ? `${fresh.length} new reservations` : `New reservation: ${fresh[0].name}, ${fresh[0].departure?.option?.trip?.name ?? 'trip'}`
+    setFlash({ text, long: true })
+    setArrived((n) => n + 1)
+    try {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        const n = new Notification('Infinity Vibes', { body: text, icon: '/imgs/favicon-192.png', tag: fresh[0].id })
+        n.onclick = () => { window.focus(); n.close() }
+      }
+    } catch { /* Chrome on Android doesn't allow it from a page: the message on the page is enough */ }
+  }, [])
+  const [waiting, checkNew] = useNewReservations(Boolean(isAdmin), onNew)
+  useEffect(() => { document.title = `${waiting ? `(${waiting}) ` : ''}Admin | Infinity Vibes` }, [waiting])
 
   // every write goes through here so success and failure are always shown
   const act = useCallback(async (fn, done = 'Saved') => {
@@ -75,15 +115,16 @@ export default function AdminPage() {
         <Link to="/" className="mgr__brand">Infinity Vibes <span>admin</span></Link>
         <nav className="mgr__tabs" aria-label="Admin sections">
           {[['reservations', 'Reservations'], ['trips', 'Trips'], ['events', 'Events'], ['website', 'Website'], ['arabic', 'Arabic']].map(([k, label]) => (
-            <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => { if (!dirty.current || confirm('Leave without saving your changes?')) setTab(k) }}>{label}</button>
+            <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => { if (!dirty.current || confirm('Leave without saving your changes?')) setTab(k) }}>{label}{k === 'reservations' && waiting > 0 && <b className="mgr__count" aria-label={`${waiting} new`}>{waiting}</b>}</button>
           ))}
         </nav>
+        {canAsk && <button type="button" className="mgr__link" onClick={async () => { await Notification.requestPermission(); setCanAsk(Notification.permission === 'default') }}>Turn on alerts</button>}
         <span className="mgr__who">{session.user.email}</span>
         <button type="button" className="mgr__link" onClick={() => db.auth.signOut()}>Sign out</button>
       </header>
       {flash && <p className={`mgr__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
       <main className="mgr__main">
-        {tab === 'reservations' && <Reservations act={act} />}
+        {tab === 'reservations' && <Reservations act={act} arrived={arrived} onChange={checkNew} />}
         {tab === 'trips' && <Trips act={act} />}
         {tab === 'events' && <Content key="events" act={act} dirty={dirty} only="Events" />}
         {tab === 'website' && <Content key="website" act={act} dirty={dirty} except="Events" />}
@@ -117,7 +158,7 @@ function Login() {
 
 /* ---------- reservations ---------- */
 
-function Reservations({ act }) {
+function Reservations({ act, arrived, onChange }) {
   const [rows, setRows] = useState(null)
   const [filter, setFilter] = useState('open')
   const [search, setSearch] = useState('')
@@ -128,7 +169,7 @@ function Reservations({ act }) {
       .select('*, departure:departures(departs_on, option:trip_options(label, trip:trips(name))), package:packages(name)')
       .order('created_at', { ascending: false }).limit(1000)))
   }, null), [act])
-  useEffect(() => { load() }, [load])
+  useEffect(() => { load() }, [load, arrived])
 
   if (!rows) return <p>Loading reservations...</p>
 
@@ -141,11 +182,13 @@ function Reservations({ act }) {
   const setStatus = (r, status) => act(async () => {
     await q(db.from('reservations').update({ status }).eq('id', r.id))
     setRows((all) => all.map((x) => (x.id === r.id ? { ...x, status } : x)))
+    onChange()
   }, `${r.name}: ${statusLabel[status]}`)
 
   const remove = (r) => confirm(`Delete ${r.name}'s reservation? This can't be undone. (Cancelling keeps a record.)`) && act(async () => {
     await q(db.from('reservations').delete().eq('id', r.id))
     setRows((all) => all.filter((x) => x.id !== r.id))
+    onChange()
   }, 'Reservation deleted')
 
   return (

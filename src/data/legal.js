@@ -49,7 +49,7 @@ export const legal = {
         'We do not collect payment card details on this website.',
       ] },
       { h: 'Why we use it', p: ['We use your details only to handle your reservation: to contact you, confirm your place, arrange payment and run the trip. We do not sell your data and do not use it for unrelated marketing without asking you.'] },
-      { h: 'Where it is stored', p: ['Reservation requests are stored with our database provider, Supabase. Our team also receives each request, including your contact details, as a Telegram message so we can reply quickly. Access is limited to the Infinity Vibes team. We may share the details strictly needed to run a trip, such as names and phone numbers, with hotels and transport suppliers.'] },
+      { h: 'Where it is stored', p: ['Reservation requests are stored with our database provider, Supabase. Our team also receives each request, including your contact details, by email (run by Google) or as a Telegram message so we can reply quickly. Access is limited to the Infinity Vibes team. We may share the details strictly needed to run a trip, such as names and phone numbers, with hotels and transport suppliers.'] },
       { h: 'How long we keep it', p: ['We keep reservation details as long as needed to run the trip and meet our legal and accounting obligations, then delete or anonymise them.'] },
       { h: 'Cookies and analytics', p: ['This website does not set tracking cookies. If we add analytics or advertising tools later, we will update this page.'] },
       { h: 'Your rights', p: ['You can ask us what data we hold about you, to correct it, or to delete it. Contact us using the details below and we will respond within a reasonable time.'] },

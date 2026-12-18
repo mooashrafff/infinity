@@ -20,6 +20,7 @@
 .mgr__tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .mgr__tabs button, .mgr__chips button { padding: 6px 14px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); font: 600 14px var(--font-sans); cursor: pointer; }
 .mgr__tabs button[aria-current], .mgr__chips button[aria-pressed="true"] { background: var(--blue); color: var(--white); }
+.mgr__count { display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 6px; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--lime); color: var(--black); font-size: 12px; line-height: 20px; text-align: center; }
 .mgr__who { margin-left: auto; color: var(--ink-muted); font-size: 13px; }
 .mgr__link { padding: 0; border: 0; background: none; color: var(--blue); font: 600 13px var(--font-sans); text-decoration: underline; cursor: pointer; }
 .mgr__danger { padding: 4px 10px; border: 1px solid #c62828; border-radius: var(--radius-sm); background: transparent; color: #c62828; font: 600 12px var(--font-sans); cursor: pointer; white-space: nowrap; }
