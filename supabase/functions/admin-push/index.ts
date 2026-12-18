@@ -1,8 +1,9 @@
-// Phone notifications for the admin app. Supabase Edge Function, name: admin-push, with "Verify JWT" OFF: it checks every caller itself.
+// Phone notifications for the admin app. Supabase Edge Function, name: admin-push. "Verify JWT" can stay on: callers pass that lock
+// with the public key of the site, and prove who they are with x-hook (the database) or x-admin-token (a signed-in admin).
 // Plain JavaScript without packages, so it can be pasted into the Supabase dashboard. No keys to fill in: it makes its own on first use
 // and keeps them in public.admin_push_key, which only this function can read (supabase/migrations/20261218000000_admin_push.sql).
 const env = (name) => globalThis.Deno?.env.get(name) ?? globalThis.process?.env[name]
-const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST' }
+const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-admin-token', 'Access-Control-Allow-Methods': 'POST' }
 const reply = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
 
 const bytes = (b64) => Uint8Array.from(atob(b64.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
@@ -82,7 +83,7 @@ async function send(devices, message) {
 
 // the signed-in user, only if they are an admin
 async function adminId(req) {
-  const res = await fetch(`${env('SUPABASE_URL')}/auth/v1/user`, { headers: { apikey: serviceKey(), Authorization: req.headers.get('Authorization') ?? '' } })
+  const res = await fetch(`${env('SUPABASE_URL')}/auth/v1/user`, { headers: { apikey: serviceKey(), Authorization: `Bearer ${req.headers.get('x-admin-token') ?? ''}` } })
   if (!res.ok) return null
   const { id } = await res.json()
   return id && (await rest(`admins?select=user_id&user_id=eq.${encodeURIComponent(id)}`)).length ? id : null

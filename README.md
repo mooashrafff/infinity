@@ -41,7 +41,7 @@ node --env-file=.env supabase/check.mjs
 
 On a phone `/admin` can be added to the home screen (button "Make it an app"). For a notification on every new reservation:
 run `supabase/migrations/20261218000000_admin_push.sql` in the SQL editor, then deploy `supabase/functions/admin-push` as an Edge
-Function named `admin-push` with **Verify JWT off** (it checks callers itself). There are no keys to fill in. Each admin then opens the
+Function named `admin-push`. There are no keys to fill in. Each admin then opens the
 app and taps "Turn on notifications". An iPhone allows this only in the app on the home screen. Test: `node supabase/functions/admin-push/test.mjs`.
 
 ### Telegram alert for every booking

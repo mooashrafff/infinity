@@ -1,5 +1,5 @@
 -- A notification on the admins' phones for every new reservation. Run this once in the SQL Editor, then deploy the Edge Function
--- supabase/functions/admin-push (name admin-push, Verify JWT off). Until a phone has turned notifications on, nothing is sent.
+-- supabase/functions/admin-push (name admin-push). Until a phone has turned notifications on, nothing is sent.
 -- Switch off: drop trigger push_new_reservation on public.reservations;
 create extension if not exists pg_net;
 create schema if not exists private;
@@ -55,7 +55,9 @@ begin
   perform net.http_post(
     url := 'https://cuqqpoyohgrzsdqrumqf.supabase.co/functions/v1/admin-push',
     body := v_message,
-    headers := jsonb_build_object('Content-Type', 'application/json', 'x-hook', (select k.hook from public.admin_push_key k)),
+    headers := jsonb_build_object('Content-Type', 'application/json',
+      'Authorization', 'Bearer sb_publishable_FAf1Px5UakQIRb0HcMNEjA_sVSm4JEY', -- the public key of the site
+      'x-hook', (select k.hook from public.admin_push_key k)),
     timeout_milliseconds := 15000);
   return null;
 exception when others then -- an alert problem must never cost a booking

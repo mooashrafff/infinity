@@ -31,7 +31,14 @@ export function useAppFiles() {
 
 // an iPhone has these only inside the installed app
 const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
-const ask = (body) => db.functions.invoke('admin-push', { body }).then(({ data, error }) => { if (error) throw error; return data })
+async function ask(body) {
+  const { data: { session } } = await db.auth.getSession()
+  // the public key opens Supabase's lock on functions, the function itself checks that the token belongs to an admin
+  const headers = { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`, 'x-admin-token': session.access_token }
+  const { data, error } = await db.functions.invoke('admin-push', { body, headers })
+  if (error) throw error
+  return data
+}
 const device = async () => (canPush ? (await navigator.serviceWorker.getRegistration('/admin'))?.pushManager.getSubscription() : null)
 const remember = async (sub) => {
   const { endpoint, keys } = sub.toJSON()

@@ -37,11 +37,11 @@ function read(body) {
 }
 
 assert.equal((await call({ action: 'key' }, {}))[0], 401)
-assert.equal((await call({ action: 'key' }, { Authorization: 'Bearer guest' }))[0], 401)
+assert.equal((await call({ action: 'key' }, { 'x-admin-token': 'guest' }))[0], 401)
 assert.equal((await call({ title: 'x' }, { 'x-hook': 'wrong' }))[0], 401)
-const [, { key }] = await call({ action: 'key' }, { Authorization: 'Bearer admin' })
+const [, { key }] = await call({ action: 'key' }, { 'x-admin-token': 'admin' })
 assert.equal(Buffer.from(key, 'base64url').length, 65)
-assert.equal((await call({ action: 'key' }, { Authorization: 'Bearer admin' }))[1].key, key) // stays the same
+assert.equal((await call({ action: 'key' }, { 'x-admin-token': 'admin' }))[1].key, key) // stays the same
 
 const message = { title: 'New booking: Siwa', body: 'نورا, 2 travellers', tag: 'r1', count: 3 }
 assert.deepEqual(await call(message, { 'x-hook': 'hook-1' }), [200, { sent: 1, devices: 2 }])
@@ -53,6 +53,6 @@ const [h, c, s] = t.split('.')
 assert.equal(JSON.parse(Buffer.from(c, 'base64url')).aud, 'https://push.test')
 const pub = await webcrypto.subtle.importKey('raw', Buffer.from(key, 'base64url'), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify'])
 assert.ok(await webcrypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, Buffer.from(s, 'base64url'), Buffer.from(`${h}.${c}`)))
-assert.equal((await call({ action: 'test', endpoint: 'https://push.test/ok' }, { Authorization: 'Bearer admin' }))[1].sent, 1)
+assert.equal((await call({ action: 'test', endpoint: 'https://push.test/ok' }, { 'x-admin-token': 'admin' }))[1].sent, 1)
 assert.equal(read(pushed.at(-1).body).title, 'Notifications are on')
 console.log('admin-push: all checks passed')
