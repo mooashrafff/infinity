@@ -68,6 +68,15 @@ export function Content({ act, dirty, only, except }) {
 
   return (
     <section className="mgr-trips">
+      <div className="mgr-pick">
+        <select aria-label="Section" value={selected} onChange={(e) => pick(e.target.value)}>
+          {shown.map((g) => (
+            <optgroup key={g.name} label={g.name}>
+              {g.sections.map((s) => <option key={s.key} value={s.key}>{s.label}{rows[s.key]?.value.hidden ? ' (hidden)' : ''}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
       <aside className="mgr-trips__list">
         {shown.map((g) => (
           <div key={g.name} className="mgr-group">
@@ -166,7 +175,7 @@ function SectionEditor({ section, page, row, act, dirty, onSaved }) {
           </label>
         )}
         <a className="mgr__link" href={page} target="_blank" rel="noreferrer">View on site ↗</a>
-        <span className="mgr-savebar__actions">
+        <span className="mgr-savebar__actions" data-idle={!changed && !busy}>
           {changed && <Button type="button" variant="outline" disabled={busy} onClick={undo}>Undo</Button>}
           <Button type="submit" disabled={busy || !changed}>{busy ? 'Please wait...' : changed ? 'Save' : 'Saved'}</Button>
         </span>

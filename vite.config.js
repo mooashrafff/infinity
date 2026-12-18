@@ -26,7 +26,8 @@ function seoFiles() {
       // the empty page: for the admin, and for addresses without a page (Cloudflare answers those with 404.html)
       const empty = pageHtml(shell, { path: null, ...pages['/'] })
       save('/404', empty)
-      save('/admin', empty)
+      // what makes /admin an app on the phone. In the page itself, so "Add to Home Screen" always finds it
+      save('/admin', empty.replace('</head>', '  <link rel="manifest" href="/admin.webmanifest" />\n    <meta name="apple-mobile-web-app-title" content="Infinity Admin" />\n  </head>'))
 
       const temp = join(root, 'node_modules/.iv-prerender')
       await build({

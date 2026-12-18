@@ -94,7 +94,7 @@ export function ArabicEditor({ act, dirty }) {
       <div className="mgr__bar mgr-savebar">
         <h1>Arabic</h1>
         <a className="mgr__link" href="/ar" target="_blank" rel="noreferrer">View Arabic site ↗</a>
-        <span className="mgr-savebar__actions">
+        <span className="mgr-savebar__actions" data-idle={!changed && !busy}>
           {changed && <Button type="button" variant="outline" disabled={busy} onClick={() => { setDraft(row?.value.texts ?? {}); setChanged(false) }}>Undo</Button>}
           <Button type="submit" disabled={busy || !changed}>{busy ? 'Please wait...' : changed ? 'Save' : 'Saved'}</Button>
         </span>

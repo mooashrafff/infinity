@@ -1,9 +1,13 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Bell, CalendarCheck, Globe, Languages, Map, MessageCircle, PartyPopper, Phone, Smartphone } from 'lucide-react'
 import { Button } from '../components/Button'
+import { Popup } from '../components/Popup'
 import { day, photo } from '../lib/api'
+import { waLink } from '../lib/content'
 import { Content } from './ContentEditor'
 import { ArabicEditor } from './ArabicEditor'
+import { install, installed, turnOff, useAppFiles, usePush } from './app'
 import { db, photoTypes, q, removePhotos, uploadPhoto } from './db'
 import './admin.css'
 
@@ -11,6 +15,7 @@ const statuses = [
   ['new', 'New'], ['confirmed', 'Confirmed'], ['deposit_paid', '50% paid'], ['paid', 'Paid in full'], ['cancelled', 'Cancelled'],
 ]
 const statusLabel = Object.fromEntries(statuses)
+const tabs = [['reservations', 'Reservations', CalendarCheck], ['trips', 'Trips', Map], ['events', 'Events', PartyPopper], ['website', 'Website', Globe], ['arabic', 'Arabic', Languages]]
 const tones = ['blue', 'lime', 'grey']
 const egp = (n) => (n == null ? 'On request' : `${n.toLocaleString('en-US')} EGP`)
 const slugify = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -34,7 +39,9 @@ function useNewReservations(on, onNew) {
     if (!on) return
     check()
     const t = setInterval(check, 30000)
-    return () => clearInterval(t)
+    const back = () => { if (!document.hidden) check() } // phones stop the timer while the app is in the background
+    document.addEventListener('visibilitychange', back)
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', back) }
   }, [on, check])
   return [waiting.length, check]
 }
@@ -46,6 +53,11 @@ export default function AdminPage() {
   const [flash, setFlash] = useState(null) // { text, error }
   const dirty = useRef(false) // unsaved changes in the content editor
   const userId = session?.user.id
+  const [push, turnOnPush] = usePush(isAdmin)
+  const pushRef = useRef(push)
+  useEffect(() => { pushRef.current = push }, [push])
+  const [steps, setSteps] = useState(false) // how to add the app by hand
+  useAppFiles()
 
   useEffect(() => {
     document.title = 'Admin | Infinity Vibes'
@@ -69,20 +81,19 @@ export default function AdminPage() {
   }, [flash])
 
   const [arrived, setArrived] = useState(0) // goes up when a reservation comes in, so the list loads again
-  const [canAsk, setCanAsk] = useState(() => 'Notification' in window && Notification.permission === 'default')
   const onNew = useCallback((fresh) => {
     const text = fresh.length > 1 ? `${fresh.length} new reservations` : `New reservation: ${fresh[0].name}, ${fresh[0].departure?.option?.trip?.name ?? 'trip'}`
     setFlash({ text, long: true })
     setArrived((n) => n + 1)
     try {
-      if ('Notification' in window && Notification.permission === 'granted') {
+      if (pushRef.current !== 'on' && 'Notification' in window && Notification.permission === 'granted') {
         const n = new Notification('Infinity Vibes', { body: text, icon: '/imgs/favicon-192.png', tag: fresh[0].id })
         n.onclick = () => { window.focus(); n.close() }
       }
     } catch { /* Chrome on Android doesn't allow it from a page: the message on the page is enough */ }
   }, [])
   const [waiting, checkNew] = useNewReservations(Boolean(isAdmin), onNew)
-  useEffect(() => { document.title = `${waiting ? `(${waiting}) ` : ''}Admin | Infinity Vibes` }, [waiting])
+  useEffect(() => { document.title = `${waiting ? `(${waiting}) ` : ''}Admin | Infinity Vibes`; if (isAdmin) navigator.setAppBadge?.(waiting).catch(() => {}) }, [waiting, isAdmin])
 
   // every write goes through here so success and failure are always shown
   const act = useCallback(async (fn, done = 'Saved') => {
@@ -112,16 +123,18 @@ export default function AdminPage() {
   return (
     <div className="mgr">
       <header className="mgr__top">
-        <Link to="/" className="mgr__brand">Infinity Vibes <span>admin</span></Link>
+        {installed ? <b className="mgr__brand">Infinity Vibes <span>admin</span></b> : <Link to="/" className="mgr__brand">Infinity Vibes <span>admin</span></Link>}
         <nav className="mgr__tabs" aria-label="Admin sections">
-          {[['reservations', 'Reservations'], ['trips', 'Trips'], ['events', 'Events'], ['website', 'Website'], ['arabic', 'Arabic']].map(([k, label]) => (
-            <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => { if (!dirty.current || confirm('Leave without saving your changes?')) setTab(k) }}>{label}{k === 'reservations' && waiting > 0 && <b className="mgr__count" aria-label={`${waiting} new`}>{waiting}</b>}</button>
+          {tabs.map(([k, label, Icon]) => (
+            <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => { if (!dirty.current || confirm('Leave without saving your changes?')) { setTab(k); scrollTo(0, 0) } }}><Icon size={22} aria-hidden="true" /><span>{label}</span>{k === 'reservations' && waiting > 0 && <b className="mgr__count" aria-label={`${waiting} new`}>{waiting}</b>}</button>
           ))}
         </nav>
-        {canAsk && <button type="button" className="mgr__link" onClick={async () => { await Notification.requestPermission(); setCanAsk(Notification.permission === 'default') }}>Turn on alerts</button>}
+        {push === 'off' && <button type="button" className="mgr__cta" onClick={() => act(turnOnPush, 'Notifications are on')}><Bell size={16} aria-hidden="true" />Turn on notifications</button>}
+        {!installed && <button type="button" className="mgr__cta mgr__phone" onClick={async () => { if (!await install()) setSteps(true) }}><Smartphone size={16} aria-hidden="true" />Make it an app</button>}
         <span className="mgr__who">{session.user.email}</span>
-        <button type="button" className="mgr__link" onClick={() => db.auth.signOut()}>Sign out</button>
+        <button type="button" className="mgr__link" onClick={async () => { await turnOff().catch(() => {}); db.auth.signOut() }}>Sign out</button>
       </header>
+      {steps && <AppSteps onClose={() => setSteps(false)} />}
       {flash && <p className={`mgr__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
       <main className="mgr__main">
         {tab === 'reservations' && <Reservations act={act} arrived={arrived} onChange={checkNew} />}
@@ -131,6 +144,32 @@ export default function AdminPage() {
         {tab === 'arabic' && <ArabicEditor act={act} dirty={dirty} />}
       </main>
     </div>
+  )
+}
+
+function AppSteps({ onClose }) {
+  const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent)
+  return (
+    <Popup title="app-steps-title" className="iv-contact__pop" onClose={onClose}>
+      <div className="mgr-steps">
+        <img src="/imgs/apple-touch-icon.png" alt="" width="72" height="72" />
+        <h2 id="app-steps-title">Make it an app</h2>
+        {apple ? (
+          <ol>
+            <li>Tap the <b>Share</b> button of your browser (the square with the arrow up). If you don&apos;t see it, tap the three dots first.</li>
+            <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+            <li>Open <b>Infinity Admin</b> from your home screen and sign in once.</li>
+            <li>Tap <b>Turn on notifications</b> at the top and choose <b>Allow</b>.</li>
+          </ol>
+        ) : (
+          <ol>
+            <li>Tap the three dots of your browser, at the top right.</li>
+            <li>Tap <b>Add to Home screen</b>, then <b>Install</b>.</li>
+            <li>Open <b>Infinity Admin</b> from your apps and tap <b>Turn on notifications</b>.</li>
+          </ol>
+        )}
+      </div>
+    </Popup>
   )
 }
 
@@ -157,6 +196,12 @@ function Login() {
 }
 
 /* ---------- reservations ---------- */
+
+// Egyptian numbers are often typed without the country code
+const whatsapp = (phone) => {
+  const n = phone.replace(/\D/g, '').replace(/^00/, '')
+  return waLink(n.startsWith('0') ? `2${n}` : n)
+}
 
 function Reservations({ act, arrived, onChange }) {
   const [rows, setRows] = useState(null)
@@ -206,7 +251,7 @@ function Reservations({ act, arrived, onChange }) {
 
       {shown.length === 0 ? <p className="mgr__muted">No reservations here.</p> : (
         <div className="mgr__tablewrap">
-          <table className="mgr__table">
+          <table className="mgr__table mgr__cards">
             <thead>
               <tr><th>Booked</th><th>Guest</th><th>Trip</th><th>Package</th><th>Pax</th><th>Total</th><th>Status</th><th><span className="mgr__sr">Actions</span></th></tr>
             </thead>
@@ -219,14 +264,18 @@ function Reservations({ act, arrived, onChange }) {
                     <a href={`tel:${r.phone.replace(/[^\d+]/g, '')}`}>{r.phone}</a>
                     {r.email && <a href={`mailto:${r.email}`}>{r.email}</a>}
                     {r.notes && <small className="mgr__note">{r.notes}</small>}
+                    <span className="mgr__reach mgr__phone">
+                      <a href={`tel:${r.phone.replace(/[^\d+]/g, '')}`}><Phone size={16} aria-hidden="true" />Call</a>
+                      <a href={whatsapp(r.phone)} target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true" />WhatsApp</a>
+                    </span>
                   </td>
                   <td>
                     <b>{r.departure?.option?.trip?.name ?? '?'}</b>
                     {r.departure && <small>{day(r.departure.departs_on, 'short')} · {r.departure.option.label}</small>}
                   </td>
-                  <td>{r.package?.name}</td>
-                  <td>{r.travellers}</td>
-                  <td>{egp(r.total_egp)}</td>
+                  <td data-label="Package">{r.package?.name}</td>
+                  <td data-label="Travellers">{r.travellers}</td>
+                  <td data-label="Total">{egp(r.total_egp)}</td>
                   <td>
                     <select value={r.status} onChange={(e) => setStatus(r, e.target.value)} aria-label={`Status for ${r.name}`}>
                       {statuses.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
@@ -279,6 +328,13 @@ function Trips({ act }) {
 
   return (
     <section className="mgr-trips">
+      <div className="mgr-pick">
+        <select aria-label="Trip" value={trip?.id ?? ''} onChange={(e) => setSelected(e.target.value)}>
+          {!trip && <option value="">Pick a trip</option>}
+          {trips.map((t) => <option key={t.id} value={t.id}>{t.name}{t.published ? '' : ' (hidden)'}</option>)}
+        </select>
+        <Button onClick={addTrip}>+ New</Button>
+      </div>
       <aside className="mgr-trips__list">
         <div className="mgr__bar"><h1>Trips</h1><Button onClick={addTrip}>+ New</Button></div>
         <ul>
@@ -425,7 +481,7 @@ function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
               <input aria-label="Duration" defaultValue={o.label} onBlur={(e) => e.target.value.trim() !== o.label && save('trip_options', o.id, { label: e.target.value.trim() })} />
               <button type="button" className="mgr__danger" onClick={() => del('trip_options', o.id, `${o.label} and its dates`)}>Delete duration</button>
             </div>
-            <table className="mgr__table mgr__table--compact">
+            <table className="mgr__table mgr__table--compact mgr__dates">
               <thead><tr><th>Date</th><th>Seats</th><th>Booked</th><th><span className="mgr__sr">Actions</span></th></tr></thead>
               <tbody>
                 {o.departures.map((d) => {
@@ -433,12 +489,12 @@ function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
                   const past = d.departs_on < new Date().toISOString().slice(0, 10)
                   return (
                     <tr key={d.id} className={past ? 'is-past' : ''}>
-                      <td><input type="date" aria-label="Departure date" defaultValue={d.departs_on} onBlur={(e) => e.target.value && e.target.value !== d.departs_on && save('departures', d.id, { departs_on: e.target.value })} />{past && <small>past</small>}</td>
-                      <td><input type="number" min="1" aria-label="Seats" placeholder="no limit" defaultValue={d.seats ?? ''} onBlur={(e) => {
+                      <td data-label="Date"><input type="date" aria-label="Departure date" defaultValue={d.departs_on} onBlur={(e) => e.target.value && e.target.value !== d.departs_on && save('departures', d.id, { departs_on: e.target.value })} />{past && <small>past</small>}</td>
+                      <td data-label="Seats"><input type="number" min="1" aria-label="Seats" placeholder="no limit" defaultValue={d.seats ?? ''} onBlur={(e) => {
                         const v = e.target.value ? Number(e.target.value) : null
                         if (v !== d.seats) save('departures', d.id, { seats: v })
                       }} /></td>
-                      <td className={d.seats && taken >= d.seats ? 'is-full' : ''}>{taken}{d.seats ? ` / ${d.seats}` : ''}</td>
+                      <td data-label="Booked" className={d.seats && taken >= d.seats ? 'is-full' : ''}>{taken}{d.seats ? ` / ${d.seats}` : ''}</td>
                       <td><button type="button" className="mgr__danger" onClick={() => del('departures', d.id, `the ${day(d.departs_on)} departure`)}>Delete</button></td>
                     </tr>
                   )
@@ -469,15 +525,15 @@ function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
 
       <fieldset>
         <legend>Packages <small>one per hotel or option. Price per person, empty = on request</small></legend>
-        <table className="mgr__table mgr__table--compact">
+        <table className="mgr__table mgr__table--compact mgr__packs">
           <thead><tr><th>Name</th><th>Board</th><th>Price (EGP)</th><th><span className="mgr__sr">Actions</span></th></tr></thead>
           <tbody>
             {trip.packages.map((p) => (
               <Fragment key={p.id}>
               <tr>
-                <td><input aria-label="Package name" defaultValue={p.name} onBlur={(e) => e.target.value.trim() !== p.name && save('packages', p.id, { name: e.target.value.trim() })} /></td>
-                <td><input aria-label="Board" defaultValue={p.board} onBlur={(e) => e.target.value.trim() !== p.board && save('packages', p.id, { board: e.target.value.trim() })} /></td>
-                <td><input type="number" min="0" aria-label="Price per person" placeholder="on request" defaultValue={p.price_egp ?? ''} onBlur={(e) => {
+                <td data-label="Name"><input aria-label="Package name" defaultValue={p.name} onBlur={(e) => e.target.value.trim() !== p.name && save('packages', p.id, { name: e.target.value.trim() })} /></td>
+                <td data-label="Board"><input aria-label="Board" defaultValue={p.board} onBlur={(e) => e.target.value.trim() !== p.board && save('packages', p.id, { board: e.target.value.trim() })} /></td>
+                <td data-label="Price (EGP)"><input type="number" min="0" aria-label="Price per person" placeholder="on request" defaultValue={p.price_egp ?? ''} onBlur={(e) => {
                   const v = e.target.value ? Number(e.target.value) : null
                   if (v !== p.price_egp) save('packages', p.id, { price_egp: v })
                 }} /></td>
