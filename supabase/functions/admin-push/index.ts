@@ -15,9 +15,12 @@ const join = (...parts) => {
   return out
 }
 
+// Supabase gives every function its own key. Projects without the old kind have a list of new ones, which go in the apikey header only
+const serviceKey = () => env('SUPABASE_SERVICE_ROLE_KEY') || Object.values(JSON.parse(env('SUPABASE_SECRET_KEYS') ?? '{}'))[0]
+
 async function rest(path, init = {}) {
-  const key = env('SUPABASE_SERVICE_ROLE_KEY')
-  const res = await fetch(`${env('SUPABASE_URL')}/rest/v1/${path}`, { ...init, headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...init.headers } })
+  const key = serviceKey()
+  const res = await fetch(`${env('SUPABASE_URL')}/rest/v1/${path}`, { ...init, headers: { apikey: key, ...(key.startsWith('ey') && { Authorization: `Bearer ${key}` }), 'Content-Type': 'application/json', ...init.headers } })
   if (!res.ok) throw new Error(`database ${res.status}`)
   const text = await res.text()
   return text ? JSON.parse(text) : null
@@ -79,7 +82,7 @@ async function send(devices, message) {
 
 // the signed-in user, only if they are an admin
 async function adminId(req) {
-  const res = await fetch(`${env('SUPABASE_URL')}/auth/v1/user`, { headers: { apikey: env('SUPABASE_SERVICE_ROLE_KEY'), Authorization: req.headers.get('Authorization') ?? '' } })
+  const res = await fetch(`${env('SUPABASE_URL')}/auth/v1/user`, { headers: { apikey: serviceKey(), Authorization: req.headers.get('Authorization') ?? '' } })
   if (!res.ok) return null
   const { id } = await res.json()
   return id && (await rest(`admins?select=user_id&user_id=eq.${encodeURIComponent(id)}`)).length ? id : null
