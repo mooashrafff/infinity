@@ -155,6 +155,8 @@ const site = [
   { key: 'contact', label: 'Contact & footer', fields: [
     { name: 'whatsapp', label: 'WhatsApp number', type: 'tel', required: true, hint: 'With the country code, for example +20 10 1234 5678. Every WhatsApp button uses it.' },
     { name: 'instagram', label: 'Instagram link', type: 'url' },
+    { name: 'tiktok', label: 'TikTok link', type: 'url' },
+    { name: 'linkedin', label: 'LinkedIn link', type: 'url' },
     text('email', 'Email', { required: true, hint: 'Shown on the contact page and in the footer. The contact form always sends to the inbox set in its Google script.' }),
     area('footer', 'Footer text'),
   ] },

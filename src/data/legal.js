@@ -53,7 +53,7 @@ export const legal = {
       { h: 'How long we keep it', p: ['We keep reservation details as long as needed to run the trip and meet our legal and accounting obligations, then delete or anonymise them.'] },
       { h: 'Cookies and analytics', p: ['This website does not set tracking cookies. If we add analytics or advertising tools later, we will update this page.'] },
       { h: 'Your rights', p: ['You can ask us what data we hold about you, to correct it, or to delete it. Contact us using the details below and we will respond within a reasonable time.'] },
-      { h: 'Third-party links', p: ['The site links to Instagram and WhatsApp. They have their own privacy policies and we are not responsible for them.'] },
+      { h: 'Third-party links', p: ['The site links to Instagram, TikTok, LinkedIn and WhatsApp. They have their own privacy policies and we are not responsible for them.'] },
       { h: 'Changes and contact', p: [
         'We may update this policy and will change the date above when we do.',
         'Questions or requests? Message us on Instagram or WhatsApp using the links in the footer.',

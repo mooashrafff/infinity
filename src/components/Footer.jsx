@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { AppIcon } from './AppIcon'
 import { Button } from './Button'
 import logo from '../assets/logos/badge-main.png'
 
@@ -11,9 +12,11 @@ export function Footer() {
   const c = useContent('contact')
   const contact = [
     ...(c.instagram ? [{ label: 'Instagram', href: c.instagram, external: true }] : []),
+    ...(c.tiktok ? [{ label: 'TikTok', href: c.tiktok, external: true }] : []),
+    ...(c.linkedin ? [{ label: 'LinkedIn', href: c.linkedin, external: true }] : []),
     { label: 'WhatsApp', href: waLink(c.whatsapp), external: true },
     ...(c.email ? [{ label: 'Email', href: `mailto:${c.email}` }] : []),
-    { label: 'Partner with us', href: path('/partners') },
+    { label: 'Partner with us', href: path('/partners'), plain: true },
   ]
   return (
     <footer className="iv-footer">
@@ -32,7 +35,7 @@ export function Footer() {
         <div className="iv-footer__col">
           <span className="caption">{tr('Get in touch')}</span>
           <ul>
-            {contact.map(({ label, href, external }) => <li key={label}><a href={href} {...(external && { target: '_blank', rel: 'noreferrer' })}>{tr(label)}</a></li>)}
+            {contact.map(({ label, href, external, plain }) => <li key={label}><a href={href} {...(external && { target: '_blank', rel: 'noreferrer' })}>{!plain && <AppIcon name={label} size={20} />}{tr(label)}</a></li>)}
           </ul>
         </div>
       </div>

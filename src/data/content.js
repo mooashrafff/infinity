@@ -7,6 +7,8 @@ export const defaults = {
   contact: {
     whatsapp: '201043216775', // international format
     instagram: 'https://www.instagram.com/infinityvibes.eg/',
+    tiktok: 'https://www.tiktok.com/@infinityvibes.eg',
+    linkedin: 'https://www.linkedin.com/company/infinityvibes/',
     email: 'info@infinityvibes.net',
     footer: 'Trips, events and brand experiences that bring people together.',
   },
