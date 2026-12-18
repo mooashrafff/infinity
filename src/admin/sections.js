@@ -77,8 +77,8 @@ const events = [
 
 const journey = [
   { key: 'journey', label: 'Our Journey', page: '/our-journey', fields: [kicker, text('title', 'Big title', must), area('text', 'Text', must), text('button', 'Button', must), text('start', 'Small text on the first sign'),
-    { name: 'stops', label: 'Stops of the bus', one: 'Stop', type: 'list', hint: 'In the order of the road.', fields: [
-      text('name', 'Name on the sign', must), { name: 'scene', label: 'Drawing', type: 'select', options: ['station', 'dahab', 'nuweiba', 'siwa', 'sokhna', 'alexandria', 'fayoum', 'white', 'cairo', 'city'] },
+    { name: 'stops', label: 'Milestones', one: 'Milestone', type: 'list', hint: 'In the order of the road.', fields: [
+      text('name', 'Name on the sign', must), { name: 'scene', label: 'Drawing', type: 'select', options: ['station', 'dahab', 'nuweiba', 'siwa', 'sokhna', 'alexandria', 'luxor', 'aswan', 'fayoum', 'white', 'cairo', 'city'] },
       text('title', 'Title', must), area('text', 'Text', must), { name: 'photos', label: 'Photos', type: 'photos', max: 2, hint: 'Up to 2 real photos of this place.' },
     ] },
     text('now_title', '2026: title', must), text('now_lead', '2026: second line'), area('now_text', '2026: text', must), text('now_sign', '2026: text on the sign'),

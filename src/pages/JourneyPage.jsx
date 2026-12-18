@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { Headline } from '../components/Headline'
 import { Button } from '../components/Button'
 import { BrandCollage } from '../components/BrandCollage'
@@ -125,9 +125,9 @@ export default function JourneyPage() {
         </section>
 
         {c.stops.map(({ scene, name, title, text, photos = [] }, i) => (
-          <section key={i} className={`iv-j__stop${i % 2 ? '' : ' iv-j__stop--back'}`} data-stop="" data-sky={Math.min(i, 7)} aria-labelledby={`stop-${i + 1}`}>
+          <section key={i} className={`iv-j__stop${i % 2 ? '' : ' iv-j__stop--back'}`} data-stop="" data-sky={Math.min(i, 9)} aria-labelledby={`stop-${i + 1}`}>
             <div className="iv-j__text">
-              <p className="iv-j__kicker">{tr('Stop {n}', { n: String(i + 1).padStart(2, '0') })}</p>
+              <p className="iv-j__kicker">{tr('Milestone {n}', { n: String(i + 1).padStart(2, '0') })}</p>
               <h2 id={`stop-${i + 1}`}>{name}</h2>
               <p className="iv-j__lead">{title}</p>
               <p>{text}</p>
@@ -138,7 +138,7 @@ export default function JourneyPage() {
               </div>
             )}
             <div className="iv-j__land"><JourneyScene name={scene} /></div>
-            <p className="iv-j__sign" aria-hidden="true"><span><small>{i ? tr('Stop {n}', { n: String(i + 1).padStart(2, '0') }) : c.start}</small><b>{name}</b></span></p>
+            <p className="iv-j__sign" aria-hidden="true"><span><small>{i ? tr('Milestone {n}', { n: String(i + 1).padStart(2, '0') }) : c.start}</small><b>{name}</b></span></p>
           </section>
         ))}
 
@@ -184,12 +184,11 @@ export default function JourneyPage() {
       </section>
 
       <nav className="iv-j__rail" ref={rail} aria-label={tr('Journey progress')}>
-        <button type="button" className="iv-j__step" aria-label={tr('Previous stop')} disabled={now < 1} onClick={() => go(now - 1)}><ChevronUp size={22} strokeWidth={2.5} aria-hidden="true" /></button>
-        <p aria-live="polite"><b>{names[now]}</b><span dir="ltr">{now} / {names.length - 1}</span></p>
+        <p aria-live="polite"><span key={now}><b>{names[now]}</b><small dir="ltr">{now} / {names.length - 1}</small></span></p>
         <ol>
-          {names.map((n, i) => <li key={i}><button type="button" aria-current={now === i ? 'step' : undefined} data-done={i <= now || undefined} onClick={() => go(i)}><span>{n}</span></button></li>)}
+          {names.map((n, i) => <li key={i}><button type="button" aria-label={n} aria-current={now === i ? 'step' : undefined} data-done={i <= now || undefined} onClick={() => go(i)}><span>{n}</span></button></li>)}
         </ol>
-        <button type="button" className="iv-j__step" aria-label={tr('Next stop')} disabled={now >= names.length - 1} onClick={() => go(now + 1)}><ChevronDown size={22} strokeWidth={2.5} aria-hidden="true" /></button>
+        <div className={`iv-j__mini${isAr ? ' is-left' : ''}`}><JourneyBus /></div>
       </nav>
     </>
   )

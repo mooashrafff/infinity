@@ -107,6 +107,8 @@ export const defaults = {
       { scene: 'siwa', name: 'Siwa', title: 'An oasis like no other', text: 'Salt lakes, palm trees and open desert. We went to explore the unique beauty of Siwa Oasis.', photos: ['/imgs/journey/siwa-salt.webp', '/imgs/journey/siwa-jeep.webp'] },
       { scene: 'sokhna', name: 'Sokhna', title: 'Summer, close to home', text: 'More experiences along the Red Sea, with sun, sand and good company.', photos: [] },
       { scene: 'alexandria', name: 'Alexandria', title: 'The city by the Mediterranean', text: 'We took our community to Alexandria, to walk by the sea and live the city together.', photos: [] },
+      { scene: 'luxor', name: 'Luxor', title: 'Balloons over history', text: 'Temples that are thousands of years old, the Nile in between and hot air balloons at sunrise. In Luxor, we walked through history together.', photos: [] },
+      { scene: 'aswan', name: 'Aswan', title: 'Where the Nile slows down', text: 'Sailing boats, granite islands and ancient temples. Then further south, to the calm and warmth of Aswan.', photos: [] },
       { scene: 'fayoum', name: 'Fayoum', title: 'Dunes, lakes and adventure', text: 'Magic Lake, desert landscapes and the kind of adventure that turns a group into friends.', photos: [] },
       { scene: 'white', name: 'White Desert', title: 'A night on another planet', text: 'White rocks, open sky and a camp under the stars. One of our most distinctive travel experiences.', photos: [] },
     ],

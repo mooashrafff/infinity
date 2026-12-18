@@ -42,6 +42,15 @@ const Stars = () => (
   </g>
 )
 
+// the Nile boat of Aswan, with its one tall sail
+const Felucca = ({ x, y, s = 1, sail = 'var(--white)' }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}><g className="iv-sc__bob"><path d="M-22 -8V-96" stroke="var(--black)" strokeWidth="6" /><path d="M-62 -34Q0 -96 38 -206Q84 -104 74 -22Q6 -10 -62 -34Z" fill={sail} /><path d="M-66 -36L40 -210" stroke="var(--black)" strokeWidth="5" strokeLinecap="round" /><path d="M-96 -12Q0 6 100 -16Q88 20 56 22H-58Q-84 18 -96 -12Z" fill="var(--c)" /><path d="M-96 -12Q0 6 100 -16L97 -6Q0 16 -92 -2Z" fill="var(--lime)" /></g></g>
+)
+
+const Balloon = ({ x, y, s = 1, main = 'var(--lime)', stripe = 'var(--white)' }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}><g className="iv-sc__bob"><path d="M-22 40L-11 70M22 40L11 70" stroke="var(--white)" strokeWidth="3" /><path d="M0 -62C40 -62 58 -32 54 -4C50 20 34 32 24 46H-24C-34 32 -50 20 -54 -4C-58 -32 -40 -62 0 -62Z" fill={main} /><path d="M0 -62C18 -62 24 -30 22 -4C20 20 12 34 9 46H-9C-12 34 -20 20 -22 -4C-24 -30 -18 -62 0 -62Z" fill={stripe} /><rect x="-14" y="68" width="28" height="19" rx="4" fill="var(--black)" /></g></g>
+)
+
 const Hut = ({ x, s = 1 }) => (
   <g transform={`translate(${x} 420) scale(${s})`}><rect x="-44" y="-62" width="88" height="62" fill="var(--c)" /><rect x="-13" y="-42" width="26" height="42" fill="var(--lime)" /><path d="M-66 -56L0 -112L66 -56Z" fill="var(--white)" /><path d="M-40 -56L0 -104M-12 -56L0 -104M16 -56L0 -104M44 -56L0 -104" stroke="var(--light-grey)" strokeWidth="4" /></g>
 )
@@ -148,6 +157,49 @@ const scenes = {
       <g className="iv-sc__birds" fill="none" stroke="var(--white)" strokeWidth="5" strokeLinecap="round"><path d="M560 110q14 -14 24 0q10 -14 24 0" /><path d="M1020 170q12 -12 20 0q8 -12 20 0" /><path d="M500 60q10 -10 17 0q7 -10 17 0" /></g>
       <Boat x={290} y={356} s={1} /><Boat x={1270} y={350} s={1.1} />
       <path d="M0 420V404H1440V420Z" fill="var(--c)" />
+    </>
+  ),
+  luxor: () => (
+    <>
+      <Sun x={1120} y={196} r={56} />
+      {/* the cliffs of the west bank */}
+      <path d="M0 420V286L120 250L210 262L330 190L400 204L470 150L560 168L640 128L760 146L850 118L960 150L1060 138L1150 206L1260 220L1340 262L1440 250V420Z" fill="var(--a)" />
+      <path d="M470 150L500 250M640 128L622 240M760 146L772 230M960 150L944 236M1060 138L1086 250" stroke="var(--sky)" strokeWidth="7" strokeLinecap="round" opacity=".45" />
+      {/* the temple of Hatshepsut: three terraces and the ramp */}
+      <g fill="var(--white)"><path d="M706 236H934V292H706ZM630 286H1010V346H630ZM560 340H1080V406H560Z" /></g>
+      <g fill="var(--c)">
+        {[720, 744, 768, 854, 878, 902].map((x) => <rect key={x} x={x} y="250" width="14" height="36" />)}
+        {[646, 672, 698, 724, 750, 876, 902, 928, 954, 980].map((x) => <rect key={x} x={x} y="300" width="15" height="40" />)}
+        {[578, 606, 634, 662, 690, 718, 906, 934, 962, 990, 1018, 1046].map((x) => <rect key={x} x={x} y="356" width="16" height="50" />)}
+        <path d="M806 286V262A14 14 0 0 1 834 262V286Z" />
+      </g>
+      <path d="M800 286H840L860 346H780Z" fill="var(--light-grey)" /><path d="M780 340H860L886 406H754Z" fill="var(--light-grey)" />
+      <Balloon x={722} y={76} s={0.9} /><Balloon x={816} y={44} s={0.45} main="var(--white)" stripe="var(--blue)" /><Balloon x={638} y={150} s={0.5} main="var(--white)" stripe="var(--lime)" />
+      {/* an obelisk */}
+      <path d="M1178 406L1188 176L1202 152L1216 176L1226 406Z" fill="var(--lime)" /><path d="M1202 152L1216 176L1226 406H1204Z" fill="var(--black)" opacity=".16" />
+      <path d="M0 420V396Q360 378 720 402T1440 392V420Z" fill="var(--c)" />
+      <Palm x={500} s={0.95} /><Palm x={140} s={1.25} /><Palm x={1330} s={1.2} />
+    </>
+  ),
+  aswan: () => (
+    <>
+      <Sun x={1010} y={196} r={60} />
+      {/* the west bank, with the tomb on the hill */}
+      <path d="M0 420V268Q150 236 290 176Q360 146 432 178Q600 250 820 262T1440 226V420Z" fill="var(--a)" />
+      <path d="M0 420V330Q180 262 340 262T700 300V420Z" fill="var(--b)" />
+      <path d="M336 164V138H352A16 18 0 0 1 384 138H400V164Z" fill="var(--white)" />
+      <Sea y={300} fill="#5c5cd8" />
+      {/* Philae temple on its island */}
+      <path d="M520 344Q540 312 584 318Q610 300 650 308H990Q1040 296 1070 318Q1110 320 1120 344Q1000 364 820 360T520 344Z" fill="var(--b)" />
+      <g fill="var(--white)"><path d="M604 312L620 176H716L724 312ZM776 312L784 176H880L896 312Z" /><path d="M614 178Q612 166 606 160H724Q718 168 720 178ZM780 178Q782 168 776 160H894Q888 166 886 178Z" /><path d="M722 312V224H778V312Z" /><path d="M716 212H784V226H716Z" /></g>
+      <path d="M736 312V244H764V312Z" fill="var(--c)" />
+      <g fill="var(--lime)"><circle cx="750" cy="219" r="5" /><path d="M724 216H744V222H728ZM776 216H756V222H772Z" /></g>
+      <g fill="none" stroke="var(--blue)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">{[648, 682, 818, 852].map((x) => <path key={x} d={`M${x} 262v-20l-7 -6M${x} 242l9 -8M${x} 262l-7 24M${x} 262l8 24`} />)}{[648, 682, 818, 852].map((x) => <circle key={x} cx={x} cy="224" r="4" />)}</g>
+      <g fill="var(--white)"><path d="M900 236H1052V250H900Z" />{[908, 940, 972, 1004, 1036].map((x) => <path key={x} d={`M${x - 4} 250H${x + 14}L${x + 10} 262V312H${x}V262Z`} />)}</g>
+      <Felucca x={1130} y={380} s={0.8} sail="var(--lime)" /><Felucca x={440} y={374} s={0.85} />
+      {/* granite rocks of the cataract */}
+      <path d="M0 420V384Q40 350 96 368Q140 342 190 378Q240 372 262 420ZM820 420Q830 394 868 396Q890 374 930 390Q968 386 980 420ZM1300 420Q1310 372 1360 376Q1400 356 1440 372V420Z" fill="var(--c)" />
+      <Palm x={590} y={424} s={0.9} /><Palm x={150} s={1.25} /><Palm x={1376} s={1.2} />
     </>
   ),
   fayoum: () => (
