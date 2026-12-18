@@ -228,7 +228,7 @@ export const defaults = {
       { topic: 'Partners & sponsors', q: 'How can my brand work with Infinity Vibes?', a: 'You can sponsor an event, sponsor a trip or become a partner. If you have a different idea, we would love to hear it.' },
       { topic: 'Partners & sponsors', q: 'What can a sponsorship include?', a: 'Product placement and gifts, social media content, brand activities during the trip or event, and special offers for our community. We agree on the details together.' },
       { topic: 'Partners & sponsors', q: 'What is the difference between a sponsor and a partner?', a: 'A sponsor usually supports one event or trip. A partner works with us over a longer time, across more than one experience.' },
-      { topic: 'Partners & sponsors', q: 'How do I send a partnership request?', a: 'Fill in the short form on the Marketing Services page, under Partners. It opens WhatsApp with your message ready, and you just press send. The form does not save your details on our website.' },
+      { topic: 'Partners & sponsors', q: 'How do I send a partnership request?', a: 'Fill in the short form on the Marketing Services page, under Partners. Your message goes straight to our email and we get back to you. Our website does not save your details.' },
     ],
   },
   cta: { title: 'Your next trip is already on the calendar', button: 'Browse all trips' },

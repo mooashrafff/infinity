@@ -33,6 +33,7 @@ const texts = {
   'Message sent': 'تم إرسال رسالتك',
   'Your message was sent successfully. We will get back to you shortly.': 'تم إرسال رسالتك بنجاح، وسنتواصل معك قريبًا.',
   'The message was not sent. Try again, or': 'لم تُرسل الرسالة. حاول مرة أخرى، أو',
+  'send it on WhatsApp': 'أرسلها على واتساب',
   'send it from your email app': 'أرسلها من تطبيق البريد لديك',
   'Your email app should open with the message ready. Press send there.': 'سيفتح تطبيق البريد لديك والرسالة جاهزة. اضغط إرسال من هناك.',
   'Open it again': 'افتحه مرة أخرى',
@@ -521,7 +522,7 @@ const texts = {
   'What is the difference between a sponsor and a partner?': 'ما الفرق بين الراعي والشريك؟',
   'A sponsor usually supports one event or trip. A partner works with us over a longer time, across more than one experience.': 'الراعي يدعم عادةً فعالية أو رحلة واحدة. أما الشريك فيعمل معنا لفترة أطول وفي أكثر من تجربة.',
   'How do I send a partnership request?': 'كيف أرسل طلب شراكة؟',
-  'Fill in the short form on the Marketing Services page, under Partners. It opens WhatsApp with your message ready, and you just press send. The form does not save your details on our website.': 'املأ النموذج القصير في صفحة خدمات التسويق، في قسم الشركاء. سيفتح واتساب ورسالتك جاهزة، وما عليك إلا الضغط على إرسال. النموذج لا يحفظ بياناتك على موقعنا.',
+  'Fill in the short form on the Marketing Services page, under Partners. Your message goes straight to our email and we get back to you. Our website does not save your details.': 'املأ النموذج القصير في صفحة خدمات التسويق، في قسم الشركاء. تصل رسالتك مباشرة إلى بريدنا الإلكتروني ونتواصل معك. ولا يحفظ موقعنا بياناتك.',
 }
 
 const legal = {
@@ -561,8 +562,8 @@ const legal = {
   'This policy explains what personal data Infinity Vibes collects when you use this website and book a trip, and what we do with it.': 'توضح هذه السياسة البيانات الشخصية التي تجمعها Infinity Vibes عند استخدامك للموقع وحجز رحلة، وكيف نستخدمها.',
   'What we collect': 'ما الذي نجمعه',
   'When you send a reservation request we collect your name, phone number, optional email address, the trip, date and package you chose, the number of travellers and any notes you write.': 'عند إرسال طلب حجز نجمع اسمك ورقم هاتفك وبريدك الإلكتروني (اختياري) والرحلة والموعد والباقة التي اخترتها وعدد المسافرين وأي ملاحظات تكتبها.',
-  'When you use the contact form, your name, email, optional phone number and message are sent to our email inbox, which is run by Google. They are not stored on this website.': 'عندما تستخدم نموذج التواصل، يُرسل اسمك وبريدك الإلكتروني ورقم هاتفك (إن كتبته) ورسالتك إلى بريدنا الإلكتروني الذي تديره جوجل، ولا يُحفظ أي منها على هذا الموقع.',
-  'The brand partnership and customize your trip forms are not stored on this website. They prepare a WhatsApp message with the details you typed, and we receive it only if you send it.': 'نموذجا الشراكة وتصميم الرحلة لا يُحفظان على هذا الموقع. فهما يجهزان رسالة واتساب بالبيانات التي كتبتها، ولا تصلنا إلا إذا أرسلتها.',
+  'When you use the contact form or the brand partnership form, your name, email, phone number if you give it, brand and message are sent to our email inbox, which is run by Google. They are not stored on this website.': 'عند استخدام نموذج التواصل أو نموذج الشراكة، يُرسل اسمك وبريدك الإلكتروني ورقم هاتفك إن كتبته واسم علامتك التجارية ورسالتك إلى بريدنا الإلكتروني الذي تديره Google. ولا تُحفظ على هذا الموقع.',
+  'The customize your trip form is not stored on this website. It prepares a WhatsApp message with the details you typed, and we receive it only if you send it.': 'نموذج تصميم الرحلة لا يُحفظ على هذا الموقع. فهو يجهز رسالة واتساب بالبيانات التي كتبتها، ولا تصلنا إلا إذا أرسلتها.',
   'We do not collect payment card details on this website.': 'لا نجمع بيانات بطاقات الدفع على هذا الموقع.',
   'Why we use it': 'لماذا نستخدمها',
   'We use your details only to handle your reservation: to contact you, confirm your place, arrange payment and run the trip. We do not sell your data and do not use it for unrelated marketing without asking you.': 'نستخدم بياناتك فقط لإتمام حجزك: للتواصل معك وتأكيد مكانك وترتيب الدفع وتنفيذ الرحلة. لا نبيع بياناتك ولا نستخدمها في تسويق غير متعلق بالحجز دون سؤالك.',

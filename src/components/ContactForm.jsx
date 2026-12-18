@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Button } from './Button'
-import { Popup } from './Popup'
+import { SentPopup } from './SentPopup'
 import { MAIL_FORM } from '../data/links'
+import { sendMail } from '../lib/mail'
 import { tr } from '../lib/lang'
 
 const topics = ['Book a trip', 'Plan an event', 'Partnership', 'Something else']
@@ -26,9 +27,7 @@ export function ContactForm({ title, email }) {
     }
     setStatus('sending')
     try {
-      // sent as plain text on purpose: the script can't answer the extra check browsers do for json
-      const res = await fetch(MAIL_FORM, { method: 'POST', body: JSON.stringify(m), signal: AbortSignal.timeout(20000) })
-      if (!(await res.json()).ok) throw new Error('not sent')
+      await sendMail(m)
       form.reset()
       setStatus('sent')
     } catch {
@@ -55,16 +54,7 @@ export function ContactForm({ title, email }) {
           </p>
         </div>
       </form>
-      {status === 'sent' && (
-        <Popup title="contact-sent-title" className="iv-contact__pop" onClose={() => setStatus('idle')}>
-          <div className="iv-contact__sent">
-            <span className="iv-trip__tick" aria-hidden="true" />
-            <h2 id="contact-sent-title">{tr('Message sent')}</h2>
-            <p>{tr('Your message was sent successfully. We will get back to you shortly.')}</p>
-            <form method="dialog"><Button type="submit">{tr('Done')}</Button></form>
-          </div>
-        </Popup>
-      )}
+      {status === 'sent' && <SentPopup onClose={() => setStatus('idle')} />}
     </>
   )
 }
