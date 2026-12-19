@@ -30,13 +30,14 @@ export function Footer() {
         <nav className="iv-footer__col" aria-label={tr('Footer')}>
           <span className="caption">{tr('Explore')}</span>
           <ul>
-            {[...links, { label: 'FAQ', href: '/faq' }].map((l) => <li key={l.href}><NavLink {...l} /></li>)}
+            {[...links, { label: 'FAQ', href: '/faq' }].map((l) => <li key={l.href} className={l.href === '/contact' ? 'iv-footer__wide' : undefined}><NavLink {...l} /></li>)}
+            <li className="iv-footer__phone"><a href={path('/partners')}>{tr('Partner with us')}</a></li>
           </ul>
         </nav>
         <div className="iv-footer__col">
           <span className="caption">{tr('Get in touch')}</span>
           <ul>
-            {contact.map(({ label, href, external, plain }) => <li key={label}><a href={href} {...(external && { target: '_blank', rel: 'noreferrer' })}>{!plain && <AppIcon name={label} size={20} />}{tr(label)}</a></li>)}
+            {contact.map(({ label, href, external, plain }) => <li key={label} className={plain ? 'iv-footer__wide' : undefined}><a href={href} {...(external && { target: '_blank', rel: 'noreferrer' })}>{!plain && <AppIcon name={label} size={20} />}<span>{tr(label)}</span></a></li>)}
           </ul>
         </div>
       </div>
