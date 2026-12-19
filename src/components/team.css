@@ -33,15 +33,15 @@
   .iv-team { gap: var(--space-6); padding: var(--space-8) var(--space-3); }
   /* four in one row, so the whole team is seen at once */
   .iv-team__list { gap: var(--space-6) 8px; width: 100%; }
-  .iv-team__list li { display: grid; width: calc((100% - 24px) / 4); }
-  .iv-team__swing { --sway: .7deg; display: grid; grid-template-rows: auto 1fr; }
+  .iv-team__list li { display: grid; grid-template-columns: minmax(0, 1fr); width: calc((100% - 24px) / 4); }
+  .iv-team__swing { --sway: .7deg; display: grid; grid-template: auto 1fr / minmax(0, 1fr); }
   .iv-team__lanyard { width: 76%; margin-bottom: -10px; }
-  .iv-team__badge { grid-template-rows: auto auto auto auto 1fr; gap: 4px; padding: 5px; border-width: 2px; border-radius: 14px; }
+  .iv-team__badge { grid-template: auto auto auto auto 1fr / minmax(0, 1fr); gap: 4px; padding: 5px; border-width: 2px; border-radius: 14px; }
   .iv-team__slot { width: 20px; height: 5px; }
   .iv-team__photo { margin: 2px 0; aspect-ratio: 2 / 3; border-radius: 9px; font-size: 24px; }
   .iv-team__photo img { scale: 1.35; transform-origin: 50% 22%; } /* small photos: closer to the face */
   .iv-team__badge h3 { display: grid; align-content: center; min-height: 2.3em; font-size: clamp(9.5px, 2.9vw, 16px); }
-  .iv-team__badge p { padding: 2px 8px; font-size: 11px; }
+  .iv-team__badge p { padding: 2px clamp(3px, 2vw, 8px); font-size: clamp(9px, 2.8vw, 11px); }
   .iv-team__mail { align-self: end; width: 100%; font-size: 11px; font-weight: 600; }
   .iv-team__address { display: none; }
   .iv-team__short { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; border-radius: 9px; background: var(--blue); color: var(--white); }
