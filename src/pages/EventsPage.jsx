@@ -12,7 +12,7 @@ export default function EventsPage() {
   return (
     <section className="iv-events">
       <div className="iv-events__head">
-        <Headline as="h1" size="xl" kicker={c.kicker}>{c.title}<span className="iv-dot">.</span></Headline>
+        <Headline as="h1" size="l" kicker={c.kicker}>{c.title}<span className="iv-dot">.</span></Headline>
         <p className="body-l">{c.text}</p>
       </div>
       <EventsSlider />
