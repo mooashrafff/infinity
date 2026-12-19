@@ -115,9 +115,6 @@
 .iv-homeclients { padding: 0 var(--space-6) var(--space-6); }
 .iv-homeclients .iv-clients { max-width: none; background: var(--light-grey); color: var(--black); }
 .iv-homeclients .iv-clients h2 { font: 800 24px/1.15 var(--font-display); letter-spacing: 0; text-transform: none; }
-.iv-homeclients .iv-clients__group li { width: 136px; }
-.iv-homeclients .iv-clients__logo { width: 120px; height: 120px; border: 0; }
-.iv-homeclients .iv-clients__logo img { padding: 0; object-fit: cover; }
 .iv-homeclients .iv-clients__name { font-size: 15px; letter-spacing: 0; text-transform: none; }
 
 /* closing call */

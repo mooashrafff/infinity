@@ -10,7 +10,6 @@ import { Vision } from '../components/Vision'
 import { Team } from '../components/Team'
 import { Values } from '../components/Values'
 import { Numbers } from '../components/Numbers'
-import { Gallery } from '../components/Gallery'
 import { Faq } from '../components/Faq'
 import { CtaBanner } from '../components/CtaBanner'
 import { tr } from '../lib/lang'
@@ -58,7 +57,6 @@ export default function AboutPage() {
       <Team />
       <Values />
       <Numbers />
-      <Gallery />
       <Faq />
       <Suspense fallback={null}><CtaBanner /></Suspense>
     </>

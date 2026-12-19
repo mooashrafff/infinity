@@ -65,9 +65,9 @@
 .iv-clients { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); width: 100%; max-width: 1100px; padding: var(--space-12) 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--black); color: var(--white); }
 .iv-clients h2 { margin: 0; padding: 0 var(--space-4); text-align: center; }
 .iv-clients__group { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin: 0; padding: 0 var(--space-4); list-style: none; }
-.iv-clients__group li { display: grid; justify-items: center; align-content: start; gap: var(--space-3); width: 120px; }
-.iv-clients__logo { display: grid; place-items: center; width: 104px; height: 104px; border: 3px solid var(--lime); border-radius: 50%; overflow: hidden; background: var(--white); color: var(--blue); font: 800 28px var(--font-display); }
-.iv-clients__logo img { width: 100%; height: 100%; padding: var(--space-3); object-fit: contain; }
+.iv-clients__group li { display: grid; justify-items: center; align-content: start; gap: var(--space-3); width: 136px; }
+.iv-clients__logo { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: var(--white); color: var(--blue); font: 800 28px var(--font-display); }
+.iv-clients__logo img { width: 100%; height: 100%; object-fit: cover; }
 .iv-clients__name { font: 600 13px/1.3 var(--font-sans); letter-spacing: .08em; text-align: center; text-transform: uppercase; }
 .iv-clients__row { justify-self: left; display: flex; direction: ltr; width: max-content; animation: iv-clients-slide var(--clients-time) linear infinite; }
 .iv-clients__row .iv-clients__group { flex: none; flex-wrap: nowrap; padding: 0 var(--space-8) 0 0; }
