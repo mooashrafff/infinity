@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import logo from '../assets/logos/wordmark.png'
+import { SmallBus } from './SmallBus'
 import { tr } from '../lib/lang'
 
 // The Infinity Vibes bus driving around a turning world. Timing: loader.css
@@ -29,13 +29,6 @@ const Pyramids = ({ at }) => (
   </g>
 )
 
-const Wheel = ({ x }) => (
-  <g transform={`translate(${x} 47)`}>
-    <circle r="8.5" fill="var(--black)" />
-    <g className="iv-world__wheel"><circle r="4.6" fill="var(--light-grey)" /><path d="M-4.6 0H4.6M0 -4.6V4.6" stroke="var(--black)" strokeWidth="1.4" /></g>
-  </g>
-)
-
 function World() {
   return (
     <svg className="iv-world" viewBox="0 0 300 300" aria-hidden="true">
@@ -48,15 +41,7 @@ function World() {
       <circle cx="150" cy="150" r="86" fill="none" stroke="var(--white)" strokeWidth="5" />
       <g className="iv-world__rim"><Palm at={-64} /><Palm at={-47} size={.72} /><Pyramids at={28} /><Palm at={96} /><Pyramids at={160} /><Palm at={214} /><Palm at={231} size={.72} /></g>
       <g className="iv-world__bus">
-        <g transform="translate(90.5 -7) scale(1.29)"><g className="iv-world__hop">
-          <path d="M14 3Q40 -3 60 3Q40 8 14 3Z" fill="var(--lime)" stroke="var(--black)" strokeWidth="1" />
-          <path d="M4 14Q4 6 12 6H70Q78 6 81 13L86 26Q89 30 89 35V42Q89 46 85 46H8Q4 46 4 42Z" fill="var(--white)" />
-          <path d="M4 38H89V42Q89 46 85 46H8Q4 46 4 42Z" fill="var(--lime)" />
-          <path d="M9 11H21V21H9ZM24 11H36V21H24ZM39 11H51V21H39ZM54 11H66V21H54Z" fill="#15153a" />
-          <path d="M70 11H73Q75 11 76 14L80 24H70Z" fill="#15153a" />
-          <image href={logo} x="12" y="20.5" width="50" height="20" preserveAspectRatio="xMidYMid meet" />
-          <path d="M86 30Q89 30 89 35H85Q84 32 86 30Z" fill="var(--lime)" />
-        </g><Wheel x={22} /><Wheel x={70} /></g>
+        <g transform="translate(90.5 -7) scale(1.29)"><SmallBus /></g>
       </g>
     </svg>
   )
