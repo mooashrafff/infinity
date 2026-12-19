@@ -58,15 +58,6 @@ export const defaults = {
     text: "Can't find your date or destination? Tell us where, when and your budget, and we will plan it around you.",
     button: 'Plan my trip',
   },
-  steps: {
-    title: 'Journey made simple',
-    text: 'Three steps from scrolling Instagram to splashing in the sea.',
-    items: [
-      { title: 'Find your\ndestination', body: 'Browse the active trips out of Cairo and pick a place and a date.' },
-      { title: 'Book\nby request', body: 'Message us on WhatsApp or Instagram with your dates and group size. We confirm your seats.' },
-      { title: 'Pay & start\nthe journey', body: 'Pay to lock your seat, meet the group in Cairo and go.' },
-    ],
-  },
   offer: { big: '', small: '', button: 'Book a trip now' },
   reviews: { kicker: 'Real vibes', title: 'Travellers say', items: [] },
 

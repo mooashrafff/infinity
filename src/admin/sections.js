@@ -36,7 +36,6 @@ const home = [
   { key: 'home_community', label: 'Our community', hide: true, fields: [kicker, title2, area('text', 'Text'), { name: 'items', label: 'Who is in it', type: 'lines', hint: 'One per line' }] },
   { key: 'home_cta', label: 'Last call', hide: true, fields: [area('title', 'Title', { required: true, rows: 2 }), area('text', 'Text'), text('button', 'Button', must)] },
   { key: 'custom_trip', label: 'Customize your trip', hide: true, page: '/trips', fields: [title, area('text', 'Text', { hint: 'Shown on the trips pages' }), text('button', 'Button', must)] },
-  { key: 'steps', label: 'How it works', hide: true, page: '/trips', fields: [title, area('text', 'Text'), cards('Step', { max: 3, hint: 'The text shows only on the blue card in the middle.' })] },
   { key: 'offer', label: 'Offer', fields: [
     text('big', 'Offer', { hint: 'Example: 20% OFF. Leave it empty when there is no offer.' }),
     text('small', 'Small text', { hint: 'Example: Till 31 January' }),
