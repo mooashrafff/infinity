@@ -4,7 +4,6 @@ import { ArrowUpRight } from 'lucide-react'
 import { Headline } from './Headline'
 import { Button } from './Button'
 import { Lines } from './Lines'
-import tuktuk from '../assets/tuktuk.webp'
 import { servicePages } from '../data/links'
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
@@ -27,7 +26,7 @@ function Loop() {
           <path className="iv-hero__edge" d="M183 122L217 78" />
           <path className="iv-hero__road" d="M179 127.5L221 72.5" />
         </svg>
-        <div className="iv-hero__rider" style={from ? { '--from': `${-Math.round(from)}ms` } : undefined}><div className="iv-tuk"><img src={tuktuk} alt="" width="2400" height="1920" decoding="sync" /></div></div>
+        <div className="iv-hero__rider" style={from ? { '--from': `${-Math.round(from)}ms` } : undefined}><div className="iv-tuk" /></div>
       </div>
     </div>
   )
