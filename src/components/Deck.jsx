@@ -7,18 +7,28 @@ const onQuery = (cb) => { const q = query(); q.addEventListener('change', cb); r
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // The cards of "Our work". Phones: a stack, throw the front card left or right (or use the arrows) and it goes to the back.
-// Bigger screens: a normal grid, everything here is switched off.
+// Bigger screens: one row of panels, always the same height. One is open, the mouse (or a tap, or the keyboard) opens another.
+// At most SHOWN are in the row, the arrows bring in the rest.
+const SHOWN = 5
 export function Deck({ cards }) {
   const phone = useSyncExternalStore(onQuery, () => query().matches, () => false)
   const [top, setTop] = useState(0)
   const [out, setOut] = useState(0) // the side the front card is flying to
+  const [first, setFirst] = useState(0) // the first panel in the row
   const drag = useRef(null)
+  const closed = useRef(false) // this click or tap started on a closed panel
   const n = cards.length
   const front = top % n
   const stack = phone && n > 1
 
   const go = (step, side) => {
     if (out) return
+    if (!phone) {
+      const next = (front + step + n) % n
+      setTop(next)
+      setFirst((f) => Math.min(Math.max(f, next - SHOWN + 1), next))
+      return
+    }
     const turn = () => { setTop((t) => (t + step + n) % n); setOut(0) }
     if (still()) return turn()
     setOut(side)
@@ -50,10 +60,17 @@ export function Deck({ cards }) {
         {cards.map((card, i) => {
           const back = (i - front + n) % n
           const held = stack && back === 0
+          const far = !phone && (i < first || i >= first + SHOWN)
+          const row = !phone && {
+            onPointerEnter: (e) => e.pointerType === 'mouse' && setTop(i),
+            onPointerDown: () => { closed.current = i !== front },
+            onFocus: () => setTop(i),
+            onClickCapture: (e) => { if (closed.current) { e.preventDefault(); e.stopPropagation(); setTop(i) } closed.current = false },
+          }
           return (
-            <li key={i} className="iv-reveal" data-back={Math.min(back, 3)} data-out={held && out ? out : undefined} inert={stack && back > 0}
+            <li key={i} className="iv-reveal" data-back={Math.min(back, 3)} data-out={held && out ? out : undefined} data-open={!phone && i === front ? '' : undefined} data-far={far ? '' : undefined} inert={(stack && back > 0) || far}
               onDragStart={stack ? (e) => e.preventDefault() : undefined} onClickCapture={stack ? click : undefined}
-              onPointerDown={held ? down : undefined} onPointerMove={held ? move : undefined} onPointerUp={held ? up : undefined} onPointerCancel={held ? up : undefined}>
+              onPointerDown={held ? down : undefined} onPointerMove={held ? move : undefined} onPointerUp={held ? up : undefined} onPointerCancel={held ? up : undefined} {...row}>
               {card}
             </li>
           )

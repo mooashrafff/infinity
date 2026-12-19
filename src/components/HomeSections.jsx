@@ -132,7 +132,7 @@ function WorkCard({ type, name, text, status, cover, facts, open, to }) {
   const real = facts.filter(Boolean)
   const action = <>{tr(open ? 'See the project' : 'See the trip')}<ArrowUpRight size={20} strokeWidth={2.25} aria-hidden="true" /></>
   return (
-    <article className="iv-work__card">
+    <article className="iv-work__card" data-name={name}>
       {cover && (
         <div className="iv-work__photos">
           <img src={cover} alt={name} loading="lazy" />
