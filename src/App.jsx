@@ -13,6 +13,7 @@ import LegalPage from './pages/LegalPage'
 import JourneyPage from './pages/JourneyPage'
 import ContactPage from './pages/ContactPage'
 import { Headline } from './components/Headline'
+import { Cookies } from './components/Cookies'
 import { Button } from './components/Button'
 import { pages } from './data/seo'
 import { setSeo } from './lib/seo'
@@ -89,6 +90,7 @@ function Layout() {
         </ErrorBoundary>
       </main>
       <Suspense fallback={null}><Footer /></Suspense>
+      <Cookies />
     </>
   )
 }

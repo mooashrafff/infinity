@@ -12,6 +12,7 @@ import { tripHead } from '../lib/head'
 import { useContent } from '../lib/content'
 import { setSeo } from '../lib/seo'
 import { isAr, tr } from '../lib/lang'
+import { track } from '../lib/track'
 
 // phones: always at the bottom of the screen. Leads to the choices first, and once they are on screen it shows the total and continues
 function ReserveBar({ price, status, total, bookable, next, onContinue }) {
@@ -78,6 +79,8 @@ export default function TripPage() {
     [Wallet, 'Price from', price],
   ].filter(([, , value]) => value)
 
+  const checkout = () => { setOpen(true); track('booking_started', { trip: slug }) }
+
   const images = trip.images.length ? trip.images : [trip.image ?? placeholder]
   const order = { trip, image: trip.image ?? images[0], length: o?.length, departure: chosen, pack: p, count, total }
 
@@ -143,7 +146,7 @@ export default function TripPage() {
 
               <div className="iv-trip__foot">
                 <div><small>{tr('Total price')}</small><strong>{sum}</strong></div>
-                <Button variant="primary" disabled={!bookable} aria-haspopup="dialog" onClick={() => setOpen(true)}>{next}</Button>
+                <Button variant="primary" disabled={!bookable} aria-haspopup="dialog" onClick={checkout}>{next}</Button>
               </div>
             </div>
           )}
@@ -178,7 +181,7 @@ export default function TripPage() {
           )}
         </div>
       </section>
-      {!booked && <ReserveBar price={price} status={trip.status} total={sum} bookable={bookable} next={next} onContinue={() => setOpen(true)} />}
+      {!booked && <ReserveBar price={price} status={trip.status} total={sum} bookable={bookable} next={next} onContinue={checkout} />}
       <CustomTrip destination={trip.name} />
       <Faq topic="Trips" />
     </>

@@ -6,6 +6,7 @@ import { createReservation, day, egp } from '../lib/api'
 import { useContent } from '../lib/content'
 import { MAIL_FORM } from '../data/links'
 import { tr } from '../lib/lang'
+import { track } from '../lib/track'
 
 // Emails the booking to the team's inbox, the same way as the contact form. The booking itself is already saved, so a problem here is
 // never shown to the guest. keepalive: it is still sent when the guest closes the page right away
@@ -62,6 +63,7 @@ export function Checkout({ open, onClose, order, setCount, booked, onBooked }) {
       const id = await createReservation({ departure_id: order.departure.id, package_id: order.pack.id, travellers: order.count, ...guest })
       const ref = id.slice(0, 8).toUpperCase()
       emailTeam(order, ref, guest, inbox)
+      track('booking_sent', { trip: order.trip.slug, duration: order.length, travellers: order.count, ...(order.total != null && { value: order.total, currency: 'EGP' }) })
       setStatus('idle')
       onBooked({ ...order, ref, name: guest.name, phone: guest.phone })
     } catch (err) {

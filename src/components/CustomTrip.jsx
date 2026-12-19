@@ -5,6 +5,7 @@ import { Popup } from './Popup'
 import { egp, tripsPromise } from '../lib/api'
 import { useContent, waLink } from '../lib/content'
 import { locale, tr } from '../lib/lang'
+import { track } from '../lib/track'
 
 // destination: filled in already on a trip page
 export function CustomTrip({ destination }) {
@@ -46,6 +47,7 @@ function Form({ title, destination }) {
     ].join('\n'))
     setLink(url)
     window.open(url, '_blank', 'noopener')
+    track('custom_trip')
   }
 
   return (

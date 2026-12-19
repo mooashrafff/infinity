@@ -4,6 +4,7 @@ import { Button } from './Button'
 import logo from '../assets/logos/badge-main.png'
 
 import { links } from '../data/links'
+import { CookieSettings } from './Cookies'
 import { useContent, waLink } from '../lib/content'
 import { NavLink } from './NavLink'
 import { path, tr } from '../lib/lang'
@@ -41,7 +42,7 @@ export function Footer() {
       </div>
       <div className="iv-footer__bar caption">
         <span>© {new Date().getFullYear()} Infinity Vibes</span>
-        <span className="iv-footer__legal"><Link to="/terms">{tr('Terms & Conditions')}</Link><Link to="/privacy">{tr('Privacy Policy')}</Link></span>
+        <span className="iv-footer__legal"><Link to="/terms">{tr('Terms & Conditions')}</Link><Link to="/privacy">{tr('Privacy Policy')}</Link><CookieSettings /></span>
       </div>
     </footer>
   )

@@ -1,0 +1,39 @@
+// Google Tag Manager, which sends to Google Analytics. Nothing of Google is loaded before the visitor presses Accept (components/Cookies.jsx).
+// Never send names, phones, emails, messages or WhatsApp links in an event: they can hold a guest's details.
+const ID = 'GTM-NW5MCCSJ'
+const KEY = 'iv-cookies' // 'yes' or 'no'
+
+let on = false
+function gtag() { window.dataLayer.push(arguments) } // Google reads `arguments`, a normal array does nothing
+
+// null = not asked yet, also when the browser doesn't let us remember it
+export function choice() {
+  try { return localStorage.getItem(KEY) } catch { return null }
+}
+
+export function choose(answer) {
+  try { localStorage.setItem(KEY, answer) } catch { /* private mode: asked again next time */ }
+  if (answer === 'yes') return start()
+  if (!on) return
+  // Google is already in this page: remove its cookies and load the page without it
+  for (const name of document.cookie.split(/; ?/).map((c) => c.split('=')[0]).filter((n) => n.startsWith('_ga'))) {
+    for (const domain of [location.hostname, location.hostname.replace(/^www/, '')]) document.cookie = `${name}=; max-age=0; path=/; domain=${domain}`
+  }
+  location.reload()
+}
+
+export function start() {
+  // the real site only, so trying things out doesn't count as visits. VITE_GTM=1 is for testing
+  if (on || !(/(^|\.)infinityvibes\.net$/.test(location.hostname) || import.meta.env.VITE_GTM)) return
+  on = true
+  window.dataLayer = window.dataLayer || []
+  gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+  gtag('js', new Date())
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+  document.head.append(Object.assign(document.createElement('script'), { async: true, src: `https://www.googletagmanager.com/gtm.js?id=${ID}` }))
+}
+
+// Opened pages are counted by Google itself. Ours: booking_started, booking_sent, custom_trip, message_sent, whatsapp_click
+export function track(event, details = {}) {
+  if (on) gtag('event', event, details)
+}
