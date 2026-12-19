@@ -49,6 +49,7 @@ export default function JourneyPage() {
     let at = null, side = null, frame = 0, before = 0, shown = -1
 
     const draw = (time) => {
+      if (!root.current) return // the visitor just left the page
       const dt = Math.min(50, time - before || 16)
       before = time
       const top = root.current.getBoundingClientRect().top
