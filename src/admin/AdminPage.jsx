@@ -7,6 +7,9 @@ import { day, photo } from '../lib/api'
 import { waLink } from '../lib/content'
 import { Content } from './ContentEditor'
 import { ArabicEditor } from './ArabicEditor'
+import { hasWords, tripTexts } from './sections'
+import { ar } from '../data/ar'
+import { arabic } from '../lib/lang'
 import { Invite, Team } from './Team'
 import { install, installed, turnOff, useAppFiles, usePush } from './app'
 import { db, photoTypes, q, removePhotos, uploadPhoto } from './db'
@@ -145,7 +148,7 @@ export default function AdminPage() {
       {flash && <p className={`mgr__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
       <main className="mgr__main">
         {tab === 'reservations' && <Reservations act={act} canEdit={canEdit} arrived={arrived} onChange={checkNew} />}
-        {tab === 'trips' && <Trips act={act} canEdit={canEdit} />}
+        {tab === 'trips' && <Trips act={act} canEdit={canEdit} onArabic={() => { setTab('arabic'); scrollTo(0, 0) }} />}
         {tab === 'events' && <Content key="events" act={act} canEdit={canEdit} dirty={dirty} only="Events" />}
         {tab === 'website' && <Content key="website" act={act} canEdit={canEdit} dirty={dirty} except="Events" />}
         {tab === 'arabic' && <ArabicEditor act={act} canEdit={canEdit} dirty={dirty} />}
@@ -302,19 +305,21 @@ function Reservations({ act, canEdit, arrived, onChange }) {
 
 /* ---------- trips ---------- */
 
-function Trips({ act, canEdit }) {
+function Trips({ act, canEdit, onArabic }) {
   const [trips, setTrips] = useState(null)
   const [booked, setBooked] = useState({}) // departure id -> seats taken
   const [links, setLinks] = useState({})
+  const [texts, setTexts] = useState({}) // the Arabic typed in the Arabic tab
   const [selected, setSelected] = useState(null)
 
   const load = useCallback(async () => {
     const [t, r, l] = await Promise.all([
       q(db.from('trips').select('*, trip_options(*, departures(*)), packages(*)').order('sort').order('sort', { referencedTable: 'trip_options' }).order('departs_on', { referencedTable: 'trip_options.departures' }).order('sort', { referencedTable: 'packages' })),
       q(db.from('reservations').select('departure_id, travellers').neq('status', 'cancelled')),
-      q(db.from('page_content').select('value').eq('key', 'trip_links')),
+      q(db.from('page_content').select('key, value').in('key', ['trip_links', 'arabic'])),
     ])
-    setLinks(l[0]?.value ?? {})
+    setLinks(l.find((x) => x.key === 'trip_links')?.value ?? {})
+    setTexts(l.find((x) => x.key === 'arabic')?.value.texts ?? {})
     setTrips(t)
     setBooked(r.reduce((m, x) => ({ ...m, [x.departure_id]: (m[x.departure_id] ?? 0) + x.travellers }), {}))
     setSelected((s) => s ?? t[0]?.id ?? null)
@@ -333,6 +338,7 @@ function Trips({ act, canEdit }) {
 
   if (!trips) return <p>Loading trips...</p>
   const trip = trips.find((t) => t.id === selected)
+  const english = trip ? new Set(tripTexts(trip).filter((t) => hasWords(t) && !arabic(t, ar, texts))).size : 0
 
   return (
     <section className="mgr-trips">
@@ -357,9 +363,12 @@ function Trips({ act, canEdit }) {
         </ul>
       </aside>
       {trip ? (
+        <div className="mgr-trips__main">
+        {english > 0 && <p className="mgr-dur__todo mgr-sold">{english === 1 ? '1 text of this trip has' : `${english} texts of this trip have`} no Arabic yet, so the Arabic site shows {english === 1 ? 'it' : 'them'} in English. <button type="button" className="mgr__link" onClick={onArabic}>{canEdit ? 'Add the Arabic' : 'See the Arabic tab'}</button></p>}
         <fieldset className={`mgr__shell${canEdit ? '' : ' mgr__lock'}`} disabled={!canEdit} aria-label={trip.name}>
           <TripEditor key={trip.id} trip={trip} links={links} booked={booked} act={act} reload={load} onDeleted={() => setSelected(null)} />
         </fieldset>
+        </div>
       ) : <p className="mgr__muted">Pick a trip or create one.</p>}
     </section>
   )

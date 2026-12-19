@@ -167,13 +167,13 @@ export default function TripPage() {
           {trip.inclusions.length > 0 && (
             <div className="iv-trip__box iv-trip__box--in">
               <h2 className="iv-trip__sub">{tr('Included')}</h2>
-              <ul className="iv-trip__list">{trip.inclusions.map((x) => <li key={x}>{x}</li>)}</ul>
+              <ul className="iv-trip__list">{trip.inclusions.map((x) => <li key={x}><bdi>{x}</bdi></li>)}</ul>
             </div>
           )}
           {trip.extras.length > 0 && (
             <div className="iv-trip__box iv-trip__extras">
               <h2 className="iv-trip__sub">{tr('Not included / extra cost')}</h2>
-              <ul>{trip.extras.map((x) => <li key={x}>{x}</li>)}</ul>
+              <ul>{trip.extras.map((x) => <li key={x}><bdi>{x}</bdi></li>)}</ul>
             </div>
           )}
         </div>

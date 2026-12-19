@@ -178,3 +178,7 @@ export const groups = [
   { name: 'Our Journey', page: '/our-journey', sections: journey },
   { name: 'Whole site', page: '/', sections: site },
 ]
+
+// a text that needs Arabic, and every text of a trip that visitors read
+export const hasWords = (v) => /[a-z]{2}/i.test(v) && !/^Infinity( Vibes)?$|^\S+@\S+$/.test(v)
+export const tripTexts = (t) => [t.name, t.description ?? '', t.meeting_point ?? '', ...t.inclusions, ...(t.extras ?? []), ...t.trip_options.map((o) => o.label), ...t.packages.flatMap((p) => [p.name, p.board ?? ''])]

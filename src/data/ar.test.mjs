@@ -25,5 +25,6 @@ for (const dir of ['components', 'pages', 'lib', '.']) {
 for (const k of Object.keys(ar)) if (k !== norm(k)) missing.add(`key not trimmed: ${k}`)
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 if (!same([arabic('4 Days / 3 Nights'), arabic('1 Day'), arabic('12 days')], ['4 أيام / 3 ليالٍ', 'يوم واحد', '12 يومًا'])) missing.add('durations')
+if (!same([arabic('Safari  = 1350 EGP', ar), arabic('Salt cave: 1,300', ar), arabic('Unknown thing = 5 EGP', ar)], ['السفاري = 1350 جنيه', 'كهف الملح = 1,300 جنيه', null])) missing.add('prices')
 console.log(missing.size ? [...missing].join('\n') : `ok: ${Object.keys(ar).length} texts`)
 process.exit(missing.size ? 1 : 0)

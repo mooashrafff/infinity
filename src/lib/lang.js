@@ -27,6 +27,10 @@ export function arabic(text, texts = {}, more = {}) {
     const [d, n] = key.match(/\d+/g).map(Number)
     return n ? `${days(d)} / ${nights(n)}` : days(d)
   }
+  // 'Safari = 1,350 EGP': the name is translated, the price can change freely
+  const priced = key.match(/^(.+?) ?[=:] ?([\d,]+) ?(?:EGP|LE)?$/i)
+  const name = priced && (more[priced[1]] || texts[priced[1]])
+  if (name) return `${name} = ${priced[2]} جنيه`
   const seats = key.match(/^Only (\d+) seat/)
   if (seats) return `الأماكن المتبقية في هذا الموعد: ${seats[1]}`
   return null

@@ -4,9 +4,7 @@ import { ar, seo } from '../data/ar'
 import { defaults } from '../data/content'
 import { arabic, norm } from '../lib/lang'
 import { db, q } from './db'
-import { groups } from './sections'
-
-const hasWords = (v) => /[a-z]{2}/i.test(v) && !/^Infinity( Vibes)?$/.test(v)
+import { groups, hasWords, tripTexts } from './sections'
 
 // every text a visitor can read in a section, without links, photos and phone numbers
 const textsIn = (fields, value) => fields.flatMap((f) => {
@@ -23,7 +21,7 @@ function collect(rows, trips) {
   const pick = (list) => list.map((t) => norm(String(t))).filter((t) => hasWords(t) && !seen.has(t) && seen.add(t))
   const out = trips.map((t) => ({
     name: `Trip: ${t.name}`,
-    texts: pick([t.name, t.description ?? '', t.meeting_point ?? '', ...t.inclusions, ...(t.extras ?? []), ...t.trip_options.map((o) => o.label), ...t.packages.flatMap((p) => [p.name, p.board ?? ''])]),
+    texts: pick(tripTexts(t)),
   }))
   for (const g of groups) for (const s of g.sections) out.push({ name: `${g.name}: ${s.label}`, texts: pick(textsIn(s.fields, { ...defaults[s.key], ...rows[s.key]?.value })) })
   out.push({ name: 'Google titles and descriptions', texts: pick(Object.keys(seo)) })

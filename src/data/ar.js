@@ -305,8 +305,20 @@ const texts = {
   'Tickets & Entrance Fees: All entrance tickets and admission fees to the included attractions and sightseeing locations.': 'التذاكر ورسوم الدخول: كل تذاكر الدخول للأماكن والمزارات المشمولة في البرنامج.',
   'Activities & Experiences: All planned activities, adventures, and experiences included in the trip itinerary.': 'الأنشطة والتجارب: كل الأنشطة والمغامرات والتجارب الموجودة في برنامج الرحلة.',
   'Everything is covered in one package! Just bring your bags, get ready to explore, and enjoy the magic of Siwa.': 'كل شيء في باقة واحدة! جهّز حقيبتك واستعد للاستكشاف والاستمتاع بسحر سيوة.',
-  'Safari = 1350': 'السفاري = 1350 جنيهًا',
-  'Salt cave = 300': 'كهف الملح = 300 جنيه',
+  'King House': 'كينج هاوس',
+  'Dahab Fly': 'دهب فلاي',
+  'Round-trip transportation: Comfortable transportation from Cairo to Dahab and back.': 'المواصلات ذهابًا وعودة: مواصلات مريحة من القاهرة إلى دهب والعودة.',
+  'Accommodation: 3 nights in Dahab at your chosen hotel.': 'الإقامة: 3 ليالٍ في دهب في الفندق الذي تختاره.',
+  'Accommodation: 3 or 4 nights in Dahab at your chosen hotel.': 'الإقامة: 3 أو 4 ليالٍ في دهب في الفندق الذي تختاره.',
+  'Day 1 program: Lagouna.': 'برنامج اليوم الأول: اللاجونا.',
+  'Internal transportation: All transportation within Dahab for the included program.': 'المواصلات الداخلية: كل المواصلات داخل دهب للبرنامج المشمول.',
+  'Trip coordination: Trip organizers and on-ground help throughout your stay.': 'تنظيم الرحلة: منظمو الرحلة معك لمساعدتك طوال إقامتك.',
+  // extras: only the name, lang.js adds the price ("Safari = 400 EGP")
+  'Safari': 'السفاري',
+  'Salt cave': 'كهف الملح',
+  'Blue Hole Trip': 'رحلة البلو هول',
+  'Yacht trip with lunch & white party': 'رحلة يخت مع الغداء ووايت بارتي',
+  'Wadi Star': 'وادي ستار',
 
   /* home */
   'Travel together feel the vibe': 'سافر مع الصحبة\nوعِش الأجواء',

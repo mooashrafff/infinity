@@ -243,3 +243,4 @@
   .mgr-team__list li > :first-child { flex-basis: 100%; }
   .mgr-team__list li > select { flex: 1; }
 }
+.mgr-trips__main { min-width: 0; }
