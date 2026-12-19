@@ -48,13 +48,13 @@ html[dir="rtl"] .iv-hero__services svg { scale: -1 1; }
   .iv-hero__actions { display: grid; width: 100%; max-width: 420px; }
   .iv-hero__actions .iv-btn { justify-content: center; text-align: center; }
   .iv-hero__loop { width: 100%; max-width: 460px; margin: var(--space-6) auto; padding: 0 var(--space-4); }
-  /* one button under the other */
-  .iv-hero__services { grid-template-columns: minmax(0, 1fr); }
-  .iv-hero__services li + li { border-inline-start: 0; border-top: 1px solid rgb(255 255 255 / .35); }
-  .iv-hero__services a { padding: 14px var(--pad); }
-  .iv-hero__services span { display: block; font-size: 17px; }
-  .iv-hero__services b { display: none; }
-  .iv-hero__services i { width: 38px; }
+  /* one see-through blue strip over the photo: the short names with a lime arrow, thin lines between them */
+  .iv-hero__services { background: rgb(38 38 156 / .5); }
+  .iv-hero__services a, .iv-hero__services li:first-child a { justify-content: center; gap: 5px; min-height: 64px; padding: 0 4px; }
+  .iv-hero__services b { font-size: clamp(13.5px, 4vw, 19px); letter-spacing: -.01em; }
+  .iv-hero__services i { width: 17px; background: none; color: var(--lime); }
+  .iv-hero__services svg { width: 100%; height: 100%; stroke-width: 2.5; }
+  .iv-hero__services a:active i { color: var(--black); }
 }
 
 @keyframes iv-hero-title { from { opacity: 0; transform: translateY(40px); filter: blur(12px); } }
