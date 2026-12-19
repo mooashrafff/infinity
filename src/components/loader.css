@@ -1,0 +1,19 @@
+/* the bus driving around the world, between two pages and while the language changes: Loader.jsx */
+/* the page behind is blurred from the first moment and gets sharp as the bus leaves */
+.iv-loader { position: fixed; z-index: 2000; inset: 0; display: grid; align-content: center; justify-items: center; gap: var(--space-6); background: rgb(0 0 0 / .22); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); animation: iv-loader-out .35s .75s ease-in-out forwards; }
+.iv-loader--stay { animation: iv-loader-in .2s ease-out; }
+.iv-loader p { margin: 0; padding: var(--space-2) var(--space-6); border-radius: var(--radius-pill); background: var(--blue); color: var(--white); font: 700 18px/1.4 var(--font-display); }
+.iv-world { display: block; width: min(320px, 76vw); overflow: visible; }
+.iv-world__bus { transform-origin: 150px 150px; animation: iv-world-turn 1.5s linear infinite; }
+.iv-world__rim { transform-origin: 150px 150px; animation: iv-world-turn 14s linear infinite reverse; }
+.iv-world__land { animation: iv-world-land 3.8s linear infinite; }
+.iv-world__wheel { animation: iv-world-turn .35s linear infinite; }
+.iv-world__hop { animation: iv-world-hop .16s ease-in-out infinite alternate; }
+
+@keyframes iv-loader-in { from { opacity: 0; } }
+@keyframes iv-loader-out { to { opacity: 0; background: transparent; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
+@keyframes iv-world-turn { to { transform: rotate(360deg); } }
+@keyframes iv-world-land { to { transform: translateX(-290px); } }
+@keyframes iv-world-hop { to { transform: translateY(-1.2px); } }
+/* visitors who asked their device for less movement go straight to the page */
+@media (prefers-reduced-motion: reduce) { .iv-loader { display: none; } }

@@ -15,6 +15,7 @@ import ContactPage from './pages/ContactPage'
 import FaqPage from './pages/FaqPage'
 import { Headline } from './components/Headline'
 import { Cookies } from './components/Cookies'
+import { PageLoader } from './components/Loader'
 import { Button } from './components/Button'
 import { pages } from './data/seo'
 import { setSeo } from './lib/seo'
@@ -92,6 +93,7 @@ function Layout() {
       </main>
       <Suspense fallback={null}><Footer /></Suspense>
       <Cookies />
+      <PageLoader />
     </>
   )
 }

@@ -56,6 +56,7 @@ const texts = {
   'No trips match "{q}"': 'لا توجد رحلات باسم "{q}"',
   'See all trips': 'شاهد كل الرحلات',
   'Loading...': 'جارٍ التحميل...',
+  'On our way...': 'في الطريق...',
   'Page not found': 'الصفحة غير موجودة',
   'That page does not exist or has moved.': 'هذه الصفحة غير موجودة أو تم نقلها.',
   'Back home': 'العودة للرئيسية',
