@@ -1,5 +1,5 @@
 import { contentPromise } from './content'
-import { availability, photoUrl, seatMap, tripQuery } from './head'
+import { availability, photoUrl, seatMap, tripQuery, withHotels } from './head'
 import { isAr, locale, tr, trAll } from './lang'
 
 // Plain PostgREST calls to Supabase, no client lib. Schema: supabase/migrations
@@ -24,6 +24,14 @@ export const photo = (v) => photoUrl(url, v)
 let left
 export const seatsPromise = () => (left ??= rest('rpc/seats_left').then(seatMap, () => ({})))
 
+// '4 Days / 3 Nights' stays as it is, two of them become '4 or 5 Days'
+const lengths = (labels) => {
+  const days = labels.map((l) => l.match(/^\s*(\d+) ?days?\b/i)?.[1])
+  const or = ` ${tr('or')} `
+  return labels.length > 1 && days.every(Boolean) ? tr('{list} Days', { list: [...new Set(days)].join(or) }) : labels.map((l) => tr(l)).join(or)
+}
+
+const toPackage = (p) => ({ id: p.id, name: tr(p.name), board: tr(p.board ?? ''), price: p.price_egp })
 const toTrip = (t, seats) => ({
   row: t,
   slug: t.slug,
@@ -36,14 +44,15 @@ const toTrip = (t, seats) => ({
   inclusions: trAll(t.inclusions),
   extras: trAll(t.extras ?? []),
   meeting: t.meeting_point && tr(t.meeting_point),
-  options: t.trip_options.map((o) => ({ length: tr(o.label), departures: o.departures.map((d) => ({ ...d, left: seats[d.id] ?? null })) })),
+  lengths: lengths(t.trip_options.map((o) => o.label)),
+  options: t.trip_options.map((o) => ({ id: o.id, length: tr(o.label), packages: o.packages.map(toPackage), departures: o.departures.map((d) => ({ ...d, left: seats[d.id] ?? null })) })),
   status: availability(t.trip_options.flatMap((o) => o.departures.map((d) => seats[d.id] ?? null))),
-  packages: t.packages.map((p) => ({ id: p.id, name: tr(p.name), board: tr(p.board ?? ''), price: p.price_egp })),
+  packages: t.packages.map(toPackage),
 })
 
 // one fetch per page load, shared by every component. A failure stays cached (React's use() needs a stable promise), retry = reload
 let trips
-export const tripsPromise = () => (trips ??= Promise.all([rest(tripQuery), seatsPromise(), isAr && contentPromise()]).then(([rows, seats]) => rows.map((r) => toTrip(r, seats))))
+export const tripsPromise = () => (trips ??= Promise.all([rest(tripQuery), seatsPromise(), isAr && contentPromise()]).then(([rows, seats]) => rows.map((r) => toTrip(withHotels(r), seats))))
 
 // -> reservation id
 export const createReservation = (args) => rest('rpc/create_reservation', { method: 'POST', body: JSON.stringify(args) })

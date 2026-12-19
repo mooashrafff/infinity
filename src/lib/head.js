@@ -4,8 +4,17 @@ import { SITE, arPath } from '../data/seo.js'
 
 // everything the site shows about a trip. `*` keeps it working before newer columns are added
 export const tripQuery = 'trips?published=eq.true&order=sort&select=*,'
-  + 'trip_options(label,departures(id,departs_on,seats)),packages(id,name,board,price_egp)'
+  + 'trip_options(id,label,departures(id,departs_on,seats)),packages(*)'
   + '&trip_options.order=sort&trip_options.departures.order=departs_on&packages.order=sort'
+
+// Every duration with its own hotels (a package without option_id is for all of them). A duration that still misses its dates or hotels
+// stays off the site as long as another one is ready, so the team can fill in a new one in peace
+export function withHotels(t) {
+  const all = t.trip_options.map((o) => ({ ...o, packages: t.packages.filter((p) => (p.option_id ?? o.id) === o.id) }))
+  const ready = all.filter((o) => o.departures.length && o.packages.length)
+  if (!ready.length) return { ...t, trip_options: all }
+  return { ...t, trip_options: ready, packages: t.packages.filter((p) => ready.some((o) => o.packages.includes(p))) }
+}
 
 // trips.cover_image / images hold a path in the "trips" Storage bucket ('dahab/cover.webp'), a full URL, or a site path ('/imgs/x.jpg')
 export const photoUrl = (database, v) => (/^(https?:)?\/|^data:/.test(v) ? v : `${database}/storage/v1/object/public/trips/${v.split('/').map(encodeURIComponent).join('/')}`)
@@ -26,7 +35,8 @@ export function availability(left) {
 }
 
 // trip = a row from tripQuery, t = translate(text, values)
-export function tripHead({ trip, seats, t, database, lang }) {
+export function tripHead({ trip: row, seats, t, database, lang }) {
+  const trip = withHotels(row)
   const locale = lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB'
   const name = t(trip.name)
   const path = `/trips/${trip.slug}`

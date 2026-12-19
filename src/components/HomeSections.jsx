@@ -102,7 +102,7 @@ export function OurWork() {
     return {
       type: 'Trip', name: t.name, text: t.description, status: t.status, to: `/trips/${t.slug}`,
       cover: t.image ?? t.images[0] ?? '/imgs/about-sunset.jpg',
-      facts: [days.length > 0 && dates(days.slice(0, 3)), t.options[0]?.length, prices.length > 0 && egp(Math.min(...prices))],
+      facts: [days.length > 0 && dates(days.slice(0, 3)), t.lengths, prices.length > 0 && egp(Math.min(...prices))],
     }
   })
   const past = c.items.map((x) => ({ type: 'Trip', name: x.title, text: x.body, cover: cover(x.photos?.[0]), facts: [] }))

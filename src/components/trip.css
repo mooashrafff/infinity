@@ -72,6 +72,7 @@
 .iv-trip__dates button { padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-pill); background: var(--light-grey); color: var(--black); font: 600 15px var(--font-sans); cursor: pointer; transition: background-color .2s, transform .15s; }
 .iv-trip__dates button:hover { transform: translateY(-2px); }
 .iv-trip__dates button[aria-pressed=true] { background: var(--lime); }
+.iv-trip__who { display: grid; gap: var(--space-4); }
 .iv-trip__count { display: flex; align-items: center; gap: var(--space-4); }
 .iv-trip__count button { width: 48px; height: 48px; border: 0; border-radius: var(--radius-md); background: var(--light-grey); font: 800 20px var(--font-sans); cursor: pointer; }
 .iv-trip__count output { min-width: 32px; text-align: center; font: 800 20px var(--font-sans); }
@@ -140,10 +141,10 @@
 /* the booking bar at the bottom of phones */
 .iv-trip__bar { display: none; }
 @media (max-width: 800px) {
-  /* program and hotel photos beside each other: icon and arrow on top, text under them */
+  /* program and hotel photos beside each other, one line each */
   .iv-trip__links { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .iv-trip__links .iv-trip__link { display: grid; grid-template: auto 1fr / 1fr auto; justify-items: start; align-items: start; gap: var(--space-3) var(--space-2); padding: var(--space-4); }
-  .iv-trip__links .iv-trip__link span { grid-area: 2 / 1 / 3 / 3; }
+  .iv-trip__links .iv-trip__link { gap: var(--space-2); min-height: 44px; box-sizing: border-box; padding: 8px 12px; font-size: 14px; }
+  .iv-trip__links .iv-trip__link :is(small, svg:last-child) { display: none; }
   /* everything in one row, icons on top; the status sits on the edge of the box */
   .iv-trip__facts { position: relative; display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; gap: 0; margin-top: var(--space-4); padding: var(--space-6) var(--space-1) var(--space-4); }
   .iv-trip__facts div { grid-row: 1 / 4; grid-template: subgrid / 1fr; justify-items: center; padding: 0 3px; text-align: center; }
@@ -152,14 +153,31 @@
   .iv-trip__facts dt { align-self: center; font-size: clamp(10.5px, 3vw, 12px); line-height: 16px; }
   .iv-trip__facts dd { font-size: clamp(11.5px, 3.4vw, 14px); line-height: 17px; text-wrap: balance; }
   .iv-trip__facts div:last-child { position: absolute; grid-area: auto; display: block; top: -14px; inset-inline-end: var(--space-4); margin: 0; padding: 0; }
-  .iv-trip__bar { position: fixed; z-index: 20; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--light-grey); background: var(--white); transform: translateY(100%); visibility: hidden; transition: transform .3s cubic-bezier(.16, 1, .3, 1), visibility .3s; }
-  .iv-trip__bar[data-on=true] { transform: none; visibility: visible; }
+  .iv-trip__bar { position: fixed; z-index: 20; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--light-grey); background: var(--white); }
   .iv-trip__bar div { display: grid; }
   .iv-trip__bar small { color: var(--ink-muted); font: 500 12px/16px var(--font-sans); }
   .iv-trip__bar strong { font: 800 20px/24px var(--font-display); }
   .iv-page:has(.iv-trip__bar) + .iv-footer { margin-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
-@media (prefers-reduced-motion: reduce) { .iv-trip__bar { transition: none; } }
+
+/* phones: every choice as low as possible, the total and Continue are in the bar at the bottom */
+@media (max-width: 800px) {
+  .iv-trip__thumbs button { flex-basis: 48px; height: 48px; }
+  .iv-trip__pane { gap: var(--space-2); }
+  .iv-trip__pane h3 { margin-top: var(--space-3); font-size: 13px; }
+  .iv-trip__opts { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-2); }
+  .iv-trip__opts .iv-trip__opt { align-content: center; gap: 2px; padding: 10px 12px; font-size: 14px; }
+  .iv-trip__opts small, .iv-trip__pkgs small { font-size: 12px; line-height: 16px; }
+  .iv-trip__pkgs { gap: var(--space-2); }
+  .iv-trip__pkgs .iv-trip__opt { padding: 10px var(--space-4); }
+  .iv-trip__pkgs .iv-trip__opt > span { gap: 0; }
+  .iv-trip__dates button { min-height: 44px; padding-inline: 12px; font-size: 14px; }
+  .iv-trip__wizard .iv-trip__who { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-2); }
+  .iv-trip__wizard .iv-trip__who h3 { margin: 0; }
+  .iv-trip__who .iv-trip__count { gap: var(--space-2); }
+  .iv-trip__who .iv-trip__count button { width: 44px; height: 44px; }
+  .iv-trip__foot { display: none; }
+}
 
 /* the checkout panel: from the left in English, from the right in Arabic */
 .iv-check { --from: -100%; position: fixed; inset: 0 auto 0 0; box-sizing: border-box; width: min(500px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--white); color: var(--black); font-family: var(--font-sans); overflow: hidden auto; overscroll-behavior: contain; transform: translateX(var(--from)); transition: transform .4s cubic-bezier(.16, 1, .3, 1), overlay .4s allow-discrete, display .4s allow-discrete; }

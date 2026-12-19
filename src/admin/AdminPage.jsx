@@ -379,6 +379,32 @@ async function saveLink(id, text) {
   if (!done.length) throw new Error('Not saved: someone else saved a link at the same moment. Please try again.')
 }
 
+const today = () => new Date().toISOString().slice(0, 10)
+
+function Hotels({ rows, save, del, driveLink }) {
+  return rows.length > 0 && (
+    <table className="mgr__table mgr__table--compact mgr__packs">
+      <thead><tr><th>Name</th><th>Board</th><th>Price (EGP)</th><th><span className="mgr__sr">Actions</span></th></tr></thead>
+      <tbody>
+        {rows.map((p) => (
+          <Fragment key={p.id}>
+            <tr>
+              <td data-label="Name"><input aria-label="Hotel name" defaultValue={p.name} onBlur={(e) => e.target.value.trim() && e.target.value.trim() !== p.name && save('packages', p.id, { name: e.target.value.trim() })} /></td>
+              <td data-label="Board"><input aria-label="Board" defaultValue={p.board} onBlur={(e) => e.target.value.trim() !== p.board && save('packages', p.id, { board: e.target.value.trim() })} /></td>
+              <td data-label="Price (EGP)"><input type="number" min="0" aria-label="Price per person" placeholder="on request" defaultValue={p.price_egp ?? ''} onBlur={(e) => {
+                const v = e.target.value ? Number(e.target.value) : null
+                if (v !== p.price_egp) save('packages', p.id, { price_egp: v })
+              }} /></td>
+              <td><button type="button" className="mgr__danger" onClick={() => del('packages', p.id, p.name)}>Delete</button></td>
+            </tr>
+            <tr><td colSpan="4"><label>Hotel photos link, {p.name} <small>Google Drive folder, shared as "Anyone with the link". Empty = no button</small><input {...driveLink(p.id)} /></label></td></tr>
+          </Fragment>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
 // fields save on blur / change, so there is no "save" button to forget
 function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
   const save = (table, id, patch, label) => act(async () => { await q(db.from(table).update(patch).eq('id', id)); await reload() }, label)
@@ -394,6 +420,17 @@ function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
     type: 'url', placeholder: 'https://drive.google.com/...', defaultValue: links[id] ?? '',
     onBlur: (e) => e.target.value.trim() !== (links[id] ?? '') && act(async () => { await saveLink(id, e.target.value); await reload() }, 'Link saved'),
   })
+
+  const shared = trip.packages.filter((p) => !p.option_id) // hotels that belong to no single duration
+  const addHotel = (row, photos) => act(async () => {
+    const [made] = await q(db.from('packages').insert(row).select())
+    try { if (photos) await saveLink(made.id, photos) } finally { await reload() }
+  }, 'Hotel added')
+  const addDuration = (label) => act(async () => {
+    const [made] = await q(db.from('trip_options').insert({ trip_id: trip.id, label, sort: Math.max(0, ...trip.trip_options.map((o) => o.sort)) + 1 }).select())
+    await reload()
+    setTimeout(() => document.getElementById(`duration-${made.id}`)?.scrollIntoView({ block: 'start' }), 50) // the new empty box
+  }, `${label} added`)
 
   const upload = (file) => uploadPhoto(trip.slug, file)
 
@@ -484,35 +521,41 @@ function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend>Durations &amp; departure dates</legend>
-        {trip.trip_options.length === 0 && <p className="mgr__muted">First add how long the trip is. Then you can add its dates.</p>}
-        {trip.trip_options.map((o) => (
-          <div key={o.id} className="mgr-option">
+      <h2 className="mgr-durs">Durations <small>each one has its own dates, hotels and program. Visitors pick one on the trip page</small></h2>
+      {trip.trip_options.map((o) => {
+        const hotels = trip.packages.filter((p) => p.option_id === o.id)
+        const missing = [!o.departures.some((d) => d.departs_on >= today()) && 'a date', !hotels.length && !shared.length && 'a hotel'].filter(Boolean)
+        return (
+          <fieldset key={o.id} id={`duration-${o.id}`} className="mgr-dur">
+            <legend>{o.label}{missing.length > 0 && <span className="mgr-dur__todo">Add {missing.join(' and ')} to show it on the site</span>}</legend>
             <div className="mgr-row">
-              <input aria-label="Duration" defaultValue={o.label} onBlur={(e) => e.target.value.trim() !== o.label && save('trip_options', o.id, { label: e.target.value.trim() })} />
-              <button type="button" className="mgr__danger" onClick={() => del('trip_options', o.id, `${o.label} and its dates`)}>Delete duration</button>
+              <input aria-label="Duration" defaultValue={o.label} onBlur={(e) => e.target.value.trim() && e.target.value.trim() !== o.label && save('trip_options', o.id, { label: e.target.value.trim() })} />
+              <button type="button" className="mgr__danger" onClick={() => del('trip_options', o.id, `${o.label} with its dates and hotels`)}>Delete duration</button>
             </div>
-            <table className="mgr__table mgr__table--compact mgr__dates">
-              <thead><tr><th>Date</th><th>Seats</th><th>Booked</th><th><span className="mgr__sr">Actions</span></th></tr></thead>
-              <tbody>
-                {o.departures.map((d) => {
-                  const taken = booked[d.id] ?? 0
-                  const past = d.departs_on < new Date().toISOString().slice(0, 10)
-                  return (
-                    <tr key={d.id} className={past ? 'is-past' : ''}>
-                      <td data-label="Date"><input type="date" aria-label="Departure date" defaultValue={d.departs_on} onBlur={(e) => e.target.value && e.target.value !== d.departs_on && save('departures', d.id, { departs_on: e.target.value })} />{past && <small>past</small>}</td>
-                      <td data-label="Seats"><input type="number" min="1" aria-label="Seats" placeholder="no limit" defaultValue={d.seats ?? ''} onBlur={(e) => {
-                        const v = e.target.value ? Number(e.target.value) : null
-                        if (v !== d.seats) save('departures', d.id, { seats: v })
-                      }} /></td>
-                      <td data-label="Booked" className={d.seats && taken >= d.seats ? 'is-full' : ''}>{taken}{d.seats ? ` / ${d.seats}` : ''}</td>
-                      <td><button type="button" className="mgr__danger" onClick={() => del('departures', d.id, `the ${day(d.departs_on)} departure`)}>Delete</button></td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
+
+            <h3>Dates</h3>
+            {o.departures.length > 0 && (
+              <table className="mgr__table mgr__table--compact mgr__dates">
+                <thead><tr><th>Date</th><th>Seats</th><th>Booked</th><th><span className="mgr__sr">Actions</span></th></tr></thead>
+                <tbody>
+                  {o.departures.map((d) => {
+                    const taken = booked[d.id] ?? 0
+                    const past = d.departs_on < today()
+                    return (
+                      <tr key={d.id} className={past ? 'is-past' : ''}>
+                        <td data-label="Date"><input type="date" aria-label="Departure date" defaultValue={d.departs_on} onBlur={(e) => e.target.value && e.target.value !== d.departs_on && save('departures', d.id, { departs_on: e.target.value })} />{past && <small>past</small>}</td>
+                        <td data-label="Seats"><input type="number" min="1" aria-label="Seats" placeholder="no limit" defaultValue={d.seats ?? ''} onBlur={(e) => {
+                          const v = e.target.value ? Number(e.target.value) : null
+                          if (v !== d.seats) save('departures', d.id, { seats: v })
+                        }} /></td>
+                        <td data-label="Booked" className={d.seats && taken >= d.seats ? 'is-full' : ''}>{taken}{d.seats ? ` / ${d.seats}` : ''}</td>
+                        <td><button type="button" className="mgr__danger" onClick={() => del('departures', d.id, `the ${day(d.departs_on)} departure`)}>Delete</button></td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            )}
             <form className="mgr-row" onSubmit={(e) => {
               e.preventDefault()
               const f = new FormData(e.currentTarget)
@@ -523,50 +566,44 @@ function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
               <input name="seats" type="number" min="1" placeholder="seats (optional)" aria-label="Seats for new date" />
               <Button type="submit" variant="outline">Add date</Button>
             </form>
-          </div>
-        ))}
-        <form className="mgr-row" onSubmit={(e) => {
-          e.preventDefault()
-          insert('trip_options', { trip_id: trip.id, label: new FormData(e.currentTarget).get('label').trim(), sort: trip.trip_options.length + 1 }, 'Duration added')
-          e.currentTarget.reset()
-        }}>
-          <input name="label" required placeholder="e.g. 3 Days / 2 Nights" aria-label="New duration" />
-          <Button type="submit" variant="outline">Add duration</Button>
-        </form>
-      </fieldset>
 
-      <fieldset>
-        <legend>Packages <small>one per hotel or option. Price per person, empty = on request</small></legend>
-        <table className="mgr__table mgr__table--compact mgr__packs">
-          <thead><tr><th>Name</th><th>Board</th><th>Price (EGP)</th><th><span className="mgr__sr">Actions</span></th></tr></thead>
-          <tbody>
-            {trip.packages.map((p) => (
-              <Fragment key={p.id}>
-              <tr>
-                <td data-label="Name"><input aria-label="Package name" defaultValue={p.name} onBlur={(e) => e.target.value.trim() !== p.name && save('packages', p.id, { name: e.target.value.trim() })} /></td>
-                <td data-label="Board"><input aria-label="Board" defaultValue={p.board} onBlur={(e) => e.target.value.trim() !== p.board && save('packages', p.id, { board: e.target.value.trim() })} /></td>
-                <td data-label="Price (EGP)"><input type="number" min="0" aria-label="Price per person" placeholder="on request" defaultValue={p.price_egp ?? ''} onBlur={(e) => {
-                  const v = e.target.value ? Number(e.target.value) : null
-                  if (v !== p.price_egp) save('packages', p.id, { price_egp: v })
-                }} /></td>
-                <td><button type="button" className="mgr__danger" onClick={() => del('packages', p.id, p.name)}>Delete</button></td>
-              </tr>
-              <tr><td colSpan="4"><label>Hotel photos link, {p.name} <small>Google Drive folder, shared as "Anyone with the link". Empty = no button</small><input {...driveLink(p.id)} /></label></td></tr>
-              </Fragment>
-            ))}
-            <tr><td colSpan="4"><label>Trip program link <small>Google Drive file or folder, shared as "Anyone with the link". One for the whole trip. Empty = no button</small><input {...driveLink(trip.id)} /></label></td></tr>
-          </tbody>
-        </table>
+            <h3>Hotels <small>price per person, empty = on request</small></h3>
+            <Hotels rows={hotels} save={save} del={del} driveLink={driveLink} />
+            <form className="mgr-row" onSubmit={(e) => {
+              e.preventDefault()
+              const f = new FormData(e.currentTarget)
+              addHotel({ trip_id: trip.id, option_id: o.id, name: f.get('name').trim(), board: f.get('board').trim() || 'As described', price_egp: f.get('price') ? Number(f.get('price')) : null, sort: trip.packages.length + 1 }, f.get('photos'))
+              e.currentTarget.reset()
+            }}>
+              <input name="name" required placeholder="Hotel or camp name" aria-label="New hotel name" />
+              <input name="board" placeholder="Board (e.g. Half Board)" aria-label="New hotel board" />
+              <input name="price" type="number" min="0" placeholder="Price" aria-label="New hotel price" />
+              <input name="photos" type="url" pattern="https://.*" title="paste the full link, it starts with https://" placeholder="Hotel photos link (optional)" aria-label="New hotel photos link" />
+              <Button type="submit" variant="outline">Add hotel</Button>
+            </form>
+
+            <h3>Program</h3>
+            <label className="mgr-dur__link">Program link, {o.label} <small>Google Drive file or folder, shared as "Anyone with the link". Empty = no button</small><input {...driveLink(o.id)} /></label>
+          </fieldset>
+        )
+      })}
+
+      {shared.length > 0 && (
+        <fieldset className="mgr-dur">
+          <legend>Hotels for every duration</legend>
+          <Hotels rows={shared} save={save} del={del} driveLink={driveLink} />
+        </fieldset>
+      )}
+
+      <fieldset className="mgr-dur mgr-dur--new">
+        <legend>{trip.trip_options.length ? 'Add another duration' : 'Add a duration'} <small>you get an empty box for its dates, hotels and program</small></legend>
         <form className="mgr-row" onSubmit={(e) => {
           e.preventDefault()
-          const f = new FormData(e.currentTarget)
-          insert('packages', { trip_id: trip.id, name: f.get('name').trim(), board: f.get('board').trim() || 'As described', price_egp: f.get('price') ? Number(f.get('price')) : null, sort: trip.packages.length + 1 }, 'Package added')
+          addDuration(new FormData(e.currentTarget).get('label').trim())
           e.currentTarget.reset()
         }}>
-          <input name="name" required placeholder="Package or hotel name" aria-label="New package name" />
-          <input name="board" placeholder="Board (e.g. Half Board)" aria-label="New package board" />
-          <input name="price" type="number" min="0" placeholder="Price" aria-label="New package price" />
-          <Button type="submit" variant="outline">Add package</Button>
+          <input name="label" required pattern=".*\S.*" placeholder="e.g. 5 Days / 4 Nights" aria-label="New duration" />
+          <Button type="submit">+ Add duration</Button>
         </form>
       </fieldset>
 
