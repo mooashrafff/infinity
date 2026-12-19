@@ -2,4 +2,16 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
+# AI search and assistants: welcome, so they can recommend our trips. Same rules as above
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+
 Sitemap: https://www.infinityvibes.net/sitemap.xml

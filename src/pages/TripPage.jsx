@@ -79,6 +79,18 @@ export default function TripPage() {
     [Wallet, 'Price from', price],
   ].filter(([, , value]) => value)
 
+  // the questions people type in Google or ask an assistant, answered from the trip's own dates and prices
+  const name = trip.name
+  const single = new Set(prices).size === 1
+  const free = [...new Set(options.flatMap((x) => x.departures.filter((d) => d.left !== 0).map((d) => d.departs_on)))].sort()
+  const intro = prices.length > 0 && trip.lengths && tr(single ? 'The Infinity Vibes {name} trip is a group trip from Cairo: {length}, for {price} per person.' : 'The Infinity Vibes {name} trip is a group trip from Cairo: {length}, from {price} per person.', { name, length: trip.lengths, price })
+  const questions = [
+    prices.length > 0 && { q: tr('How much is the {name} trip from Cairo?', { name }), a: tr(single ? 'The {name} trip costs {price} per person.' : 'The {name} trip starts from {price} per person. The price depends on the duration and the hotel you choose.', { name, price }) },
+    trip.lengths && { q: tr('How long is the {name} trip?', { name }), a: `${trip.lengths}.` },
+    { q: tr('When is the next {name} trip?', { name }), a: free.length ? tr('The next dates are: {dates}. Choose yours at the top of this page.', { dates: dates(free.slice(0, 5)) }) : tr('There are no open dates right now. Message us to hear about new ones.') },
+    trip.meeting && { q: tr('Where does the {name} trip start?', { name }), a: tr('We meet at {place}. We confirm the time with you before the trip.', { place: trip.meeting }) },
+  ].filter(Boolean)
+
   const checkout = () => { setOpen(true); track('booking_started', { trip: slug }) }
 
   const images = trip.images.length ? trip.images : [trip.image ?? placeholder]
@@ -166,6 +178,7 @@ export default function TripPage() {
         </div>
 
         <div className="iv-trip__info">
+          {intro && <p className="body-l iv-trip__about">{intro}</p>}
           {trip.description && <p className="body-l iv-trip__about">{trip.description}</p>}
           {trip.inclusions.length > 0 && (
             <div className="iv-trip__box iv-trip__box--in">
@@ -183,7 +196,7 @@ export default function TripPage() {
       </section>
       {!booked && <ReserveBar price={price} status={trip.status} total={sum} bookable={bookable} next={next} onContinue={checkout} />}
       <CustomTrip destination={trip.name} />
-      <Faq topic="Trips" />
+      <Faq topic="Trips" first={questions} />
     </>
   )
 }

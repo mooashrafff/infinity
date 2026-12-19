@@ -8,6 +8,7 @@
 .iv-faq__item::details-content { block-size: 0; overflow: hidden; transition: block-size 1s ease, content-visibility 1s allow-discrete; }
 .iv-faq__item[open]::details-content { block-size: auto; }
 .iv-faq__item summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-6); cursor: pointer; list-style: none; font: 800 clamp(18px, 1.8vw, 22px)/1.2 var(--font-display); text-transform: uppercase; }
+.iv-faq__item h3 { margin: 0; font: inherit; }
 .iv-faq__item summary::-webkit-details-marker { display: none; }
 .iv-faq__item summary::after { content: '+'; flex: none; color: var(--blue); font: 400 28px/1 var(--font-sans); transition: transform .2s; }
 .iv-faq__item[open] summary::after { transform: rotate(45deg); }

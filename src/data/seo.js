@@ -37,6 +37,10 @@ export const pages = {
     title: 'Contact Infinity Vibes | Trips and Events in Egypt',
     description: 'Book a trip, plan an event or partner with us. Send Infinity Vibes a message, or reach us by email, WhatsApp or Instagram.',
   },
+  '/faq': {
+    title: 'Questions About Group Trips and Events in Egypt | Infinity Vibes',
+    description: 'Answers about Infinity Vibes group trips from Cairo, events and partnerships: what is included, joining solo, group size, booking and payment.',
+  },
   '/terms': { title: 'Terms & Conditions | Infinity Vibes', description: 'Terms and conditions for booking a trip with Infinity Vibes.' },
   '/privacy': { title: 'Privacy Policy | Infinity Vibes', description: 'How Infinity Vibes collects and uses your personal data.' },
 }

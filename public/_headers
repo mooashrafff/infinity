@@ -9,3 +9,9 @@
 
 # No long cache for /assets: a file asked for while a new version is going out comes back as the home page,
 # and browsers would keep that wrong answer. The default makes them check each time, which is quick.
+
+# The free Cloudflare addresses are copies of the site: keep them out of search results
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

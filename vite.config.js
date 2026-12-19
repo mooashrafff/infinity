@@ -35,12 +35,12 @@ function seoFiles() {
         build: { ssr: 'src/prerender.jsx', outDir: temp, emptyOutDir: true, rollupOptions: { output: { entryFileNames: 'prerender.mjs' } } },
       })
 
-      let trips = []
+      let trips = [], tripHeads = []
       for (const lang of ['en', 'ar']) {
         globalThis.location = { pathname: lang === 'ar' ? '/ar' : '/' } // src/lib/lang.js reads the language from it
         const site = await import(`${pathToFileURL(join(temp, 'prerender.mjs'))}?${lang}`)
         const heads = await site.start().catch((e) => { console.warn(`prerender: trips could not be loaded (${e.message})`); return [] })
-        if (lang === 'en') trips = heads.map((h) => h.path)
+        if (lang === 'en') { tripHeads = heads; trips = heads.map((h) => h.path) }
         const fixed = Object.entries(pages).map(([path, p]) => ({ path, title: lang === 'ar' ? ar[p.title] : p.title, description: lang === 'ar' ? ar[p.description] : p.description }))
         for (const head of [...fixed, ...heads]) {
           // a page that can't be drawn is still published, the app fills it in like before
@@ -49,6 +49,15 @@ function seoFiles() {
         }
       }
       delete globalThis.location
+
+      // a plain summary for AI assistants (llms.txt)
+      const line = (p, h) => `- [${h.title.split(' | ')[0]}](${SITE}${p}): ${h.description}`
+      writeFileSync(join(out, 'llms.txt'), [
+        '# Infinity Vibes', '', `> ${pages['/'].description}`, '',
+        ...(tripHeads.length ? ['## Trips, all from Cairo', ...tripHeads.map((h) => line(h.path, h)), ''] : []),
+        '## More', ...Object.entries(pages).filter(([p]) => !['/', '/terms', '/privacy'].includes(p)).map(([p, h]) => line(p, h)), '',
+        `Every page is also in Arabic, for example ${SITE}/ar/trips`, 'Email: info@infinityvibes.net', 'Instagram: https://www.instagram.com/infinityvibes.eg/', '',
+      ].join('\n'))
 
       // published trips at build time; new ones are still found through the links on the site
       const urls = [...Object.keys(pages), ...trips].flatMap((p) => {

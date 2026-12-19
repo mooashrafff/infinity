@@ -12,6 +12,7 @@ import TripPage from './pages/TripPage'
 import LegalPage from './pages/LegalPage'
 import JourneyPage from './pages/JourneyPage'
 import ContactPage from './pages/ContactPage'
+import FaqPage from './pages/FaqPage'
 import { Headline } from './components/Headline'
 import { Cookies } from './components/Cookies'
 import { Button } from './components/Button'
@@ -110,6 +111,7 @@ export default function App() {
         <Route path="about" element={<AboutPage />} />
         <Route path="our-journey" element={<JourneyPage />} />
         <Route path="contact" element={<ContactPage />} />
+        <Route path="faq" element={<FaqPage />} />
         <Route path="terms" element={<LegalPage doc="terms" />} />
         <Route path="privacy" element={<LegalPage doc="privacy" />} />
         <Route path="*" element={<NotFound />} />

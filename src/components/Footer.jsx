@@ -30,7 +30,7 @@ export function Footer() {
         <nav className="iv-footer__col" aria-label={tr('Footer')}>
           <span className="caption">{tr('Explore')}</span>
           <ul>
-            {links.map((l) => <li key={l.href}><NavLink {...l} /></li>)}
+            {[...links, { label: 'FAQ', href: '/faq' }].map((l) => <li key={l.href}><NavLink {...l} /></li>)}
           </ul>
         </nav>
         <div className="iv-footer__col">
