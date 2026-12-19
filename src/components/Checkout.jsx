@@ -106,7 +106,7 @@ export function Checkout({ open, onClose, order, setCount, booked, onBooked }) {
         ) : (
           <>
             <section className="iv-check__order" aria-label={tr('Your booking')}>
-              <img src={order.image} alt="" />
+              <img src={order.image} alt={tr('Infinity Vibes trip to {name}', { name: order.trip.name })} />
               <div>
                 <b>{order.trip.name}</b>
                 <span>{order.length}{order.departure && <>{tr(',')}{' '}{day(order.departure.departs_on)}</>}</span>

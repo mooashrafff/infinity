@@ -18,6 +18,13 @@ import { tr } from '../lib/lang'
 // where the built-in photos are cropped; photos chosen in the admin are centred
 const crop = { '/imgs/hero.jpeg': '58% 50%', '/imgs/about-sunset.jpg': '50% 70%', '/imgs/about-group.jpg': '50% 60%' }
 
+// what the built-in photos show; a photo chosen in the admin gets a general description
+const about = (p, n) => ({
+  '/imgs/hero.jpeg': tr('A traveler with a snorkel mask by the sea'),
+  '/imgs/about-sunset.jpg': tr('Sunset over the sea and the mountains'),
+  '/imgs/about-group.jpg': tr('An Infinity Vibes group in the desert with a 4x4 car'),
+}[p] ?? tr('{name}, photo {n}', { name: tr('Infinity Vibes trips and events'), n }))
+
 export default function AboutPage() {
   const intro = useContent('about_intro')
   const big = useContent('about_photo')
@@ -25,8 +32,8 @@ export default function AboutPage() {
   return (
     <>
       <section className="iv-abouthero">
-        <div className="iv-abouthero__photos" aria-hidden="true">
-          {intro.photos.slice(0, 4).map((p, i) => <img key={i} src={photo(p)} alt="" style={{ objectPosition: crop[p] }} />)}
+        <div className="iv-abouthero__photos">
+          {intro.photos.slice(0, 4).map((p, i) => <img key={i} src={photo(p)} alt={about(p, i + 1)} style={{ objectPosition: crop[p] }} />)}
         </div>
         <div className="iv-abouthero__text">
           <Headline as="h1" size="xl" kicker={intro.kicker}>{intro.title}<span className="iv-dot">.</span></Headline>
@@ -39,7 +46,7 @@ export default function AboutPage() {
       {!big.hidden && <ScrollExpand
         className="iv-expand"
         src={photo(big.photo)}
-        alt=""
+        alt={about(big.photo, 1)}
         title={big.title}
         scrollHint={tr('Scroll')}
         useWindowScroll

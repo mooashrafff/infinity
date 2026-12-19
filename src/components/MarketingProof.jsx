@@ -15,7 +15,7 @@ export function MarketingProof() {
       </div>
       <ul className="iv-proof__list">
         {items.map(({ photo: src, title }, i) => (
-          <li key={i} className="iv-reveal"><figure><img src={photo(src)} alt="" loading="lazy" /><figcaption>{title}</figcaption></figure></li>
+          <li key={i} className="iv-reveal"><figure><img src={photo(src)} alt={title} loading="lazy" /><figcaption>{title}</figcaption></figure></li>
         ))}
       </ul>
     </section>

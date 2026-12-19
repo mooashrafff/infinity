@@ -3,13 +3,13 @@ import { Popup } from './Popup'
 import { tripsPromise } from '../lib/api'
 import { tr } from '../lib/lang'
 
-// the gallery photos, then the photos of the trips on the site. Trips that can't load are just left out
+// `own`: [{ src, name }], the gallery and event photos, then the photos of the trips on the site. Trips that can't load are just left out
 let tripPhotos
-const tripPhotosPromise = () => (tripPhotos ??= tripsPromise().then((trips) => trips.flatMap((t) => t.images), () => []))
+const tripPhotosPromise = () => (tripPhotos ??= tripsPromise().then((trips) => trips.flatMap((t) => t.images.map((src) => ({ src, name: t.name }))), () => []))
 
-export function Ring({ own, title }) {
+export function Ring({ own }) {
   const trips = use(tripPhotosPromise())
-  const photos = [...new Set([...own, ...trips])].slice(0, 16)
+  const photos = [...own, ...trips].filter((p, i, all) => all.findIndex((x) => x.src === p.src) === i).slice(0, 16)
   const total = photos.length * Math.ceil(10 / photos.length) // repeat a short list until it fills the ring
   const step = 360 / total
   const radius = 0.54 / Math.tan(Math.PI / total) // in photo widths
@@ -88,17 +88,19 @@ export function Ring({ own, title }) {
         <div className="iv-barrel__ring" ref={ring} style={{ '--r': radius }}>
           {Array.from({ length: total }, (_, i) => {
             const again = i >= photos.length
-            const src = photos[i % photos.length]
+            const n = i % photos.length
+            const { src, name } = photos[n]
+            const alt = tr('{name}, photo {n}', { name, n: n + 1 })
             return (
-              <button key={i} type="button" style={{ '--a': `${i * step}deg` }} onClick={() => setOpen(src)}
-                tabIndex={again ? -1 : 0} aria-hidden={again || undefined} aria-label={tr('Open photo {n}', { n: i % photos.length + 1 })}>
-                <img src={src} alt="" loading="lazy" draggable="false" />
+              <button key={i} type="button" style={{ '--a': `${i * step}deg` }} onClick={() => setOpen({ src, alt })}
+                tabIndex={again ? -1 : 0} aria-hidden={again || undefined} aria-label={`${tr('Open photo {n}', { n: n + 1 })}: ${name}`}>
+                <img src={src} alt={alt} loading="lazy" draggable="false" />
               </button>
             )
           })}
         </div>
       </div>
-      {open && <Popup title="barrel-photo" className="iv-barrel__pop" onClose={() => setOpen(null)}><img id="barrel-photo" src={open} alt={title} /></Popup>}
+      {open && <Popup title="barrel-photo" className="iv-barrel__pop" onClose={() => setOpen(null)}><img id="barrel-photo" src={open.src} alt={open.alt} /></Popup>}
     </>
   )
 }

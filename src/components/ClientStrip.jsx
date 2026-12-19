@@ -1,5 +1,6 @@
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
+import { tr } from '../lib/lang'
 import { sampleClients } from '../data/samples'
 
 const initials = (name) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
@@ -9,7 +10,7 @@ function Group({ list, hidden }) {
     <ul className="iv-clients__group" aria-hidden={hidden || undefined}>
       {list.map(({ name, logo }, i) => (
         <li key={i}>
-          <span className="iv-clients__logo" aria-hidden="true">{logo ? <img src={photo(logo)} alt="" /> : initials(name)}</span>
+          <span className="iv-clients__logo" aria-hidden="true">{logo ? <img src={photo(logo)} alt={tr('{name} logo', { name })} /> : initials(name)}</span>
           <span className="iv-clients__name">{name}</span>
         </li>
       ))}

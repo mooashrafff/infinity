@@ -134,7 +134,7 @@ export default function JourneyPage() {
             </div>
             {photos.length > 0 && (
               <div className={`iv-j__photos${photos.length > 1 ? ' iv-j__photos--two' : ''}`}>
-                {photos.slice(0, 2).map((src, n) => <img key={src} src={photo(src)} alt={n ? '' : `${name}: ${title}`} loading="lazy" />)}
+                {photos.slice(0, 2).map((src, n) => <img key={src} src={photo(src)} alt={n ? tr('{name}, photo {n}', { name, n: n + 1 }) : `${name}: ${title}`} loading="lazy" />)}
               </div>
             )}
             <div className="iv-j__land"><JourneyScene name={scene} /></div>
@@ -153,7 +153,7 @@ export default function JourneyPage() {
             {c.pillars.slice(0, 3).map(({ photo: src, title, body }, i) => (
               <li key={i}>
                 <Link to={servicePages[i]}>
-                  {src ? <img src={photo(src)} alt="" loading="lazy" /> : <BrandCollage />}
+                  {src ? <img src={photo(src)} alt={title} loading="lazy" /> : <BrandCollage />}
                   <h3>{title}<ArrowUpRight size={22} strokeWidth={2.5} aria-hidden="true" /></h3>
                   <p>{body}</p>
                 </Link>

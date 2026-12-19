@@ -43,8 +43,8 @@ export function EventsSlider() {
       <ul className="iv-evslider__track" ref={track}>
         {events.map((e, i) => (
           <li key={i}>
-            <button type="button" className="iv-evslider__card" aria-haspopup="dialog" onClick={() => setEvent(e)}>
-              {(e.cover || e.photos[0]) && <img src={photo(e.cover || e.photos[0])} alt="" />}
+            <button type="button" className="iv-evslider__card" aria-label={`${e.name}, ${tr('View details')}`} aria-haspopup="dialog" onClick={() => setEvent(e)}>
+              {(e.cover || e.photos[0]) && <img src={photo(e.cover || e.photos[0])} alt={e.name} />}
               <span className="iv-evslider__label"><b>{e.name}</b><small>{tr('View details')}</small></span>
             </button>
           </li>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Headline } from './Headline'
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
+import { tr } from '../lib/lang'
 import { sampleTeam } from '../data/samples'
 import logo from '../assets/logos/wordmark-on-blue.webp'
 
@@ -57,7 +58,7 @@ export function Team() {
               <Lanyard />
               <article className="iv-team__badge">
                 <span className="iv-team__slot" aria-hidden="true" />
-                <div className="iv-team__photo">{m.photo ? <img src={photo(m.photo)} alt="" loading="lazy" /> : <span aria-hidden="true">{initials(m.name)}</span>}</div>
+                <div className="iv-team__photo">{m.photo ? <img src={photo(m.photo)} alt={tr('Photo of {name}', { name: m.name })} loading="lazy" /> : <span aria-hidden="true">{initials(m.name)}</span>}</div>
                 <h3>{m.name}</h3>
                 <p>{m.title}</p>
               </article>

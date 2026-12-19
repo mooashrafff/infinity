@@ -44,8 +44,8 @@ export function WhoWeAre() {
   )
 }
 
-const visual = (src) => src
-  ? <img className="iv-what__visual" src={photo(src)} alt="" loading="lazy" />
+const visual = (src, title) => src
+  ? <img className="iv-what__visual" src={photo(src)} alt={title} loading="lazy" />
   : <BrandCollage className="iv-what__visual" />
 
 // Phones: three tilted cards in one line, tapping one shows its text under them. Bigger screens: three columns with everything open.
@@ -62,14 +62,14 @@ export function WhatWeDo() {
       </div>
       <div className="iv-what__fan">
         {items.map(({ photo: src, title }, i) => (
-          <button key={i} type="button" aria-label={title} aria-pressed={on === i} aria-controls={`service-${i}`} onClick={() => setOn(i)}>{visual(src)}</button>
+          <button key={i} type="button" aria-label={title} aria-pressed={on === i} aria-controls={`service-${i}`} onClick={() => setOn(i)}>{visual(src, title)}</button>
         ))}
       </div>
       <p className="iv-what__hint">{tr('Tap a card to see more.')}</p>
       <ul className="iv-what__grid">
         {items.map(({ photo: src, title, body, points, button }, i) => (
           <li key={i} id={`service-${i}`} className={on === i ? 'iv-reveal is-on' : 'iv-reveal'}>
-            {visual(src)}
+            {visual(src, title)}
             <h3>{title}</h3>
             <p>{body}</p>
             <ul>{points.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -159,8 +159,9 @@ export function Community() {
   const { number } = useContent('marketing')
   if (c.hidden) return null
   // trips and events in turn, so the ring shows both
-  const shots = events.hidden ? [] : events.items.flatMap((e) => e.photos).slice(0, 6)
-  const ring = Array.from({ length: Math.max(shots.length, gallery.photos.length) }, (_, i) => [gallery.photos[i], shots[i]]).flat().filter(Boolean)
+  const shots = events.hidden ? [] : events.items.flatMap((e) => e.photos.map((p) => ({ src: photo(p), name: e.name }))).slice(0, 6)
+  const own = gallery.photos.map((p) => ({ src: photo(p), name: gallery.title }))
+  const ring = Array.from({ length: Math.max(shots.length, own.length) }, (_, i) => [own[i], shots[i]]).flat().filter(Boolean)
   const stats = [...numbers.items.slice(0, 2).map((n) => [`${n.to}${n.suffix ?? ''}`, n.label]), [`${number}+`, tr('Student marketers')]]
   return (
     <section className="iv-community" id="community">
@@ -172,7 +173,7 @@ export function Community() {
       </div>
       {!gallery.hidden && gallery.photos.length > 0 && (
         <div className="iv-barrel" id="gallery">
-          <Ring own={ring.map(photo)} title={c.title} />
+          <Ring own={ring} />
           <p className="iv-barrel__hint">{tr('Drag to spin. Tap a photo to see it bigger.')}</p>
         </div>
       )}

@@ -40,7 +40,7 @@ export function Footer() {
         </div>
       </div>
       <div className="iv-footer__bar caption">
-        <span>© 2026 Infinity Vibes</span>
+        <span>© {new Date().getFullYear()} Infinity Vibes</span>
         <span className="iv-footer__legal"><Link to="/terms">{tr('Terms & Conditions')}</Link><Link to="/privacy">{tr('Privacy Policy')}</Link></span>
       </div>
     </footer>

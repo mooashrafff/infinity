@@ -16,7 +16,7 @@ export function DestinationCard({ name, slug, tone, image = '/imgs/about-sunset.
   return (
     <article className={`iv-dest__card iv-dest__card--${tone}`}>
       <div className="iv-dest__photo">
-        <img src={image} alt="" />
+        <img src={image} alt={tr('Infinity Vibes trip to {name}', { name })} />
         {lengths.length > 0 && <ul className="iv-dest__lengths">{lengths.map((l) => <li key={l}>{l}</li>)}</ul>}
         <span className={`iv-status iv-status--${status}`}>{tr(statusText[status])}</span>
       </div>

@@ -1,6 +1,7 @@
 import { Headline } from './Headline'
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
+import { tr } from '../lib/lang'
 
 // tall, wide, tall, with two small ones under the wide one; repeats every five photos.
 // When the small ones are missing, the last wide one (or the only small one) grows so there is no gap.
@@ -18,7 +19,7 @@ export function Gallery() {
     <section className="iv-gallery" id="gallery">
       <Headline as="h2" size="l" className="iv-light">{c.title}<span className="iv-dot">.</span></Headline>
       <div className="iv-gallery__grid">
-        {c.photos.map((p, i) => <img key={i} className={`iv-gallery__tile iv-gallery__tile--${shape(i, c.photos.length)}`} src={photo(p)} alt="" loading="lazy" />)}
+        {c.photos.map((p, i) => <img key={i} className={`iv-gallery__tile iv-gallery__tile--${shape(i, c.photos.length)}`} src={photo(p)} alt={tr('{name}, photo {n}', { name: c.title, n: i + 1 })} loading="lazy" />)}
       </div>
     </section>
   )
