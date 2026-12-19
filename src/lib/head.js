@@ -54,11 +54,11 @@ export function tripHead({ trip: row, seats, t, database, lang }) {
     priced.length && t('From {price} EGP per person.', { price: Math.min(...priced.map((p) => p.price_egp)).toLocaleString('en-US') }),
     state === 'full' ? `${t('Sold out')}.` : departures.length && `${t('Next trip: {date}', { date: day(departures.find((d) => placesLeft(trip, d, seats) !== 0).departs_on) })}.`,
   ].filter(Boolean)
-  const description = [t('Join the Infinity Vibes group trip from Cairo to {name}.', { name: lengths ? `${name} (${lengths})` : name }), ...facts, state !== 'full' && t('Book your place online.')].filter(Boolean).join(' ')
+  const description = [t('Join the Infinity Vibes group trip from Cairo to {name}.', { name: lengths ? `${name} (${lengths})` : name }), ...facts, t('Locals and visitors from abroad are welcome.'), state !== 'full' && t('Book your place online.')].filter(Boolean).join(' ')
   const pictures = [trip.cover_image, ...trip.images].filter(Boolean).map((v) => full(photoUrl(database, v)))
   return {
     path,
-    title: t('{name} Trip from Cairo | Infinity Vibes', { name }),
+    title: t('{name} Trip from Cairo, Egypt | Infinity Vibes', { name }),
     description,
     image: pictures[0],
     data: {
@@ -67,6 +67,7 @@ export function tripHead({ trip: row, seats, t, database, lang }) {
       name,
       description: trip.description ? t(trip.description) : description,
       url,
+      touristType: ['Solo travellers', 'Young travellers', 'International visitors to Egypt'],
       ...(pictures.length && { image: pictures }),
       provider: { '@id': `${SITE}/#business` },
       ...(departures.length && {

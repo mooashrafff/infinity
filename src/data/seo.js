@@ -6,12 +6,12 @@ export const arPath = (path) => (path === '/' ? '/ar' : `/ar${path}`)
 
 export const pages = {
   '/': {
-    title: 'Infinity Vibes | Trips, Events and Brand Experiences in Egypt',
-    description: 'Infinity Vibes is a creative experiences company in Cairo: group trips, event production, brand activations and marketing that connect people and brands.',
+    title: 'Infinity Vibes | Group Trips in Egypt, Events and Brand Experiences',
+    description: 'Living in Egypt or visiting from abroad? Join Infinity Vibes group trips from Cairo to Dahab, Siwa and more. We also create events and brand experiences.',
   },
   '/trips': {
-    title: 'Group Trips from Cairo | Infinity Vibes',
-    description: 'See all Infinity Vibes group trips from Cairo, with dates, packages and prices. Solo travellers welcome, or customize your own trip.',
+    title: 'Egypt Group Trips from Cairo: Dahab, Siwa and More | Infinity Vibes',
+    description: 'Group trips in Egypt for locals and visitors from abroad. Travel from Cairo to Dahab, Siwa and more. See dates, hotels and prices. Solo travellers welcome.',
   },
   '/events': {
     title: 'Event Planning, Ushers and Ticketing in Egypt | Infinity Vibes',
