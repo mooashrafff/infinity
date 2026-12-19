@@ -27,15 +27,19 @@ const about = (p, n) => ({
 export default function AboutPage() {
   const intro = useContent('about_intro')
   const big = useContent('about_photo')
+  const [about1, about2] = tr('About Us').split(' ') // the second word is bold, like on the contact page
   if (useLocation().hash === '#partners') return <Navigate to="/partners" replace /> // links shared before the partners part moved
   return (
     <>
+      <div className="iv-abouttitle">
+        <Headline as="h1" size="xl" kicker={about1}>{about2}<span className="iv-dot">.</span></Headline>
+      </div>
       <section className="iv-abouthero">
         <div className="iv-abouthero__photos">
           {intro.photos.slice(0, 4).map((p, i) => <img key={i} src={photo(p)} alt={about(p, i + 1)} style={{ objectPosition: crop[p] }} />)}
         </div>
         <div className="iv-abouthero__text">
-          <Headline as="h1" size="xl" kicker={intro.kicker}>{intro.title}<span className="iv-dot">.</span></Headline>
+          <Headline as="h2" size="xl" kicker={intro.kicker}>{intro.title}<span className="iv-dot">.</span></Headline>
           <p className="body-l">
             {intro.text}
           </p>
