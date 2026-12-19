@@ -105,6 +105,7 @@ const about = [
     name: 'items', label: 'Team members', one: 'Member', type: 'list', hint: 'Shown in this order. The section appears on the site once you add the first member.',
     fields: [
       text('name', 'Name', must), text('title', 'Title', { required: true, hint: 'Example: Events Manager' }),
+      { name: 'email', label: 'Email', type: 'email', hint: 'Shown to everyone on the site. Leave it empty to show no email.' },
       { name: 'photo', label: 'Photo', type: 'photo', hint: 'A portrait photo with the face near the top, about 800 x 1000. Without a photo the badge shows the initials.' },
     ],
   }] },

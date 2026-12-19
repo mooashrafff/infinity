@@ -18,6 +18,10 @@
 .iv-team__photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 20%; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .iv-team__badge h3 { margin: 0; font: 800 20px/1.15 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; }
 .iv-team__badge p { margin: 0; padding: 4px var(--space-3); border-radius: var(--radius-pill); background: var(--lime); font: 600 13px/1.4 var(--font-sans); }
+/* the address in two lines; on phones there is only room for a button */
+.iv-team__mail { margin-top: var(--space-1); color: var(--blue); font: 500 13px/1.4 var(--font-sans); overflow-wrap: anywhere; text-decoration: none; }
+.iv-team__mail:is(:hover, :focus-visible) { text-decoration: underline; }
+.iv-team__short { display: none; }
 
 @media (hover: hover) {
   .iv-team__list li:hover .iv-team__swing { animation: iv-team-swing 1.6s ease-in-out; }
@@ -26,18 +30,24 @@
 .iv-team__list li:active .iv-team__swing { animation: iv-team-swing 1.6s ease-in-out; }
 
 @media (max-width: 640px) {
-  .iv-team { gap: var(--space-6); padding: var(--space-8) var(--space-4); }
-  .iv-team__list { gap: var(--space-6) var(--space-3); }
-  .iv-team__list li { width: calc(50% - var(--space-3) / 2); }
-  .iv-team__lanyard { width: 136px; margin-bottom: -18px; }
-  .iv-team__badge { gap: 6px; padding: var(--space-2) var(--space-2) var(--space-4); border-width: 3px; border-radius: 20px; }
-  .iv-team__slot { width: 36px; height: 8px; }
-  .iv-team__photo { border-radius: 14px; font-size: 40px; }
-  .iv-team__badge h3 { font-size: 16px; }
-  .iv-team__badge p { padding: 3px 10px; font-size: 12px; }
+  .iv-team { gap: var(--space-6); padding: var(--space-8) var(--space-3); }
+  /* four in one row, so the whole team is seen at once */
+  .iv-team__list { gap: var(--space-6) 8px; width: 100%; }
+  .iv-team__list li { display: grid; width: calc((100% - 24px) / 4); }
+  .iv-team__swing { --sway: .7deg; display: grid; grid-template-rows: auto 1fr; }
+  .iv-team__lanyard { width: 76%; margin-bottom: -10px; }
+  .iv-team__badge { grid-template-rows: auto auto auto auto 1fr; gap: 4px; padding: 5px; border-width: 2px; border-radius: 14px; }
+  .iv-team__slot { width: 20px; height: 5px; }
+  .iv-team__photo { margin: 2px 0; aspect-ratio: 2 / 3; border-radius: 9px; font-size: 24px; }
+  .iv-team__photo img { scale: 1.35; transform-origin: 50% 22%; } /* small photos: closer to the face */
+  .iv-team__badge h3 { display: grid; align-content: center; min-height: 2.3em; font-size: clamp(9.5px, 2.9vw, 16px); }
+  .iv-team__badge p { padding: 2px 8px; font-size: 11px; }
+  .iv-team__mail { align-self: end; width: 100%; font-size: 11px; font-weight: 600; }
+  .iv-team__address { display: none; }
+  .iv-team__short { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; border-radius: 9px; background: var(--blue); color: var(--white); }
 }
 
 @keyframes iv-team-drop { 0% { opacity: 0; transform: translateY(-140px); } 60% { transform: translateY(10px); } 100% { transform: none; } }
-@keyframes iv-team-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes iv-team-sway { 0%, 100% { transform: rotate(calc(-1 * var(--sway, 1.6deg))); } 50% { transform: rotate(var(--sway, 1.6deg)); } }
 @keyframes iv-team-swing { 0%, 100% { transform: none; } 18% { transform: rotate(9deg); } 40% { transform: rotate(-7deg); } 62% { transform: rotate(4deg); } 82% { transform: rotate(-2deg); } }
 @media (prefers-reduced-motion: reduce) { .iv-team__list li, .iv-team__list.is-in li { opacity: 1; animation: none; } .iv-team__swing, .iv-team__list li:is(:hover, :active) .iv-team__swing { animation: none; } }

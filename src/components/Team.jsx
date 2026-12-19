@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Mail } from 'lucide-react'
 import { Headline } from './Headline'
 import { photo } from '../lib/api'
 import { useContent } from '../lib/content'
@@ -61,6 +62,12 @@ export function Team() {
                 <div className="iv-team__photo">{m.photo ? <img src={photo(m.photo)} alt={tr('Photo of {name}', { name: m.name })} loading="lazy" /> : <span aria-hidden="true">{initials(m.name)}</span>}</div>
                 <h3>{m.name}</h3>
                 <p>{m.title}</p>
+                {m.email && (
+                  <a className="iv-team__mail" href={`mailto:${m.email}`} aria-label={`${tr('Email')}: ${m.email}`}>
+                    <span className="iv-team__address" dir="ltr">{m.email.split('@')[0]}<br />@{m.email.split('@')[1]}</span>
+                    <span className="iv-team__short"><Mail size={12} strokeWidth={2.5} aria-hidden="true" />{tr('Mail')}</span>
+                  </a>
+                )}
               </article>
             </div>
           </li>

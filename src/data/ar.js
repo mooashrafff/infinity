@@ -22,6 +22,7 @@ const texts = {
   'Book a trip, plan an event or partner with us. Send a message here, or reach us directly.': 'احجز رحلة أو خطط لفعالية أو كن شريكًا لنا. أرسل رسالتك من هنا أو تواصل معنا مباشرة.',
   'Send us a message': 'أرسل لنا رسالة',
   'Email': 'البريد الإلكتروني',
+  'Mail': 'راسلني',
   'Your email': 'بريدك الإلكتروني',
   'Phone (optional)': 'رقم الهاتف (اختياري)',
   'What is it about?': 'ما موضوع رسالتك؟',
