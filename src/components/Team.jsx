@@ -63,9 +63,8 @@ export function Team() {
                 <h3>{m.name}</h3>
                 <p>{m.title}</p>
                 {m.email && (
-                  <a className="iv-team__mail" href={`mailto:${m.email}`} aria-label={`${tr('Email')}: ${m.email}`}>
-                    <span className="iv-team__address" dir="ltr">{m.email.split('@')[0]}<br />@{m.email.split('@')[1]}</span>
-                    <span className="iv-team__short"><Mail size={12} strokeWidth={2.5} aria-hidden="true" />{tr('Mail')}</span>
+                  <a className="iv-team__mail" href={`mailto:${m.email}`} title={m.email} aria-label={`${tr('Email')}: ${m.email}`}>
+                    <Mail strokeWidth={2.5} aria-hidden="true" />{tr('Mail')}
                   </a>
                 )}
               </article>
