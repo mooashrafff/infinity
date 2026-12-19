@@ -73,7 +73,16 @@
 .mgr__grid label { display: grid; gap: 6px; align-content: start; font-size: 13px; font-weight: 600; }
 .mgr__wide { grid-column: 1 / -1; }
 .mgr__toggle { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 14px; font-weight: 600; cursor: pointer; }
-.mgr__toggle input { width: 18px; height: 18px; accent-color: var(--blue); }
+/* the checkbox drawn as a switch */
+.mgr .mgr__toggle input { appearance: none; position: relative; flex: none; width: 44px; height: 26px; margin: 0; padding: 0; border: 0; border-radius: 13px; background: color-mix(in srgb, var(--ink) 30%, transparent); cursor: pointer; transition: background-color .2s; }
+.mgr .mgr__toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--white); transition: transform .2s; }
+.mgr .mgr__toggle input:checked { background: var(--blue); }
+.mgr .mgr__toggle input:checked::after { transform: translateX(18px); }
+.mgr .mgr__toggle input:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+.mgr .mgr__toggle input:disabled { opacity: .5; cursor: default; }
+.mgr__dates td:last-child { white-space: nowrap; }
+.mgr .mgr__dates .mgr__toggle { display: inline-flex; margin: 0 var(--space-4) 0 0; }
+.mgr-sold { margin: 0 0 var(--space-4); border-radius: var(--radius-md); }
 .mgr-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
 .mgr-row input { flex: 1 1 160px; width: auto; }
 .mgr-edit .mgr-durs { margin: var(--space-4) 0 0; }
@@ -172,7 +181,6 @@
 @media (max-width: 800px) {
   .mgr { --bar: calc(60px + env(safe-area-inset-bottom)); min-height: 100dvh; padding-bottom: var(--bar); -webkit-tap-highlight-color: transparent; }
   .mgr input, .mgr select, .mgr textarea, .mgr-login input { padding: 11px 12px; font-size: 16px; } /* smaller text makes an iPhone zoom in */
-  .mgr__toggle input { padding: 0; }
   .mgr__top { position: static; gap: var(--space-2) var(--space-3); padding: calc(var(--space-3) + env(safe-area-inset-top)) var(--space-4) var(--space-3); }
   .mgr__brand { margin-right: auto; }
   .mgr__cta { order: 1; }
@@ -224,7 +232,7 @@
   .mgr__reach a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: var(--radius-pill); background: var(--surface-subtle); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
 
   .mgr__dates tr { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: var(--space-2) var(--space-3); align-items: end; padding-block: var(--space-3); border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
-  .mgr__dates td:last-child { grid-column: 1 / -1; justify-self: end; }
+  .mgr__dates td:last-child { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
   .mgr__packs tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); align-items: end; padding-block: var(--space-3); }
   .mgr__packs tr:has(td[data-label]) { border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
   .mgr__packs td:first-child { grid-column: 1 / -1; }

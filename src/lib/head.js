@@ -4,7 +4,7 @@ import { SITE, arPath } from '../data/seo.js'
 
 // everything the site shows about a trip. `*` keeps it working before newer columns are added
 export const tripQuery = 'trips?published=eq.true&order=sort&select=*,'
-  + 'trip_options(id,label,departures(id,departs_on,seats)),packages(*)'
+  + 'trip_options(id,label,departures(*)),packages(*)'
   + '&trip_options.order=sort&trip_options.departures.order=departs_on&packages.order=sort'
 
 // Every duration with its own hotels (a package without option_id is for all of them). A duration that still misses its dates or hotels
@@ -24,10 +24,14 @@ const full = (url) => (url.startsWith('/') ? SITE + url : url)
 // seats left per departure, only for dates with a limit: { id: 4 }. Booking numbers themselves stay private
 export const seatMap = (rows) => Object.fromEntries((Array.isArray(rows) ? rows : []).map((r) => [r.departure_id, r.seats_left]))
 
+// places left on a date: 0 = sold out (full, or closed by the team for the date or the whole trip), null = no limit
+export const placesLeft = (trip, d, seats) => (trip.sold_out || d.sold_out ? 0 : seats[d.id] ?? null)
+
 const FEW = 5
 
 // soon: no dates yet, full: every date is sold out, few: up to 5 places in total, open: the rest
-export function availability(left) {
+export function availability(left, closed) {
+  if (closed) return 'full'
   if (!left.length) return 'soon'
   const free = left.filter((n) => n !== 0)
   if (!free.length) return 'full'
@@ -45,13 +49,13 @@ export function tripHead({ trip: row, seats, t, database, lang }) {
   const departures = trip.trip_options.flatMap((o) => o.departures).sort((a, b) => a.departs_on.localeCompare(b.departs_on))
   const priced = trip.packages.filter((p) => p.price_egp != null)
   const day = (iso) => new Date(`${iso}T00:00`).toLocaleDateString(locale, { day: 'numeric', month: 'long' })
+  const state = availability(departures.map((d) => placesLeft(trip, d, seats)), trip.sold_out)
   const facts = [
     priced.length && t('From {price} EGP per person.', { price: Math.min(...priced.map((p) => p.price_egp)).toLocaleString('en-US') }),
-    departures.length && `${t('Next trip: {date}', { date: day(departures[0].departs_on) })}.`,
+    state === 'full' ? `${t('Sold out')}.` : departures.length && `${t('Next trip: {date}', { date: day(departures.find((d) => placesLeft(trip, d, seats) !== 0).departs_on) })}.`,
   ].filter(Boolean)
-  const description = [t('Join the Infinity Vibes group trip from Cairo to {name}.', { name: lengths ? `${name} (${lengths})` : name }), ...facts, t('Book your place online.')].join(' ')
+  const description = [t('Join the Infinity Vibes group trip from Cairo to {name}.', { name: lengths ? `${name} (${lengths})` : name }), ...facts, state !== 'full' && t('Book your place online.')].filter(Boolean).join(' ')
   const pictures = [trip.cover_image, ...trip.images].filter(Boolean).map((v) => full(photoUrl(database, v)))
-  const state = availability(departures.map((d) => seats[d.id] ?? null))
   return {
     path,
     title: t('{name} Trip from Cairo | Infinity Vibes', { name }),

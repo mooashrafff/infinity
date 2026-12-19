@@ -267,6 +267,7 @@ const texts = {
   'Total': 'الإجمالي',
   'Thanks! We will contact you shortly to confirm your spot.': 'شكرًا لك! سنتواصل معك قريبًا لتأكيد مكانك.',
   'See more trips': 'شاهد رحلات أخرى',
+  'This trip is sold out.': 'اكتمل العدد في هذه الرحلة.',
   'This departure is no longer available.': 'هذا الموعد لم يعد متاحًا.',
   'This package is not available for this trip.': 'هذه الباقة غير متاحة لهذه الرحلة.',
   'Please check your name, phone and email.': 'راجع الاسم ورقم الهاتف والبريد الإلكتروني من فضلك.',

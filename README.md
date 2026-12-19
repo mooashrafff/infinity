@@ -14,7 +14,7 @@ npm run dev
 
 Schema lives in `supabase/migrations`, starter catalogue in `supabase/seed.sql`.
 
-- `trips` → `trip_options` (durations) → `departures` (dates, optional seat cap), plus `packages` (hotel/board + price per person) of one duration (`option_id`, null = every duration). A duration without an upcoming date or a hotel stays off the site while another one is ready.
+- `trips` → `trip_options` (durations) → `departures` (dates, optional seat cap), plus `packages` (hotel/board + price per person) of one duration (`option_id`, null = every duration). A duration without an upcoming date or a hotel stays off the site while another one is ready. `sold_out` on a trip or a departure closes its bookings while it stays on the site.
 - `reservations` has RLS on and no policies, so the public key can't read or write it directly. Guests book through
   the `create_reservation` RPC, which checks the departure is upcoming, the package belongs to the trip, seats are left,
   and computes the total server side. A trigger caps bookings at 3 per phone per day and 15 per departure per hour.

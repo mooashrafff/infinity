@@ -1,5 +1,5 @@
 import { contentPromise } from './content'
-import { availability, photoUrl, seatMap, tripQuery, withHotels } from './head'
+import { availability, photoUrl, placesLeft, seatMap, tripQuery, withHotels } from './head'
 import { isAr, locale, tr, trAll } from './lang'
 
 // Plain PostgREST calls to Supabase, no client lib. Schema: supabase/migrations
@@ -45,8 +45,8 @@ const toTrip = (t, seats) => ({
   extras: trAll(t.extras ?? []),
   meeting: t.meeting_point && tr(t.meeting_point),
   lengths: lengths(t.trip_options.map((o) => o.label)),
-  options: t.trip_options.map((o) => ({ id: o.id, length: tr(o.label), packages: o.packages.map(toPackage), departures: o.departures.map((d) => ({ ...d, left: seats[d.id] ?? null })) })),
-  status: availability(t.trip_options.flatMap((o) => o.departures.map((d) => seats[d.id] ?? null))),
+  options: t.trip_options.map((o) => ({ id: o.id, length: tr(o.label), packages: o.packages.map(toPackage), departures: o.departures.map((d) => ({ ...d, left: placesLeft(t, d, seats) })) })),
+  status: availability(t.trip_options.flatMap((o) => o.departures.map((d) => placesLeft(t, d, seats))), t.sold_out),
   packages: t.packages.map(toPackage),
 })
 
@@ -69,5 +69,5 @@ export const statusText = { open: 'Available', few: 'Few spots left', full: 'Sol
 // '21 & 28 January', '30 January & 6 February'
 export const dates = (list, style = 'long') => list.map((d, i) => (list[i + 1]?.slice(0, 7) === d.slice(0, 7) ? String(Number(d.slice(8))) : day(d, style))).join(isAr ? ' و' : ' & ')
 export const nextDeparture = (trip) => trip.options
-  .flatMap((o) => o.departures.map((d) => ({ date: d.departs_on, length: o.length })))
+  .flatMap((o) => o.departures.filter((d) => d.left !== 0).map((d) => ({ date: d.departs_on, length: o.length })))
   .sort((a, b) => a.date.localeCompare(b.date))[0]

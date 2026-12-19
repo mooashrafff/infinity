@@ -10,6 +10,7 @@ export function DestinationCard({ name, slug, tone, image = '/imgs/about-sunset.
   const lengths = [...new Set(options.map((o) => o.length))]
   const prices = packages.map((p) => p.price).filter((p) => p != null)
   const from = new Set(prices).size > 1 ? `${tr('From')} ` : ''
+  const book = tr(status === 'full' ? 'Details' : 'Book now')
   const all = [...new Set(options.flatMap((o) => o.departures.map((d) => d.departs_on)))].sort()
   return (
     <article className={`iv-dest__card iv-dest__card--${tone}`}>
@@ -22,7 +23,7 @@ export function DestinationCard({ name, slug, tone, image = '/imgs/about-sunset.
       <p className="iv-dest__price">{prices.length ? <>{from}{egp(Math.min(...prices))}</> : tr('Price on request')}</p>
       {all.length > 0 && <p className="iv-dest__when"><CalendarDays size={18} strokeWidth={2.25} aria-hidden="true" />{dates(all.slice(0, 3))}{all.length > 3 && ` +${all.length - 3}`}</p>}
       {description && <p className="iv-dest__text">{description}</p>}
-      <Button variant="outline" className="iv-btn--on-blue iv-dest__book" href={`/trips/${slug}`} aria-label={`${tr('Book now')}: ${name}`}>{tr('Book now')}</Button>
+      <Button variant="outline" className="iv-btn--on-blue iv-dest__book" href={`/trips/${slug}`} aria-label={`${book}: ${name}`}>{book}</Button>
       <Button variant="outline" className="iv-dest__view" href={`/trips/${slug}`} aria-label={`${tr('View details')}: ${name}`}>{tr('View details')}</Button>
     </article>
   )

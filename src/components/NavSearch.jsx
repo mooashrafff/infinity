@@ -64,7 +64,7 @@ export function NavSearch({ className, inputClassName, onDone }) {
                       <span className={`iv-search__thumb iv-search__thumb--${t.tone}`} style={t.image ? { backgroundImage: `url(${t.image})` } : undefined} aria-hidden="true" />
                       <span>
                         <b>{t.name}</b>
-                        <small>{next ? `${tr('Next trip: {date}', { date: day(next.date, 'short') })} · ${next.length.split('/')[0].trim()}` : tr('No dates yet')}</small>
+                        <small>{next ? `${tr('Next trip: {date}', { date: day(next.date, 'short') })} · ${next.length.split('/')[0].trim()}` : tr(t.status === 'full' ? 'Sold out' : 'No dates yet')}</small>
                       </span>
                     </Link>
                   </li>

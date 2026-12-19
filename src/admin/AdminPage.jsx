@@ -408,7 +408,7 @@ function Hotels({ rows, save, del, driveLink }) {
 // fields save on blur / change, so there is no "save" button to forget
 function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
   const save = (table, id, patch, label) => act(async () => { await q(db.from(table).update(patch).eq('id', id)); await reload() }, label)
-  const saveTrip = (patch) => save('trips', trip.id, patch)
+  const saveTrip = (patch, label) => save('trips', trip.id, patch, label)
   const onBlurSave = (field, parse = (v) => v) => (e) => {
     const v = parse(e.target.value)
     if (v !== trip[field]) saveTrip({ [field]: v })
@@ -468,8 +468,14 @@ function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
           <input type="checkbox" checked={trip.published} onChange={(e) => saveTrip({ published: e.target.checked })} />
           {trip.published ? 'Published' : 'Hidden'}
         </label>
+        <label className="mgr__toggle">
+          <input type="checkbox" role="switch" checked={trip.sold_out} onChange={(e) => saveTrip({ sold_out: e.target.checked }, e.target.checked ? `${trip.name} is sold out, bookings are closed` : `${trip.name} is open for bookings`)} />
+          Sold out
+        </label>
         {trip.published && <a className="mgr__link" href={`/trips/${trip.slug}`} target="_blank" rel="noreferrer">View on site ↗</a>}
       </div>
+
+      {trip.sold_out && <p className="mgr-dur__todo mgr-sold">Bookings are closed. The trip stays on the site as "Sold out". Turn it off to open bookings again.</p>}
 
       <fieldset className="mgr__grid">
         <legend>Details</legend>
@@ -549,7 +555,10 @@ function TripEditor({ trip, links, booked, act, reload, onDeleted }) {
                           if (v !== d.seats) save('departures', d.id, { seats: v })
                         }} /></td>
                         <td data-label="Booked" className={d.seats && taken >= d.seats ? 'is-full' : ''}>{taken}{d.seats ? ` / ${d.seats}` : ''}</td>
-                        <td><button type="button" className="mgr__danger" onClick={() => del('departures', d.id, `the ${day(d.departs_on)} departure`)}>Delete</button></td>
+                        <td>
+                          <label className="mgr__toggle"><input type="checkbox" role="switch" aria-label={`${day(d.departs_on)} is sold out`} disabled={trip.sold_out} checked={trip.sold_out || d.sold_out} onChange={(e) => save('departures', d.id, { sold_out: e.target.checked }, e.target.checked ? `${day(d.departs_on)} is sold out, bookings are closed` : `${day(d.departs_on)} is open for bookings`)} />Sold out</label>
+                          <button type="button" className="mgr__danger" onClick={() => del('departures', d.id, `the ${day(d.departs_on)} departure`)}>Delete</button>
+                        </td>
                       </tr>
                     )
                   })}

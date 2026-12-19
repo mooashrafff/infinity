@@ -14,7 +14,7 @@ import { setSeo } from '../lib/seo'
 import { isAr, tr } from '../lib/lang'
 
 // phones: always at the bottom of the screen. Leads to the choices first, and once they are on screen it shows the total and continues
-function ReserveBar({ price, status, total, bookable, onContinue }) {
+function ReserveBar({ price, status, total, bookable, next, onContinue }) {
   const [choosing, setChoosing] = useState(false)
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => setChoosing(e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: '0px 0px -40% 0px' })
@@ -26,7 +26,7 @@ function ReserveBar({ price, status, total, bookable, onContinue }) {
     <div className="iv-trip__bar">
       <div><small>{tr(choosing ? 'Total price' : 'Price from')}</small><strong>{choosing ? total : price}</strong></div>
       {choosing
-        ? <Button key="go" disabled={!bookable} aria-haspopup="dialog" onClick={onContinue}>{tr('Continue')}</Button>
+        ? <Button key="go" disabled={!bookable} aria-haspopup="dialog" onClick={onContinue}>{next}</Button>
         : <Button key="see" onClick={() => document.getElementById('book').scrollIntoView({ behavior: still() ? 'auto' : 'smooth' })}>{tr(status === 'full' ? 'See dates' : 'Reserve your spot')}</Button>}
     </div>
   )
@@ -42,7 +42,7 @@ export default function TripPage() {
   const trip = use(tripsPromise()).find((d) => d.slug === slug)
   const seats = use(seatsPromise())
   const links = useContent('trip_links')
-  const [opt, setOpt] = useState(0)
+  const [picked, setOpt] = useState(null) // null = the first duration that still has places
   const [date, setDate] = useState(null) // null = first date of the chosen duration
   const [pkg, setPkg] = useState(0)
   const [count, setCount] = useState(1)
@@ -54,6 +54,7 @@ export default function TripPage() {
   if (!trip) return <Navigate to="/trips" replace />
 
   const { options } = trip
+  const opt = picked ?? Math.max(0, options.findIndex((x) => x.packages.length && x.departures.some((d) => d.left !== 0)))
   const o = options[opt]
   const packages = o?.packages ?? []
   const chosen = o?.departures.find((d) => d.id === date) ?? o?.departures.find((d) => d.left !== 0)
@@ -65,6 +66,8 @@ export default function TripPage() {
   const total = p?.price == null ? null : p.price * count
   const sum = total != null ? egp(total) : tr('On request')
   const bookable = Boolean(chosen && p)
+  const gone = (x) => x.departures.length > 0 && x.departures.every((d) => d.left === 0)
+  const next = tr(trip.status === 'full' || (o && gone(o)) ? 'Sold out' : 'Continue')
   const all = [...new Set(options.flatMap((x) => x.departures.map((d) => d.departs_on)))].sort()
   const prices = trip.packages.map((x) => x.price).filter((x) => x != null)
   const price = prices.length ? egp(Math.min(...prices)) : tr('On request')
@@ -99,7 +102,7 @@ export default function TripPage() {
               <div className="iv-trip__opts" role="group" aria-labelledby="trip-duration">
                 {options.map((x, i) => (
                   <button key={x.id} type="button" className="iv-trip__opt" aria-pressed={i === opt} onClick={() => { setOpt(i); setDate(null); setPkg(0) }}>
-                    <b>{x.length}</b><small>{x.departures.length ? tr('Available in {months}', { months: months(x.departures) }) : tr('No dates yet')}</small>
+                    <b>{x.length}</b><small>{gone(x) ? tr('Sold out') : x.departures.length ? tr('Available in {months}', { months: months(x.departures) }) : tr('No dates yet')}</small>
                   </button>
                 ))}
               </div>
@@ -110,7 +113,7 @@ export default function TripPage() {
                   <button key={d.id} type="button" disabled={d.left === 0} aria-pressed={d.id === chosen?.id} onClick={() => setDate(d.id)}>{day(d.departs_on)}{d.left === 0 ? <small>{tr('Sold out')}</small> : d.left <= 5 && d.left != null && <small>{tr('{n} left', { n: d.left })}</small>}</button>
                 ))}
               </div>
-              {!chosen && <p className="iv-trip__error">{tr(o?.departures.length ? 'These dates are sold out. Message us to hear about new ones.' : 'No upcoming departures right now, check back soon.')}</p>}
+              {!chosen && <p className="iv-trip__error">{tr(o?.departures.length || trip.status === 'full' ? 'These dates are sold out. Message us to hear about new ones.' : 'No upcoming departures right now, check back soon.')}</p>}
 
               <h3 id="trip-package">{tr('Select hotel / camp package')}</h3>
               <div className="iv-trip__pkgs" role="group" aria-labelledby="trip-package">
@@ -140,7 +143,7 @@ export default function TripPage() {
 
               <div className="iv-trip__foot">
                 <div><small>{tr('Total price')}</small><strong>{sum}</strong></div>
-                <Button variant="primary" disabled={!bookable} aria-haspopup="dialog" onClick={() => setOpen(true)}>{tr('Continue')}</Button>
+                <Button variant="primary" disabled={!bookable} aria-haspopup="dialog" onClick={() => setOpen(true)}>{next}</Button>
               </div>
             </div>
           )}
@@ -175,7 +178,7 @@ export default function TripPage() {
           )}
         </div>
       </section>
-      {!booked && <ReserveBar price={price} status={trip.status} total={sum} bookable={bookable} onContinue={() => setOpen(true)} />}
+      {!booked && <ReserveBar price={price} status={trip.status} total={sum} bookable={bookable} next={next} onContinue={() => setOpen(true)} />}
       <CustomTrip destination={trip.name} />
       <Faq topic="Trips" />
     </>
