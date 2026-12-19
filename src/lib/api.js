@@ -66,8 +66,8 @@ export const egp = (n) => `${n.toLocaleString('en-US')} ${tr('EGP')}`
 export const day = (iso, month = 'long') => new Date(`${iso}T00:00`).toLocaleDateString(locale, { day: 'numeric', month })
 export const month = (iso) => new Date(`${iso}T00:00`).toLocaleDateString(locale, { month: 'long' })
 export const statusText = { open: 'Available', few: 'Few spots left', full: 'Sold out', soon: 'New dates soon' }
-// '21 & 28 January', '30 January & 6 February'
-export const dates = (list, style = 'long') => list.map((d, i) => (list[i + 1]?.slice(0, 7) === d.slice(0, 7) ? String(Number(d.slice(8))) : day(d, style))).join(isAr ? ' و' : ' & ')
+// '14, 21 & 28 January', '30 January & 6 February'
+export const dates = (list, style = 'long') => list.map((d, i) => (list[i + 1]?.slice(0, 7) === d.slice(0, 7) ? String(Number(d.slice(8))) : day(d, style))).reduce((out, d, i) => out + (isAr ? ' و' : i < list.length - 1 ? ', ' : ' & ') + d)
 export const nextDeparture = (trip) => trip.options
   .flatMap((o) => o.departures.filter((d) => d.left !== 0).map((d) => ({ date: d.departs_on, length: o.length })))
   .sort((a, b) => a.date.localeCompare(b.date))[0]

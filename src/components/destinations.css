@@ -35,14 +35,22 @@
   .iv-dest__photo img { object-position: center 72%; }
   .iv-dest__photo::after { content: ""; position: absolute; inset: 0; background: var(--black); opacity: .25; }
   .iv-dest__card .iv-headline { color: var(--white); }
-  .iv-dest__lengths, .iv-dest__text, .iv-dest__card .iv-dest__view { display: none; }
+  .iv-dest__text { display: none; }
+  .iv-dest__card > .iv-btn.iv-dest__view { position: absolute; z-index: 2; inset: 0; padding: 0; border: 0; border-radius: inherit; background: none; color: transparent; }
+  .iv-dest__card > .iv-btn.iv-dest__view:focus-visible { outline: 3px solid var(--lime); outline-offset: -6px; }
+  .iv-dest__card:active .iv-dest__book { background: var(--white); color: var(--black); }
+  .iv-dest__lengths { position: absolute; z-index: 1; bottom: 84px; inset-inline: var(--space-6); display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .iv-dest__lengths li { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--lime); color: var(--black); font: 600 13px/20px var(--font-sans); white-space: nowrap; }
   .iv-dest__card { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; align-items: start; min-height: 320px; }
   .iv-dest__card > :not(.iv-dest__photo) { position: relative; z-index: 1; }
-  .iv-dest__card .iv-headline, .iv-dest__when { grid-column: 1; }
+  .iv-dest__card .iv-headline { grid-column: 1; }
+  .iv-dest__card .iv-dest__when { grid-column: 1 / -1; white-space: nowrap; }
   .iv-dest__photo .iv-status { position: absolute; z-index: 1; top: var(--space-6); inset-inline-end: var(--space-6); }
   .iv-dest__card .iv-dest__when { padding: 4px var(--space-3); border-radius: var(--radius-pill); background: var(--white); justify-self: start; }
   .iv-dest__card .iv-dest__price { grid-area: 3 / 2; align-self: end; margin: 0; padding: 10px var(--space-4); border-radius: var(--radius-pill); background: var(--white); font: 700 15px/20px var(--font-sans); }
   .iv-dest__card .iv-dest__book { grid-area: 3 / 1; align-self: end; justify-self: start; }
+  .iv-dest__card .iv-dest__book, .iv-dest__card .iv-dest__price { white-space: nowrap; }
+  @media (max-width: 380px) { .iv-dest__card { column-gap: var(--space-2); } .iv-dest__card .iv-dest__book { padding-inline: 14px; } .iv-dest__card .iv-dest__price { padding-inline: 10px; font-size: 13px; } .iv-dest__lengths li { padding-inline: 8px; font-size: 12px; } }
 }
 
 /* wide screens: photo on top in the shape of the 1200 x 1000 cover, so a designed one is never cut off, details underneath */

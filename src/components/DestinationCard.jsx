@@ -4,6 +4,7 @@ import { Button } from './Button'
 import { dates, egp, statusText } from '../lib/api'
 import { tr } from '../lib/lang'
 
+// The "View details" link covers the whole card, "Book now" is only its look on phones.
 // Phones: name and button on top of the photo. Wide screens: photo on top, details underneath (see destinations.css)
 // ponytail: sunset placeholder until a trip sets `cover_image` in Supabase
 export function DestinationCard({ name, slug, tone, image = '/imgs/about-sunset.jpg', description, options, packages, status }) {
@@ -21,9 +22,9 @@ export function DestinationCard({ name, slug, tone, image = '/imgs/about-sunset.
       </div>
       <Headline as="h3" size="m">{name}</Headline>
       <p className="iv-dest__price">{prices.length ? <>{from}{egp(Math.min(...prices))}</> : tr('Price on request')}</p>
-      {all.length > 0 && <p className="iv-dest__when"><CalendarDays size={18} strokeWidth={2.25} aria-hidden="true" />{dates(all.slice(0, 3))}{all.length > 3 && ` +${all.length - 3}`}</p>}
+      {all.length > 0 && <p className="iv-dest__when"><CalendarDays size={18} strokeWidth={2.25} aria-hidden="true" />{dates(all.slice(0, 3), 'short')}{all.length > 3 && ` +${all.length - 3}`}</p>}
       {description && <p className="iv-dest__text">{description}</p>}
-      <Button variant="outline" className="iv-btn--on-blue iv-dest__book" href={`/trips/${slug}`} aria-label={`${book}: ${name}`}>{book}</Button>
+      <span className="iv-btn iv-btn--outline iv-btn--on-blue iv-dest__book" aria-hidden="true">{book}</span>
       <Button variant="outline" className="iv-dest__view" href={`/trips/${slug}`} aria-label={`${tr('View details')}: ${name}`}>{tr('View details')}</Button>
     </article>
   )
