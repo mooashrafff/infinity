@@ -17,7 +17,7 @@ const land = (
 
 const leaf = 'M0 0Q8 -11 19 -5Q21 -2 20 2Q11 -4 0 0Z'
 const Palm = ({ at, size = 1 }) => (
-  <g transform={`rotate(${at} 150 150) translate(150 64) scale(${size})`}>
+  <g className={size < 1 ? 'iv-world__small' : undefined} transform={`rotate(${at} 150 150) translate(150 64) scale(${size})`}>
     <path d="M-2.5 0Q2 -14 -1 -27H2.5Q6 -13 3.5 0Z" fill="var(--white)" />
     <g transform="translate(1 -27)" fill="var(--lime)">{[-62, -20, 24].map((a) => <g key={a}><path d={leaf} transform={`rotate(${a})`} /><path d={leaf} transform={`scale(-1 1) rotate(${a})`} /></g>)}</g>
   </g>
@@ -46,7 +46,7 @@ function World() {
         <path d="M64 150H236M76 106H224M76 194H224" stroke="var(--white)" strokeWidth="1" opacity=".18" />
       </g>
       <circle cx="150" cy="150" r="86" fill="none" stroke="var(--white)" strokeWidth="5" />
-      <g className="iv-world__rim"><Palm at={-64} /><Palm at={-47} size={.72} /><Pyramids at={28} /><Palm at={96} size={.85} /><Pyramids at={160} /><Palm at={214} /><Palm at={231} size={.72} /></g>
+      <g className="iv-world__rim"><Palm at={-64} /><Palm at={-47} size={.72} /><Pyramids at={28} /><Palm at={96} /><Pyramids at={160} /><Palm at={214} /><Palm at={231} size={.72} /></g>
       <g className="iv-world__bus">
         <g transform="translate(90.5 -7) scale(1.29)"><g className="iv-world__hop">
           <path d="M14 3Q40 -3 60 3Q40 8 14 3Z" fill="var(--lime)" stroke="var(--black)" strokeWidth="1" />

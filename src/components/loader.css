@@ -10,6 +10,13 @@
 .iv-world__wheel { animation: iv-world-turn .35s linear infinite; }
 .iv-world__hop { animation: iv-world-hop .16s ease-in-out infinite alternate; }
 
+@media (max-width: 640px) {
+  .iv-loader { gap: var(--space-3); }
+  .iv-loader p { padding: 6px var(--space-4); font-size: 14px; }
+  .iv-world { width: min(200px, 52vw); }
+  .iv-world__small { display: none; } /* fewer palms on the small world */
+}
+
 @keyframes iv-loader-in { from { opacity: 0; } }
 @keyframes iv-loader-out { to { opacity: 0; background: transparent; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
 @keyframes iv-world-turn { to { transform: rotate(360deg); } }
