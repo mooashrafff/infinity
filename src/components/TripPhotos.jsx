@@ -17,7 +17,7 @@ export function TripPhotos({ name, images, children }) {
         <div className="iv-trip__track" ref={track} onScroll={onScroll}>
           {images.map((src, i) => (
             <div key={src} className="iv-trip__slide">
-              <img src={src} alt={i ? tr('{name}, photo {n}', { name, n: i + 1 }) : tr('Infinity Vibes trip to {name}', { name })} loading={i ? 'lazy' : undefined} />
+              <img src={src} alt={i ? tr('Infinity Vibes trip to {name}, photo {n}', { name, n: i + 1 }) : tr('Infinity Vibes trip to {name}', { name })} loading={i ? 'lazy' : undefined} />
               {i === 0 && children}
             </div>
           ))}
@@ -28,7 +28,7 @@ export function TripPhotos({ name, images, children }) {
       {many && (
         <div className="iv-trip__thumbs">
           {images.map((src, i) => (
-            <button key={src} type="button" aria-label={tr('Show photo {n}', { n: i + 1 })} aria-current={i === at ? 'true' : undefined} onClick={() => go(i)}><img src={src} alt={tr('{name}, photo {n}', { name, n: i + 1 })} loading="lazy" /></button>
+            <button key={src} type="button" aria-label={tr('Show photo {n}', { n: i + 1 })} aria-current={i === at ? 'true' : undefined} onClick={() => go(i)}><img src={src} alt={tr('Infinity Vibes trip to {name}, photo {n}', { name, n: i + 1 })} loading="lazy" /></button>
           ))}
         </div>
       )}

@@ -90,7 +90,7 @@ export function Ring({ own }) {
             const again = i >= photos.length
             const n = i % photos.length
             const { src, name } = photos[n]
-            const alt = tr('{name}, photo {n}', { name, n: n + 1 })
+            const alt = tr('Infinity Vibes in Egypt: {name}, photo {n}', { name, n: n + 1 })
             return (
               <button key={i} type="button" style={{ '--a': `${i * step}deg` }} onClick={() => setOpen({ src, alt })}
                 tabIndex={again ? -1 : 0} aria-hidden={again || undefined} aria-label={`${tr('Open photo {n}', { n: n + 1 })}: ${name}`}>

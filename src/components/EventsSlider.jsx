@@ -44,7 +44,7 @@ export function EventsSlider() {
         {events.map((e, i) => (
           <li key={i}>
             <button type="button" className="iv-evslider__card" aria-label={`${e.name}, ${tr('View details')}`} aria-haspopup="dialog" onClick={() => setEvent(e)}>
-              {(e.cover || e.photos[0]) && <img src={photo(e.cover || e.photos[0])} alt={e.name} />}
+              {(e.cover || e.photos[0]) && <img src={photo(e.cover || e.photos[0])} alt={tr('Infinity Vibes in Egypt: {name}', { name: e.name })} />}
               <span className="iv-evslider__label"><b>{e.name}</b><small>{tr('View details')}</small></span>
             </button>
           </li>
@@ -68,7 +68,7 @@ export function EventDialog({ event, onClose }) {
     <Popup title="event-title" onClose={onClose}>
       {photos.length > 0 && (
         <div className={`iv-evpop__photos${photos.length === 1 ? ' iv-evpop__photos--one' : ''}`} tabIndex={photos.length > 1 ? 0 : undefined} role="group" aria-label={tr('Event photos')}>
-          {photos.map((src, i) => <img key={src} src={photo(src)} alt={tr('{name}, photo {n}', { name, n: i + 1 })} />)}
+          {photos.map((src, i) => <img key={src} src={photo(src)} alt={tr('Infinity Vibes in Egypt: {name}, photo {n}', { name, n: i + 1 })} />)}
         </div>
       )}
       <div className={`iv-evpop__text${photos.length ? '' : ' iv-evpop__text--only'}`}>

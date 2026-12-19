@@ -135,7 +135,7 @@ function WorkCard({ type, name, text, status, cover, facts, open, to }) {
     <article className="iv-work__card" data-name={name}>
       {cover && (
         <div className="iv-work__photos">
-          <img src={cover} alt={name} loading="lazy" />
+          <img src={cover} alt={to ? tr('Infinity Vibes trip to {name}', { name }) : tr('Infinity Vibes in Egypt: {name}', { name })} loading="lazy" />
           <span className={`iv-work__type iv-work__type--${type.toLowerCase()}`}>{tr(type)}</span>
         </div>
       )}

@@ -35,6 +35,13 @@ function seoFiles() {
         build: { ssr: 'src/prerender.jsx', outDir: temp, emptyOutDir: true, rollupOptions: { output: { entryFileNames: 'prerender.mjs' } } },
       })
 
+      // the photos of a page for Google Images: the ones with a description, without logos and icons
+      const pictures = {}
+      const picturesIn = (html = '') => [...new Set([...html.matchAll(/<img [^>]*>/g)].flatMap(([tag]) => {
+        const src = tag.match(/ src="([^"]+)"/)?.[1], alt = tag.match(/ alt="([^"]+)"/)?.[1]
+        return !src || !alt || /^data:|^\/assets\/|\/instapay|\/clients?\//.test(src) || / logo$|^شعار /.test(alt) ? [] : [src.startsWith('/') ? SITE + src : src]
+      }))]
+
       let trips = [], tripHeads = []
       for (const lang of ['en', 'ar']) {
         globalThis.location = { pathname: lang === 'ar' ? '/ar' : '/' } // src/lib/lang.js reads the language from it
@@ -45,7 +52,9 @@ function seoFiles() {
         for (const head of [...fixed, ...heads]) {
           // a page that can't be drawn is still published, the app fills it in like before
           const body = await site.page(head.path).catch((e) => { console.warn(`prerender: ${lang} ${head.path}: ${e.message}`) })
-          save(lang === 'ar' ? arPath(head.path) : head.path, pageHtml(shell, { lang, ...head, body }))
+          const url = lang === 'ar' ? arPath(head.path) : head.path
+          pictures[url] = picturesIn(body)
+          save(url, pageHtml(shell, { lang, ...head, body }))
         }
       }
       delete globalThis.location
@@ -59,12 +68,14 @@ function seoFiles() {
         `Every page is also in Arabic, for example ${SITE}/ar/trips`, 'Email: info@infinityvibes.net', 'Instagram: https://www.instagram.com/infinityvibes.eg/', '',
       ].join('\n'))
 
+      pictures['/'].unshift(`${SITE}/imgs/logo.jpeg`)
+
       // published trips at build time; new ones are still found through the links on the site
       const urls = [...Object.keys(pages), ...trips].flatMap((p) => {
         const links = versions(p).map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`).join('')
-        return [p, arPath(p)].map((x) => `  <url><loc>${SITE}${x}</loc>${links}</url>`)
+        return [p, arPath(p)].map((x) => `  <url><loc>${SITE}${x}</loc>${links}${(pictures[x] ?? []).map((src) => `<image:image><image:loc>${src}</image:loc></image:image>`).join('')}</url>`)
       }).join('\n')
-      writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`)
+      writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`)
     },
   }
 }
