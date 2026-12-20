@@ -7,7 +7,6 @@ import { day, photo } from '../lib/api'
 import { waLink } from '../lib/content'
 import { Content } from './ContentEditor'
 import { ArabicEditor } from './ArabicEditor'
-import { autoArabic } from './arabic'
 import { hasWords, tripTexts } from './sections'
 import { ar } from '../data/ar'
 import { arabic } from '../lib/lang'
@@ -103,41 +102,18 @@ export default function AdminPage() {
   const [waiting, checkNew] = useNewReservations(isAdmin, onNew)
   useEffect(() => { document.title = `${waiting ? `(${waiting}) ` : ''}Admin | Infinity Vibes`; if (isAdmin) navigator.setAppBadge?.(waiting).catch(() => {}) }, [waiting, isAdmin])
 
-  // New English texts get their Arabic by themselves: a few seconds after the last save, and when the admin opens (what an
-  // earlier visit left behind). The Arabic tab does it itself
-  const [arabicAt, setArabicAt] = useState(0) // goes up when texts were translated, so the trips know
-  const soon = useRef()
-  const translateSoon = useCallback((wait, quiet) => {
-    clearTimeout(soon.current)
-    soon.current = setTimeout(() => autoArabic().then((n) => {
-      if (!n) return
-      setArabicAt((x) => x + 1)
-      setFlash({ text: n === 1 ? '1 new text translated to Arabic' : `${n} new texts translated to Arabic` })
-    }, (e) => { console.error(e); if (!quiet) setFlash({ text: `Saved, but not in Arabic yet: ${e.message} It tries again when you open the admin.`, error: true }) }), wait)
-  }, [])
-  useEffect(() => {
-    if (canEdit) translateSoon(2000, true)
-    return () => clearTimeout(soon.current)
-  }, [canEdit, translateSoon])
-  const english = useRef(false) // is the open tab one where English texts are changed
-  useEffect(() => {
-    english.current = canEdit && ['trips', 'events', 'website'].includes(tab)
-    if (tab === 'arabic') clearTimeout(soon.current)
-  }, [canEdit, tab])
-
   // every write goes through here so success and failure are always shown
   const act = useCallback(async (fn, done = 'Saved') => {
     try {
       const result = await fn()
       if (done) setFlash({ text: done }) // loads pass null: errors only
-      if (done && english.current) translateSoon(4000)
       return result
     } catch (e) {
       // 23503 = foreign key: something still points at the row (bookings on a date/package/trip)
       const text = e.code === '23503' ? 'Can\'t delete: it still has reservations. Hide the trip or cancel the bookings instead.' : (e.message ?? String(e))
       setFlash({ text, error: true })
     }
-  }, [translateSoon])
+  }, [])
 
   if (invite) return <Invite token={invite} onDone={() => { history.replaceState(null, '', '/admin'); setInvite(null) }} />
   if (session === undefined) return <p className="mgr-center">Loading...</p>
@@ -172,7 +148,7 @@ export default function AdminPage() {
       {flash && <p className={`mgr__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
       <main className="mgr__main">
         {tab === 'reservations' && <Reservations act={act} canEdit={canEdit} arrived={arrived} onChange={checkNew} />}
-        {tab === 'trips' && <Trips act={act} canEdit={canEdit} arabicAt={arabicAt} onArabic={() => { setTab('arabic'); scrollTo(0, 0) }} />}
+        {tab === 'trips' && <Trips act={act} canEdit={canEdit} onArabic={() => { setTab('arabic'); scrollTo(0, 0) }} />}
         {tab === 'events' && <Content key="events" act={act} canEdit={canEdit} dirty={dirty} only="Events" />}
         {tab === 'website' && <Content key="website" act={act} canEdit={canEdit} dirty={dirty} except="Events" />}
         {tab === 'arabic' && <ArabicEditor act={act} canEdit={canEdit} dirty={dirty} />}
@@ -329,7 +305,7 @@ function Reservations({ act, canEdit, arrived, onChange }) {
 
 /* ---------- trips ---------- */
 
-function Trips({ act, canEdit, arabicAt, onArabic }) {
+function Trips({ act, canEdit, onArabic }) {
   const [trips, setTrips] = useState(null)
   const [booked, setBooked] = useState({}) // departure id -> seats taken
   const [links, setLinks] = useState({})
@@ -348,7 +324,7 @@ function Trips({ act, canEdit, arabicAt, onArabic }) {
     setBooked(r.reduce((m, x) => ({ ...m, [x.departure_id]: (m[x.departure_id] ?? 0) + x.travellers }), {}))
     setSelected((s) => s ?? t[0]?.id ?? null)
   }, [])
-  useEffect(() => { act(load, null) }, [act, load, arabicAt])
+  useEffect(() => { act(load, null) }, [act, load])
 
   const addTrip = () => {
     const name = prompt('Trip name (e.g. Siwa)')?.trim()
@@ -388,7 +364,7 @@ function Trips({ act, canEdit, arabicAt, onArabic }) {
       </aside>
       {trip ? (
         <div className="mgr-trips__main">
-        {english > 0 && <p className="mgr-dur__todo mgr-sold">{english === 1 ? '1 text of this trip has' : `${english} texts of this trip have`} no Arabic yet, so the Arabic site shows {english === 1 ? 'it' : 'them'} in English. {canEdit ? 'It is added by itself in a moment. ' : ''}<button type="button" className="mgr__link" onClick={onArabic}>See the Arabic tab</button></p>}
+        {english > 0 && <p className="mgr-dur__todo mgr-sold">{english === 1 ? '1 text of this trip has' : `${english} texts of this trip have`} no Arabic yet, so the Arabic site shows {english === 1 ? 'it' : 'them'} in English. <button type="button" className="mgr__link" onClick={onArabic}>{canEdit ? 'Add the Arabic' : 'See the Arabic tab'}</button></p>}
         <fieldset className={`mgr__shell${canEdit ? '' : ' mgr__lock'}`} disabled={!canEdit} aria-label={trip.name}>
           <TripEditor key={trip.id} trip={trip} links={links} booked={booked} act={act} reload={load} onDeleted={() => setSelected(null)} />
         </fieldset>
