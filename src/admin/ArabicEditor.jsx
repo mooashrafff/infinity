@@ -1,57 +1,36 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '../components/Button'
-import { ar, seo } from '../data/ar'
-import { defaults } from '../data/content'
-import { arabic, norm } from '../lib/lang'
-import { db, q } from './db'
-import { groups, hasWords, tripTexts } from './sections'
-
-// every text a visitor can read in a section, without links, photos and phone numbers
-const textsIn = (fields, value) => fields.flatMap((f) => {
-  const v = value?.[f.name]
-  if (!v) return []
-  if (f.type === 'list') return v.flatMap((x) => textsIn(f.fields, x))
-  if (f.type === 'lines') return v
-  return f.type === 'text' || f.type === 'area' || f.name === 'topic' ? [v] : []
-})
-
-// -> [{ name, texts }], every text once
-function collect(rows, trips) {
-  const seen = new Set()
-  const pick = (list) => list.map((t) => norm(String(t))).filter((t) => hasWords(t) && !seen.has(t) && seen.add(t))
-  const out = trips.map((t) => ({
-    name: `Trip: ${t.name}`,
-    texts: pick(tripTexts(t)),
-  }))
-  for (const g of groups) for (const s of g.sections) out.push({ name: `${g.name}: ${s.label}`, texts: pick(textsIn(s.fields, { ...defaults[s.key], ...rows[s.key]?.value })) })
-  out.push({ name: 'Google titles and descriptions', texts: pick(Object.keys(seo)) })
-  out.push({ name: 'Buttons, forms and small texts', texts: pick(Object.keys(ar)) })
-  return out.filter((g) => g.texts.length)
-}
+import { ar } from '../data/ar'
+import { arabic } from '../lib/lang'
+import { autoArabic, loadTexts, saveTexts } from './arabic'
 
 // The Arabic tab: one page_content row ("arabic") with { English text: Arabic text }, only what differs from src/data/ar.js
 export function ArabicEditor({ act, canEdit, dirty }) {
-  const [rows, setRows] = useState(null)
+  const [row, setRow] = useState(null) // undefined = nothing saved yet
   const [list, setList] = useState([])
   const [draft, setDraft] = useState({})
   const [changed, setChanged] = useState(false)
   const [busy, setBusy] = useState(false)
   const [find, setFind] = useState('')
 
+  const [translating, setTranslating] = useState(0)
+
   const load = useCallback(async () => {
-    const [content, trips] = await Promise.all([
-      q(db.from('page_content').select('key, value, updated_at')),
-      q(db.from('trips').select('*, trip_options(label), packages(name, board)').order('sort')),
-    ])
-    const byKey = Object.fromEntries(content.map((r) => [r.key, r]))
-    setRows(byKey)
-    setDraft(byKey.arabic?.value.texts ?? {})
-    const all = collect(byKey, trips)
+    const { row, all, none } = await loadTexts()
+    setRow(row)
+    setDraft(row?.value.texts ?? {})
     // what has no Arabic yet comes first
-    const none = all.flatMap((g) => g.texts).filter((t) => !arabic(t, ar, byKey.arabic?.value.texts))
     setList([{ name: 'Not translated yet', texts: none, first: true }, ...all.map((g) => ({ ...g, texts: g.texts.filter((t) => !none.includes(t)) })).filter((g) => g.texts.length)])
+    return none.length
   }, [])
-  useEffect(() => { act(load, null) }, [act, load])
+  // what is still missing is translated straight away; the page is locked meanwhile, so nothing typed gets lost
+  const translate = useCallback(async (count) => {
+    if (!count) return
+    setTranslating(count)
+    await act(async () => { try { await autoArabic() } finally { await load() } }, null)
+    setTranslating(0)
+  }, [act, load])
+  useEffect(() => { act(load, null).then((count) => canEdit && translate(count)) }, [act, load, translate, canEdit])
 
   useEffect(() => { dirty.current = changed || busy }, [dirty, changed, busy])
   useEffect(() => {
@@ -63,20 +42,16 @@ export function ArabicEditor({ act, canEdit, dirty }) {
     }
   }, [dirty])
 
-  if (!rows) return <p>Loading texts...</p>
-  const row = rows.arabic
+  if (row === null) return <p>Loading texts...</p>
 
   async function onSubmit(e) {
     e.preventDefault()
     setBusy(true)
     await act(async () => {
       const texts = Object.fromEntries(Object.entries(draft).map(([k, v]) => [k, v.trim()]).filter(([k, v]) => v && v !== arabic(k, ar)))
-      const next = { key: 'arabic', value: { texts }, updated_at: new Date().toISOString() }
-      const data = await q(row
-        ? db.from('page_content').update(next).eq('key', 'arabic').eq('updated_at', row.updated_at).select()
-        : db.from('page_content').insert(next).select())
-      if (!data.length) throw new Error('Not saved: the Arabic texts were changed somewhere else. Copy your text, reload the page and try again.')
-      setRows((all) => ({ ...all, arabic: data[0] }))
+      const saved = await saveTexts(row, texts)
+      if (!saved) throw new Error('Not saved: the Arabic texts were changed somewhere else. Copy your text, reload the page and try again.')
+      setRow(saved)
       setDraft(texts)
       setChanged(false)
     }, 'Saved. It is live on the Arabic site now')
@@ -97,8 +72,10 @@ export function ArabicEditor({ act, canEdit, dirty }) {
           <Button type="submit" disabled={busy || !changed}>{busy ? 'Please wait...' : changed ? 'Save' : 'Saved'}</Button>
         </span>}
       </div>
-      <fieldset disabled={busy} aria-label="Arabic texts">
-        <p className="mgr__muted">The Arabic for every text on the site. A text without Arabic is shown in English. If you change an English text or add a trip, its new text appears under &quot;Not translated yet&quot;.</p>
+      <fieldset disabled={busy || translating > 0} aria-label="Arabic texts">
+        <p className="mgr__muted">The Arabic for every text on the site. New English texts are translated by themselves a few seconds after you save them. You can change any Arabic text here: yours always wins.</p>
+        {translating > 0 && <p className="mgr-dur__todo mgr-sold" role="status">Translating {translating === 1 ? '1 new text' : `${translating} new texts`}... this can take a minute.</p>}
+        {canEdit && !translating && !word && list[0]?.texts.length > 0 && <p><Button type="button" disabled={changed} onClick={() => translate(list[0].texts.length)}>Translate them now</Button></p>}
         <input className="mgr__search" type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a text in English or Arabic" aria-label="Find a text" />
         <div className="mgr-list">
           {shown.map((g) => (
