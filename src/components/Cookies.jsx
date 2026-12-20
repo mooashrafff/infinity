@@ -26,7 +26,7 @@ export function Cookies() {
   return (
     <section className="iv-cookies" aria-labelledby="iv-cookies-title">
       <h2 id="iv-cookies-title">{tr('Help us make the site better')}<span className="iv-dot">.</span></h2>
-      <p>{tr('With your OK, we use cookies to see which trips and pages people like. Google Analytics never gets your name or phone number from us.')} <Link to="/privacy">{tr('Privacy Policy')}</Link></p>
+      <p>{tr('With your OK, we use cookies to see which trips and pages people like and to measure our ads on Google, Facebook and Instagram. We never give them your name or phone number.')} <Link to="/privacy">{tr('Privacy Policy')}</Link></p>
       <div>
         <Button onClick={() => answer('yes')}>{tr('Accept')}</Button>
         <Button variant="outline" onClick={() => answer('no')}>{tr('No thanks')}</Button>

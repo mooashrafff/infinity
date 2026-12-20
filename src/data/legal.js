@@ -52,8 +52,8 @@ export const legal = {
       { h: 'Where it is stored', p: ['Reservation requests are stored with our database provider, Supabase. Our team also receives each request, including your contact details, by email (run by Google), as a Telegram message or as a notification on our phones, so we can reply quickly. Access is limited to the Infinity Vibes team. We may share the details strictly needed to run a trip, such as names and phone numbers, with hotels and transport suppliers.'] },
       { h: 'How long we keep it', p: ['We keep reservation details as long as needed to run the trip and meet our legal and accounting obligations, then delete or anonymise them.'] },
       { h: 'Cookies and analytics', p: [
-        'If you press Accept, we use Google Tag Manager and Google Analytics to see how many people visit, which pages they open and how many bookings start here. They set cookies, and Google receives details such as your device, your approximate location and the pages you visit.',
-        'We do not send your name, phone number, email or messages to Google Analytics.',
+        'If you press Accept, we use Google Tag Manager and Google Analytics to see how many people visit, which pages they open and how many bookings start here, and the Meta Pixel to measure our ads on Facebook and Instagram and show them to people who visited us. They set cookies, and Google and Meta receive details such as your device, your approximate location and the pages you visit.',
+        'We do not send your name, phone number, email or messages to Google or Meta.',
         'These tools are not loaded unless you accept. You can change your choice at any time with Cookie settings at the bottom of the page. Your browser remembers your choice.',
       ] },
       { h: 'Your rights', p: ['You can ask us what data we hold about you, to correct it, or to delete it. Contact us using the details below and we will respond within a reasonable time.'] },
