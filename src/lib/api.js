@@ -18,7 +18,13 @@ export async function rest(path, init = {}) {
   return body
 }
 
-export const photo = (v) => photoUrl(url, v)
+export const photo = photoUrl
+
+// if our own address can't give a photo (functions/photos), it still comes straight from the storage
+export const photoRescue = () => document.addEventListener('error', ({ target: img }) => {
+  const path = img.tagName === 'IMG' && img.getAttribute('src')?.match(/^\/photos\/(.+)/)?.[1]
+  if (path && url) img.src = `${url}/storage/v1/object/public/trips/${path}`
+}, true)
 
 // places left on the dates that have a limit. If it can't be read the dates simply show as available: booking checks again
 let left

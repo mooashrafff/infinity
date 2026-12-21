@@ -17,7 +17,8 @@ export function withHotels(t) {
 }
 
 // trips.cover_image / images hold a path in the "trips" Storage bucket ('dahab/cover.webp'), a full URL, or a site path ('/imgs/x.jpg')
-export const photoUrl = (database, v) => (/^(https?:)?\/|^data:/.test(v) ? v : `${database}/storage/v1/object/public/trips/${v.split('/').map(encodeURIComponent).join('/')}`)
+// uploaded photos come from our own address (photoFile.js), so Google Images can show them
+export const photoUrl = (v) => (/^(https?:)?\/|^data:/.test(v) ? v : `/photos/${v.split('/').map(encodeURIComponent).join('/')}`)
 
 const full = (url) => (url.startsWith('/') ? SITE + url : url)
 
@@ -39,7 +40,7 @@ export function availability(left, closed) {
 }
 
 // trip = a row from tripQuery, t = translate(text, values)
-export function tripHead({ trip: row, seats, t, database, lang }) {
+export function tripHead({ trip: row, seats, t, lang }) {
   const trip = withHotels(row)
   const locale = lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB'
   const name = t(trip.name)
@@ -55,7 +56,7 @@ export function tripHead({ trip: row, seats, t, database, lang }) {
     state === 'full' ? `${t('Sold out')}.` : departures.length && `${t('Next trip: {date}', { date: day(departures.find((d) => placesLeft(trip, d, seats) !== 0).departs_on) })}.`,
   ].filter(Boolean)
   const description = [t('Join the Infinity Vibes group trip from Cairo to {name}.', { name: lengths ? `${name} (${lengths})` : name }), ...facts, t('Locals and visitors from abroad are welcome.'), state !== 'full' && t('Book your place online.')].filter(Boolean).join(' ')
-  const pictures = [trip.cover_image, ...trip.images].filter(Boolean).map((v) => full(photoUrl(database, v)))
+  const pictures = [trip.cover_image, ...trip.images].filter(Boolean).map((v) => full(photoUrl(v)))
   return {
     path,
     title: t('{name} Trip from Cairo, Egypt | Infinity Vibes', { name }),

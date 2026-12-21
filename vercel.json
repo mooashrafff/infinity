@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/photos/:path*",
+      "destination": "https://cuqqpoyohgrzsdqrumqf.supabase.co/storage/v1/object/public/trips/:path*"
+    },
+    {
       "source": "/((?!assets/|imgs/).*)",
       "destination": "/404"
     }

@@ -31,11 +31,12 @@ import './index.css'
 import './styles/arabic.css'
 import App from './App.jsx'
 import { earlyLoader } from './components/earlyLoader'
-import { tripsPromise } from './lib/api'
+import { photoRescue, tripsPromise } from './lib/api'
 import { contentPromise } from './lib/content'
 import { load } from './lib/load'
 import { base, isAr, setBuiltIn } from './lib/lang'
 
+photoRescue()
 const appIsHere = earlyLoader()
 contentPromise()
 // the browser restores the old scroll offset on reload before trips have loaded, landing mid-page: Layout owns scrolling instead

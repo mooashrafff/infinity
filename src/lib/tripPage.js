@@ -29,7 +29,7 @@ export const tripPage = (lang) => async ({ request, env, params }) => {
     }
     const headers = new Headers(built.headers)
     for (const h of ['etag', 'content-length', 'last-modified']) headers.delete(h) // they describe the built file
-    return new Response(pageHtml(await built.text(), { lang, ...tripHead({ trip, seats: seatMap(seats), t, database, lang }) }), { status: 200, headers })
+    return new Response(pageHtml(await built.text(), { lang, ...tripHead({ trip, seats: seatMap(seats), t, lang }) }), { status: 200, headers })
   } catch (error) {
     console.error(error)
     return env.ASSETS.fetch(request) // the database is slow or down: the built page still works

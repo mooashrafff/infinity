@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { build, defineConfig } from 'vite'
+import { build, defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { SITE, arPath, pages } from './src/data/seo.js'
 import { ar } from './src/data/ar.js'
@@ -81,8 +81,12 @@ function seoFiles() {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  // on this computer: what functions/photos does on Cloudflare
+  const proxy = { '/photos': { target: loadEnv(mode, '.').VITE_SUPABASE_URL, changeOrigin: true, rewrite: (p) => p.replace('/photos', '/storage/v1/object/public/trips') } }
+  return {
+  server: { proxy }, preview: { proxy },
   // a dot before the hash: browsers kept a wrong answer under the old names (name-hash.js) for up to a year
   build: { rollupOptions: { output: { chunkFileNames: 'assets/[name].[hash].js' } } },
   plugins: [react(), seoFiles()],
-})
+}})

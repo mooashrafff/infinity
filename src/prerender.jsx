@@ -13,7 +13,7 @@ export async function start() {
   if (isAr) setBuiltIn(ar)
   await contentPromise()
   const [trips, seats] = await Promise.all([tripsPromise(), seatsPromise()])
-  return trips.map(({ row }) => tripHead({ trip: row, seats, t: tr, database: import.meta.env.VITE_SUPABASE_URL, lang: isAr ? 'ar' : 'en' }))
+  return trips.map(({ row }) => tripHead({ trip: row, seats, t: tr, lang: isAr ? 'ar' : 'en' }))
 }
 
 export async function page(path) {

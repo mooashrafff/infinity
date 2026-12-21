@@ -50,7 +50,7 @@ export default function TripPage() {
   const [open, setOpen] = useState(false) // the checkout panel
   const [booked, setBooked] = useState(null) // final once sent: the choices go away, so it can't be sent twice
   useEffect(() => {
-    if (trip) setSeo(tripHead({ trip: trip.row, seats, t: tr, database: import.meta.env.VITE_SUPABASE_URL, lang: isAr ? 'ar' : 'en' }))
+    if (trip) setSeo(tripHead({ trip: trip.row, seats, t: tr, lang: isAr ? 'ar' : 'en' }))
   }, [trip, seats])
   if (!trip) return <Navigate to="/trips" replace />
 
