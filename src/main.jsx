@@ -30,11 +30,13 @@ import './components/loader.css'
 import './index.css'
 import './styles/arabic.css'
 import App from './App.jsx'
+import { earlyLoader } from './components/earlyLoader'
 import { tripsPromise } from './lib/api'
 import { contentPromise } from './lib/content'
 import { load } from './lib/load'
 import { base, isAr, setBuiltIn } from './lib/lang'
 
+const appIsHere = earlyLoader()
 contentPromise()
 // the browser restores the old scroll offset on reload before trips have loaded, landing mid-page: Layout owns scrolling instead
 history.scrollRestoration = 'manual'
@@ -54,6 +56,7 @@ if (root.hasChildNodes()) {
   await Promise.all([contentPromise(), trips])
   document.documentElement.classList.add('iv-drawn')
 }
+appIsHere()
 createRoot(root).render(
   <StrictMode>
     <BrowserRouter basename={base}><App /></BrowserRouter>

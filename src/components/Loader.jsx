@@ -48,11 +48,11 @@ function World() {
 }
 
 // stay: keeps driving until the browser has opened the next page (language change). Without it it fades away by itself.
-export function Loader({ stay, onDone }) {
+export function Loader({ stay, onDone, text = tr('On our way...') }) {
   return (
     <div className={`iv-loader${stay ? ' iv-loader--stay' : ''}`} role="status" dir="ltr" onAnimationEnd={(e) => e.animationName === 'iv-loader-out' && onDone?.()}>
       <World />
-      <p>{tr('On our way...')}</p>
+      <p>{text}</p>
     </div>
   )
 }
