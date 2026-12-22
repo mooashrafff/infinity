@@ -172,30 +172,22 @@
   .iv-what__grid .iv-what__visual { display: none; }
   .iv-work { margin: 0 var(--space-4); padding: var(--space-12) var(--space-4); }
   .iv-work__head { margin-bottom: var(--space-8); }
-  /* a stack of cards (Deck.jsx): the front one is straight, the others stick out behind it */
+  /* a row to swipe through (Deck.jsx): the photo fills each card, the name sits on it, the next card peeks in */
   .iv-work { overflow: clip; }
-  .iv-work__grid { grid-template-columns: 1fr; padding: var(--space-2) var(--space-3) var(--space-6); }
-  .iv-work__grid > li { grid-area: 1 / 1; z-index: 3; min-width: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; animation: none; transform: translateX(var(--x, 0)) rotate(calc(var(--x, 0px) / 1px * .05deg)); transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
-  .iv-work__grid > li.is-held { transition: none; }
-  .iv-work__grid > li[data-back="1"] { z-index: 2; transform: rotate(5deg) translate(6px, 10px) scale(.97); }
-  .iv-work__grid > li[data-back="2"] { z-index: 1; transform: rotate(-5deg) translate(-6px, 12px) scale(.95); }
-  .iv-work__grid > li[data-back="3"] { z-index: 0; opacity: 0; transform: scale(.9); }
-  .iv-work__grid > li[data-out="1"] { transform: translateX(120%) rotate(16deg); transition: transform .26s ease-in; }
-  .iv-work__grid > li[data-out="-1"] { transform: translateX(-120%) rotate(-16deg); transition: transform .26s ease-in; }
-  .iv-work__card { gap: var(--space-3); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-6); border-radius: var(--radius-lg); background: var(--white); color: var(--black); }
-  .iv-work__card > :not(.iv-work__photos) { margin-inline: var(--space-2); }
-  .iv-work__card { transition: background-color .35s; }
-  [data-back="1"] .iv-work__card { background: var(--lime); }
-  [data-back="2"] .iv-work__card { background: var(--blue); }
-  [data-back="1"] .iv-work__card > *, [data-back="2"] .iv-work__card > * { opacity: 0; }
-  .iv-work__card > * { transition: opacity .25s; }
-  /* while the front card moves away, the next one is already there */
-  .iv-work__grid:has(.is-held, [data-out]) [data-back="1"] .iv-work__card { background: var(--white); }
-  .iv-work__grid:has(.is-held, [data-out]) [data-back="1"] .iv-work__card > * { opacity: 1; }
-  .iv-work__photos { height: auto; aspect-ratio: 1; margin-bottom: var(--space-1); border-radius: 22px; }
-  .iv-work__card > p { color: var(--ink-muted); font-size: 15px; line-height: 23px; }
-  .iv-work__facts li { padding: 4px 10px; border-color: var(--light-grey); background: var(--light-grey); font-size: 13px; }
-  .iv-work__open { color: var(--blue); }
+  .iv-work__grid { display: flex; gap: 12px; margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-4); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .iv-work__grid::-webkit-scrollbar { display: none; }
+  .iv-work__grid > li { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; animation: none; }
+  .iv-work__card { isolation: isolate; overflow: hidden; align-content: end; box-sizing: border-box; height: 420px; gap: 10px; padding: var(--space-6) 20px 20px; border-radius: var(--radius-lg); background: var(--blue); color: var(--white); }
+  .iv-work__photos { position: absolute; z-index: -1; inset: 0; height: auto; margin: 0; }
+  .iv-work__photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .9), rgb(0 0 0 / .5) 45%, rgb(0 0 0 / 0) 72%); }
+  .iv-work__photos img { position: absolute; }
+  .iv-work__type { z-index: 1; top: var(--space-4); inset-inline-start: var(--space-4); padding: 5px 12px; font-size: 13px; }
+  .iv-work__card h3 { font-size: 22px; line-height: 1.1; text-wrap: balance; }
+  .iv-work__card > p { -webkit-line-clamp: 2; color: rgb(255 255 255 / .85); font-size: 14px; line-height: 21px; }
+  .iv-work__facts li { padding: 4px 10px; border: 0; background: rgb(255 255 255 / .16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; }
+  .iv-work__open { font-size: 15px; }
+  .iv-work__nav { margin-top: var(--space-4); }
+  .iv-work__nav button { width: 42px; height: 42px; }
   .iv-community { padding: var(--space-12) 0 var(--space-8); }
   .iv-community__head { padding: 0 var(--space-4); }
   .iv-community__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-top: var(--space-8); padding: 0 var(--space-4); }

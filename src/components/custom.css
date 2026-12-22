@@ -23,3 +23,18 @@
   .iv-custom__form { padding: var(--space-6); }
   .iv-tech { grid-template-columns: 1fr; padding: var(--space-8) var(--space-6); }
 }
+/* phones: the ticketing block shorter and calmer */
+@media (max-width: 640px) {
+  .iv-tech { gap: var(--space-6); padding: var(--space-6) var(--space-4) var(--space-4); }
+  .iv-tech__head { gap: var(--space-3); padding: 0 var(--space-2); }
+  .iv-tech .iv-headline { font-size: 30px; }
+  .iv-tech__head p { font-size: 15px; line-height: 1.55; }
+  .iv-tech__head .iv-btn { width: 100%; justify-content: center; }
+  .iv-tech__tag { padding: 6px 12px; font-size: 11px; }
+  .iv-tech__cards { gap: var(--space-3); }
+  .iv-tech__cards li { gap: 2px var(--space-3); padding: var(--space-4); }
+  .iv-tech__icon { width: 40px; height: 40px; }
+  .iv-tech__icon svg { width: 20px; height: 20px; }
+  .iv-tech__cards h3 { font-size: 15px; }
+  .iv-tech__cards p { font-size: 13px; line-height: 20px; }
+}

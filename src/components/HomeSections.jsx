@@ -88,10 +88,9 @@ export function OurWork() {
   const events = useEvents().slice(0, 5)
   if (c.hidden) return null
 
-  // every event opens its own page. "Our work" in /admin can give the first event of /admin its own title and text
-  const first = events.find((e) => e.admin)
+  // every event opens its own page, with its own name and text from /admin -> Events
   const eventCards = events.map((e) => ({
-    type: 'Event', name: (e === first && c.feature) || tr(e.short), text: (e === first && c.text) || (e.card && tr(e.card)),
+    type: 'Event', name: tr(e.short), text: e.card && tr(e.card),
     cover: e.cover, facts: [e.place && tr(e.place), e.guests ? tr('{n} guests', { n: e.guests }) : e.tag && tr(e.tag)], to: e.path, project: true,
   }))
   const tripCards = trips.map((t) => {
