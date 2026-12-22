@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useEvents } from '../lib/content'
 import { isAr, tr } from '../lib/lang'
 
@@ -36,11 +36,17 @@ export function EventsSlider() {
   return (
     <div className="iv-evslider" role="region" aria-label={tr('Our events')}>
       <ul className="iv-evslider__track" ref={track}>
-        {events.map((ev) => (
+        {events.map((ev, i) => (
           <li key={ev.path}>
+            {/* the photo fills the card, the name sits on it in white */}
             <Link to={ev.path} className="iv-evslider__card" aria-label={`${tr(ev.name)}, ${tr('See the case study')}`}>
               {ev.cover && <img src={ev.cover} alt={tr('Infinity Vibes in Egypt: {name}', { name: tr(ev.name) })} />}
-              <span className="iv-evslider__label"><b>{tr(ev.short)}</b><small>{tr('See the case study')}</small></span>
+              <span className="iv-evslider__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span className="iv-evslider__label">
+                {(ev.place || ev.tag) && <span className="iv-evslider__tags">{[ev.place, ev.tag].filter(Boolean).map((x) => <i key={x}>{tr(x)}</i>)}</span>}
+                <b>{tr(ev.short)}</b>
+                <small>{tr('See the case study')}<span className="iv-evslider__go"><ArrowUpRight size={18} strokeWidth={2.25} aria-hidden="true" /></span></small>
+              </span>
             </Link>
           </li>
         ))}
