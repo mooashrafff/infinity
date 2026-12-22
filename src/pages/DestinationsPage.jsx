@@ -1,5 +1,6 @@
 import { Headline } from '../components/Headline'
 import { CustomTrip } from '../components/CustomTrip'
+import { Values } from '../components/Values'
 import { DestinationCard } from '../components/DestinationCard'
 import { use } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -32,6 +33,7 @@ export default function DestinationsPage() {
           <p className="body-l iv-dest__empty">{tr('No trips match your search.')}</p>
         )}
       </section>
+      <Values />
       <CustomTrip />
     </>
   )

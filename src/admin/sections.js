@@ -129,7 +129,7 @@ const about = [
       { name: 'photo', label: 'Photo', type: 'photo', hint: 'A portrait photo with the face near the top, about 800 x 1000. Without a photo the badge shows the initials.' },
     ],
   }] },
-  { key: 'values', label: 'What a trip feels like', hide: true, fields: [title, cards('Card')] },
+  { key: 'values', label: 'What a trip feels like', hide: true, page: '/trips', fields: [title, cards('Card')] },
   { key: 'numbers', label: 'Numbers', hide: true, fields: [{
     name: 'items', label: 'Numbers', one: 'Number', type: 'list',
     fields: [text('label', 'Label', must), { name: 'to', label: 'Number', type: 'number', required: true }, text('suffix', 'After the number', { hint: 'Example: +' })],
@@ -139,7 +139,7 @@ const about = [
     name: 'items', label: 'Questions', one: 'Question', type: 'list', hint: 'Trip pages show the "Trips" questions only.',
     fields: [text('q', 'Question', must), { name: 'topic', label: 'Topic', type: 'select', options: ['Trips', 'Events', 'Partners & sponsors'] }, area('a', 'Answer', must)],
   }] },
-  { key: 'cta', label: 'Next trips banner', hide: true, fields: [title, text('button', 'Button', must)] },
+  { key: 'cta', label: 'Last call', hide: true, fields: [title, text('button', 'Button', must)] },
 ]
 
 const marketing = [

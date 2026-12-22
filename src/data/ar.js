@@ -495,7 +495,15 @@ const texts = {
   'Drag to spin. Tap a photo to see it bigger.': 'اسحب لتدوير الصور، واضغط على أي صورة لتكبيرها.',
   'Open photo {n}': 'افتح الصورة {n}',
   'Moments from the road': 'لحظات من الطريق',
-  'Your next trip is already on the calendar': 'رحلتك القادمة في انتظارك',
+  'Ready to create your next vibe?': 'جاهز تصنع الـ Vibe الجاي؟',
+  'Talk to us': 'كلّمنا',
+  'Have questions?': 'عندك سؤال؟',
+  'Trips, events, payments and partnerships: the answers are all in one place.': 'الرحلات والفعاليات والدفع والشراكات: كل الإجابات في مكان واحد.',
+  'See the FAQ': 'شوف الأسئلة الشائعة',
+  'Plan a trip': 'خطّط لرحلة',
+  'Group and custom trips': 'رحلات جماعية ورحلات حسب طلبك',
+  'From idea to reality': 'من الفكرة للتنفيذ',
+  'Marketing and partnerships': 'تسويق وشراكات',
   'Browse all trips': 'تصفح كل الرحلات',
 
   /* marketing services and partners */

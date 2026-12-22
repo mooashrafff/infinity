@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { Lines } from '../components/Lines'
 import { photo } from '../lib/api'
@@ -8,9 +7,7 @@ import { Button } from '../components/Button'
 import ScrollExpand from '../components/ScrollExpand'
 import { Vision } from '../components/Vision'
 import { Team } from '../components/Team'
-import { Values } from '../components/Values'
 import { Numbers } from '../components/Numbers'
-import { Faq } from '../components/Faq'
 import { CtaBanner } from '../components/CtaBanner'
 import { tr } from '../lib/lang'
 
@@ -59,10 +56,14 @@ export default function AboutPage() {
       </ScrollExpand>}
       <Vision />
       <Team />
-      <Values />
       <Numbers />
-      <Faq />
-      <Suspense fallback={null}><CtaBanner /></Suspense>
+      {/* the questions themselves live on /faq; here only the way there */}
+      <section className="iv-aboutfaq">
+        <Headline as="h2" size="m">{tr('Have questions?')}</Headline>
+        <p className="body-l">{tr('Trips, events, payments and partnerships: the answers are all in one place.')}</p>
+        <Button variant="primary" href="/faq">{tr('See the FAQ')}</Button>
+      </section>
+      <CtaBanner />
     </>
   )
 }

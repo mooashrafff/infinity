@@ -36,3 +36,9 @@
 }
 /* (undo: to here) */
 @media (min-width: 901px) { .iv-abouthero__text { transform: translateY(-48px); } }
+
+/* About: a short way to the questions instead of the whole list */
+.iv-aboutfaq { display: grid; justify-items: center; gap: var(--space-4); margin: 0 auto; padding: var(--space-12) var(--space-6) var(--space-16); max-width: 720px; text-align: center; }
+.iv-aboutfaq p { margin: 0; color: var(--ink-muted); }
+.iv-aboutfaq .iv-btn, .iv-aboutfaq a { margin-top: var(--space-2); }
+@media (max-width: 800px) { .iv-aboutfaq { padding: var(--space-8) var(--space-4) var(--space-12); } }

@@ -224,7 +224,7 @@ export const defaults = {
       { topic: 'Partners & sponsors', q: 'How do I send a partnership request?', a: 'Fill in the short form on the Marketing Services page, under Partners. Your message goes straight to our email and we get back to you. Our website does not save your details.' },
     ],
   },
-  cta: { title: 'Your next trip is already on the calendar', button: 'Browse all trips' },
+  cta: { title: 'Ready to create your next vibe?', button: 'Talk to us' },
 
   contact_page: {
     kicker: 'Contact', title: 'us',
