@@ -204,22 +204,41 @@
 @media (prefers-reduced-motion: no-preference) { .iv-together svg { animation: iv-together-spin 24s linear infinite; } }
 @keyframes iv-together-spin { to { rotate: 360deg; } }
 
-/* phones: the route on a trip card, Cairo to the trip, with a bus driving along a dashed road */
+/* phones: the route on a trip card. Green road signs for Cairo and the trip, an asphalt road,
+   and the Our Journey bus driving from one sign to the other with its wheels turning */
 .iv-work__route { display: none; }
 @media (max-width: 640px) {
-  .iv-work__route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: calc(100% - 16px); margin-top: auto; padding: 14px 12px; border-radius: 16px; background: rgb(255 255 255 / .06); font: 700 12px/1.2 var(--font-sans); }
-  .iv-work__route span { display: flex; align-items: center; gap: 6px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .iv-work__route span::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
-  .iv-work__route span:last-child::before { background: var(--lime); box-shadow: 0 0 0 4px rgb(221 244 68 / .25); }
-  .iv-work__route i { position: relative; height: 2px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .45) 0 6px, transparent 6px 11px); }
-  .iv-work__route b { position: absolute; top: 50%; left: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lime); color: var(--black); translate: 0 -50%; }
-  [dir="rtl"] .iv-work__route b { left: auto; right: 0; }
-  [dir="rtl"] .iv-work__route b svg { scale: -1 1; }
+  .iv-work__route { position: relative; display: block; width: calc(100% - 16px); height: 118px; margin-top: auto; border-radius: 16px; overflow: hidden; --sky: #4949ea; --a: color-mix(in srgb, var(--sky) 84%, white); --b: color-mix(in srgb, var(--sky) 80%, black); --c: color-mix(in srgb, var(--sky) 55%, black); background: linear-gradient(var(--sky) 64%, #c9a66b 64%, #b8925a); }
+  /* the landscape of the place behind the road, like on Our Journey */
+  .iv-work__scene { position: absolute; left: 0; right: 0; bottom: 40px; height: 70px; pointer-events: none; }
+  .iv-work__scene .iv-sc { display: block; width: 100%; height: 100%; }
+  .iv-work__sign { position: absolute; top: 10px; left: 10px; z-index: 1; max-width: 42%; padding: 4px 8px; border: 2px solid var(--white); border-radius: 5px; background: #0b6b3a; color: var(--white); font: 700 11px/1.2 var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 2px 0 rgb(0 0 0 / .35); }
+  .iv-work__sign--to { left: auto; right: 10px; }
+  /* the posts */
+  .iv-work__route::before, .iv-work__route::after { content: ""; position: absolute; top: 30px; width: 3px; height: 34px; background: #9a9aa3; }
+  .iv-work__route::before { left: 24px; }
+  .iv-work__route::after { right: 24px; }
+  .iv-work__road { position: absolute; left: 0; right: 0; bottom: 12px; height: 22px; background: #3b3b42; box-shadow: inset 0 2px 0 #55555e, inset 0 -2px 0 #2b2b31; }
+  .iv-work__road::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; translate: 0 -50%; background: repeating-linear-gradient(90deg, var(--lime) 0 12px, transparent 12px 22px); }
+  /* .iv-work__bus spans the road minus one bus: moving it by its own width (100%) takes the bus exactly to the end, on any phone */
+  .iv-work__bus { position: absolute; z-index: 1; left: 4px; right: 108px; bottom: 9px; will-change: translate; }
+  .iv-minibus { display: block; width: 104px; height: auto; }
+  .iv-minibus__wheel { transform-box: fill-box; transform-origin: center; }
+  /* Arabic: the bus faces the other way, the logo stays readable */
+  [dir="rtl"] .iv-work__sign { left: auto; right: 10px; }
+  [dir="rtl"] .iv-work__sign--to { right: auto; left: 10px; }
+  [dir="rtl"] .iv-work__bus { left: 108px; right: 4px; }
+  [dir="rtl"] .iv-minibus { scale: -1 1; }
+  [dir="rtl"] .iv-minibus__logo { transform-box: fill-box; transform-origin: center; scale: -1 1; }
   .iv-work__route + .iv-work__open { margin-top: 4px; }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
-  .iv-work__route b { animation: iv-bus-drive 3.6s cubic-bezier(.45, 0, .55, 1) infinite; }
-  [dir="rtl"] .iv-work__route b { animation-name: iv-bus-drive-rtl; }
+  .iv-work__bus { animation: iv-bus-drive 6s ease-in-out infinite; }
+  [dir="rtl"] .iv-work__bus { animation-name: iv-bus-drive-rtl; }
+  .iv-minibus__wheel { animation: iv-wheel .5s linear infinite; }
 }
-@keyframes iv-bus-drive { 0%, 8% { left: 0; } 85%, 100% { left: calc(100% - 30px); } }
-@keyframes iv-bus-drive-rtl { 0%, 8% { right: 0; } 85%, 100% { right: calc(100% - 30px); } }
+/* moved with translate (smooth on phones), across the width of the road */
+/* it fades in at Cairo, drives, waits at the trip, fades out, and starts again (no jump back) */
+@keyframes iv-bus-drive { 0% { translate: 0 0; opacity: 0; } 6%, 12% { translate: 0 0; opacity: 1; } 80%, 90% { translate: 100% 0; opacity: 1; } 97% { translate: 100% 0; opacity: 0; } 100% { translate: 0 0; opacity: 0; } }
+@keyframes iv-bus-drive-rtl { 0% { translate: 0 0; opacity: 0; } 6%, 12% { translate: 0 0; opacity: 1; } 80%, 90% { translate: -100% 0; opacity: 1; } 97% { translate: -100% 0; opacity: 0; } 100% { translate: 0 0; opacity: 0; } }
+@keyframes iv-wheel { to { rotate: 360deg; } }

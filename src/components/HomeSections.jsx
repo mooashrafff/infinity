@@ -1,6 +1,8 @@
 import { use, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Bus } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { MiniBus } from './MiniBus'
+import { JourneyScene } from './JourneyScenes'
 import { Headline } from './Headline'
 import { BrandCollage } from './BrandCollage'
 import { Button } from './Button'
@@ -81,7 +83,7 @@ export function WhatWeDo() {
 
 const cover = (src) => src && photo(src)
 
-// Everything we did and do, events and trips in turn: the events and trips of /admin, then the past trips typed in "Our work"
+// Everything we did and do: the trips of /admin first, then the events, then the past trips typed in "Our work"
 export function OurWork() {
   const c = useContent('home_work')
   const trips = use(tripsPromise()).slice(0, 4)
@@ -103,7 +105,7 @@ export function OurWork() {
     }
   })
   const past = c.items.map((x) => ({ type: 'Trip', name: x.title, text: x.body, cover: cover(x.photos?.[0]), facts: [] }))
-  const cards = Array.from({ length: Math.max(eventCards.length, tripCards.length) }, (_, i) => [eventCards[i], tripCards[i]]).flat().filter(Boolean).concat(past)
+  const cards = [...tripCards, ...eventCards, ...past] // trips first, in their order on the Trips page, then the events
   if (!cards.length) return null
 
   return (
@@ -122,6 +124,10 @@ export function OurWork() {
     </section>
   )
 }
+
+// the Our Journey landscape for a trip, found from its address (luxor-aswan -> luxor). Others: Cairo
+const places = ['dahab', 'nuweiba', 'siwa', 'sokhna', 'alexandria', 'luxor', 'aswan', 'fayoum', 'white']
+const sceneOf = (to = '') => places.find((p) => to.toLowerCase().includes(p)) ?? 'cairo'
 
 // The whole card opens the project or trip on its own page. A past trip is only to look at.
 function WorkCard({ type, name, text, status, cover, facts, to, project }) {
@@ -143,10 +149,11 @@ function WorkCard({ type, name, text, status, cover, facts, to, project }) {
       {real.length > 0 && <ul className="iv-work__facts">{real.map((f) => <li key={f}>{f}</li>)}</ul>}
       {/* phones: a little bus drives from Cairo to the trip */}
       {to && !project && (
-        <div className="iv-work__route" aria-hidden="true">
-          <span>{tr('Cairo')}</span>
-          <i><b><Bus size={16} strokeWidth={2.25} /></b></i>
-          <span>{name}</span>
+        <div className="iv-work__route" aria-hidden="true" data-near="">
+          <span className="iv-work__scene"><JourneyScene name={sceneOf(to)} /></span>
+          <span className="iv-work__sign">{tr('Cairo')}</span>
+          <span className="iv-work__sign iv-work__sign--to">{name}</span>
+          <span className="iv-work__road"><span className="iv-work__bus"><MiniBus /></span></span>
         </div>
       )}
       {to && <Link className="iv-work__open" to={to} aria-label={`${tr(project ? 'See the project' : 'See the trip')}: ${name}`}>{action}</Link>}
