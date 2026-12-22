@@ -101,9 +101,9 @@
 .mgr-photos img, .mgr-photos__empty { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); object-fit: cover; background: var(--surface-subtle); }
 .mgr-photos__empty { display: grid; place-items: center; color: var(--ink-muted); font-size: 13px; }
 .mgr-photos figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
-.mgr__file, .mgr-photos__add { position: relative; color: var(--blue); cursor: pointer; }
-.mgr__file input, .mgr-photos__add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.mgr__file:focus-within, .mgr-photos__add:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.mgr__file, .mgr-photos__add, .mgr-photos__swap { position: relative; color: var(--blue); cursor: pointer; }
+.mgr__file input, .mgr-photos__add input, .mgr-photos__swap input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.mgr__file:focus-within, .mgr-photos__add:focus-within, .mgr-photos__swap:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
 .mgr__file { text-decoration: underline; }
 .mgr-photos__add { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 2px dashed color-mix(in srgb, var(--blue) 50%, transparent); border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-align: center; }
 .mgr__dangerzone { display: flex; justify-content: flex-end; }

@@ -278,6 +278,13 @@ function Photos({ field, list, onChange, upload }) {
     const paths = files.length ? await upload(files) : []
     if (paths.length) onChange(many ? [...list, ...paths] : paths)
   }
+  // a new photo in the same place: the order stays as it is
+  const swap = async (e, i) => {
+    const file = e.target.files[0]
+    e.target.value = ''
+    const [path] = file ? await upload([file]) : []
+    if (path) onChange(list.map((x, j) => (j === i ? path : x)))
+  }
   return (
     <div className="mgr__wide" role="group" aria-label={field.label}>
       <b>{field.label}</b>{field.hint && <small> {field.hint}</small>}
@@ -287,6 +294,7 @@ function Photos({ field, list, onChange, upload }) {
             <img src={photo(p)} alt="" />
             <figcaption>
               {many && (i === 0 ? 'First' : <button type="button" className="mgr__link" onClick={() => onChange([p, ...list.filter((_, j) => j !== i)])}>Make first</button>)}
+              <label className="mgr__link mgr-photos__swap">Replace<input type="file" accept={photoTypes} onChange={(e) => swap(e, i)} /></label>
               {(many || !field.required) && <button type="button" className="mgr__danger" onClick={() => onChange(list.filter((_, j) => j !== i))}>Remove</button>}
             </figcaption>
           </figure>
