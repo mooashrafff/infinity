@@ -14,6 +14,7 @@ export function CustomTrip({ destination }) {
   if (c.hidden) return null
   return (
     <section className="iv-custom" aria-label={c.title}>
+      <svg className="iv-custom__star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 32 68 46 100 50C68 54 54 68 50 100C46 68 32 54 0 50C32 46 46 32 50 0Z" /></svg>
       <div>
         <Headline as="h2" size="l">{c.title}<span className="iv-dot">.</span></Headline>
         <p className="body-l">{c.text}</p>

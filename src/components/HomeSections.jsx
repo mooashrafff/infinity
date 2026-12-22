@@ -1,6 +1,6 @@
 import { use, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Bus } from 'lucide-react'
 import { Headline } from './Headline'
 import { BrandCollage } from './BrandCollage'
 import { Button } from './Button'
@@ -141,6 +141,14 @@ function WorkCard({ type, name, text, status, cover, facts, to, project }) {
       </div>
       {text && <p>{text}</p>}
       {real.length > 0 && <ul className="iv-work__facts">{real.map((f) => <li key={f}>{f}</li>)}</ul>}
+      {/* phones: a little bus drives from Cairo to the trip */}
+      {to && !project && (
+        <div className="iv-work__route" aria-hidden="true">
+          <span>{tr('Cairo')}</span>
+          <i><b><Bus size={16} strokeWidth={2.25} /></b></i>
+          <span>{name}</span>
+        </div>
+      )}
       {to && <Link className="iv-work__open" to={to} aria-label={`${tr(project ? 'See the project' : 'See the trip')}: ${name}`}>{action}</Link>}
     </article>
   )

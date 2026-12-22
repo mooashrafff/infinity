@@ -38,3 +38,11 @@
   .iv-tech__cards h3 { font-size: 15px; }
   .iv-tech__cards p { font-size: 13px; line-height: 20px; }
 }
+
+/* the brand star in the corner, turning slowly like on the Events page */
+.iv-custom { position: relative; isolation: isolate; overflow: hidden; }
+.iv-custom > :not(.iv-custom__star) { position: relative; }
+.iv-custom__star { position: absolute; z-index: -1; top: -50px; inset-inline-end: 22%; width: 150px; height: 150px; fill: var(--blue); }
+@media (max-width: 800px) { .iv-custom__star { top: auto; bottom: -50px; inset-inline-end: -40px; width: 140px; height: 140px; } }
+@media (prefers-reduced-motion: no-preference) { .iv-custom__star { animation: iv-star-spin 24s linear infinite; } }
+@keyframes iv-star-spin { to { rotate: 360deg; } }

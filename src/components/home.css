@@ -177,14 +177,15 @@
   .iv-work__grid { display: flex; gap: 12px; margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-4); scrollbar-width: none; overscroll-behavior-x: contain; }
   .iv-work__grid::-webkit-scrollbar { display: none; }
   .iv-work__grid > li { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; animation: none; }
-  .iv-work__card { isolation: isolate; overflow: hidden; align-content: end; box-sizing: border-box; height: 420px; gap: 10px; padding: var(--space-6) 20px 20px; border-radius: var(--radius-lg); background: var(--blue); color: var(--white); }
-  .iv-work__photos { position: absolute; z-index: -1; inset: 0; height: auto; margin: 0; }
-  .iv-work__photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .9), rgb(0 0 0 / .5) 45%, rgb(0 0 0 / 0) 72%); }
-  .iv-work__photos img { position: absolute; }
-  .iv-work__type { z-index: 1; top: var(--space-4); inset-inline-start: var(--space-4); padding: 5px 12px; font-size: 13px; }
+  /* the whole photo on top (trip photos have their name written across them), the details below it */
+  .iv-work__card { display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; height: 100%; gap: 10px; padding: 10px 10px 18px; border-radius: var(--radius-lg); background: #1c1c1c; color: var(--white); }
+  .iv-work__card > :not(.iv-work__photos) { margin-inline: 8px; }
+  .iv-work__photos { aspect-ratio: 6 / 5; margin-bottom: 4px; border-radius: 20px; }
+  .iv-work__type { top: 10px; inset-inline-start: 10px; padding: 5px 12px; font-size: 13px; }
   .iv-work__card h3 { font-size: 22px; line-height: 1.1; text-wrap: balance; }
-  .iv-work__card > p { -webkit-line-clamp: 2; color: rgb(255 255 255 / .85); font-size: 14px; line-height: 21px; }
-  .iv-work__facts li { padding: 4px 10px; border: 0; background: rgb(255 255 255 / .16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12px; }
+  .iv-work__card > p { -webkit-line-clamp: 2; color: rgb(255 255 255 / .75); font-size: 14px; line-height: 21px; }
+  .iv-work__facts li { padding: 4px 10px; border: 0; background: rgb(255 255 255 / .1); font-size: 12px; }
+  .iv-work__open { margin-top: auto; }
   .iv-work__open { font-size: 15px; }
   .iv-work__nav { margin-top: var(--space-4); }
   .iv-work__nav button { width: 42px; height: 42px; }
@@ -198,3 +199,27 @@
   .iv-together { margin: 0 var(--space-4) var(--space-4); padding: var(--space-12) var(--space-6) 180px; }
   .iv-together svg { inset-inline-end: -40px; top: auto; bottom: -70px; width: 260px; translate: none; }
 }
+
+/* the star turns slowly, like on the Events page (rotate, so it keeps its place) */
+@media (prefers-reduced-motion: no-preference) { .iv-together svg { animation: iv-together-spin 24s linear infinite; } }
+@keyframes iv-together-spin { to { rotate: 360deg; } }
+
+/* phones: the route on a trip card, Cairo to the trip, with a bus driving along a dashed road */
+.iv-work__route { display: none; }
+@media (max-width: 640px) {
+  .iv-work__route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: calc(100% - 16px); margin-top: auto; padding: 14px 12px; border-radius: 16px; background: rgb(255 255 255 / .06); font: 700 12px/1.2 var(--font-sans); }
+  .iv-work__route span { display: flex; align-items: center; gap: 6px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .iv-work__route span::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
+  .iv-work__route span:last-child::before { background: var(--lime); box-shadow: 0 0 0 4px rgb(221 244 68 / .25); }
+  .iv-work__route i { position: relative; height: 2px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .45) 0 6px, transparent 6px 11px); }
+  .iv-work__route b { position: absolute; top: 50%; left: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lime); color: var(--black); translate: 0 -50%; }
+  [dir="rtl"] .iv-work__route b { left: auto; right: 0; }
+  [dir="rtl"] .iv-work__route b svg { scale: -1 1; }
+  .iv-work__route + .iv-work__open { margin-top: 4px; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .iv-work__route b { animation: iv-bus-drive 3.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+  [dir="rtl"] .iv-work__route b { animation-name: iv-bus-drive-rtl; }
+}
+@keyframes iv-bus-drive { 0%, 8% { left: 0; } 85%, 100% { left: calc(100% - 30px); } }
+@keyframes iv-bus-drive-rtl { 0%, 8% { right: 0; } 85%, 100% { right: calc(100% - 30px); } }
