@@ -1,6 +1,7 @@
 import { use, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Bus, Megaphone, Smile } from 'lucide-react'
+import { CountUp } from './Numbers'
 import { MiniBus } from './MiniBus'
 import { JourneyScene } from './JourneyScenes'
 import { Headline } from './Headline'
@@ -172,7 +173,7 @@ export function Community() {
   const shots = events.hidden ? [] : events.items.flatMap((e) => e.photos.map((p) => ({ src: photo(p), name: e.name }))).slice(0, 6)
   const own = gallery.photos.map((p) => ({ src: photo(p), name: gallery.title }))
   const ring = Array.from({ length: Math.max(shots.length, own.length) }, (_, i) => [own[i], shots[i]]).flat().filter(Boolean)
-  const stats = [...numbers.items.slice(0, 2).map((n) => [`${n.to}${n.suffix ?? ''}`, n.label]), [`${number}+`, tr('Student marketers')]]
+  const stats = [...numbers.items.slice(0, 2).map((n) => ({ to: Number(n.to), suffix: n.suffix ?? '', label: n.label })), { to: Number(number), suffix: '+', label: tr('Student marketers') }]
   return (
     <section className="iv-community" id="community">
       <div className="iv-community__head">
@@ -187,8 +188,23 @@ export function Community() {
           <p className="iv-barrel__hint">{tr('Drag to spin. Tap a photo to see it bigger.')}</p>
         </div>
       )}
-      {!numbers.hidden && <dl className="iv-community__stats">{stats.map(([n, label]) => <div key={label}><dt>{label}</dt><dd dir="ltr">{n}</dd></div>)}</dl>}
+      {!numbers.hidden && <dl className="iv-community__stats">{stats.map((s, i) => <Stat key={s.label} {...s} Icon={statIcons[i]} />)}</dl>}
     </section>
+  )
+}
+
+// a number of Our community: counts up when it comes into view, and again on every tap
+const statIcons = [Bus, Smile, Megaphone]
+function Stat({ to, suffix, label, Icon }) {
+  const [play, setPlay] = useState(0)
+  return (
+    <div className="iv-stat" onClick={() => setPlay((p) => p + 1)} onMouseEnter={() => setPlay((p) => p + 1)}>
+      <dt>{label}</dt>
+      <dd>
+        <span className="iv-stat__icon" key={`i${play}`} aria-hidden="true"><Icon size={22} strokeWidth={2.25} /></span>
+        <CountUp key={play} to={to} suffix={suffix} duration={play ? 900 : 1600} />
+      </dd>
+    </div>
   )
 }
 
