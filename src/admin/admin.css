@@ -245,3 +245,12 @@
 }
 .mgr-trips__main { min-width: 0; }
 .mgr-moved { margin: 0 0 var(--space-4); padding: var(--space-4); border-radius: var(--radius-md, 12px); background: var(--lime); color: var(--black); }
+
+/* the lock of the installed app: covers everything */
+.mgr-lock { box-sizing: border-box; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); border: 0; background: var(--blue); overflow: auto; }
+.mgr-lock::backdrop { background: var(--blue); }
+.mgr-lock .mgr-login { justify-items: center; text-align: center; }
+.mgr-lock .mgr-login > :is(label, .iv-btn) { box-sizing: border-box; width: 100%; }
+.mgr-lock .mgr-login > svg { color: var(--blue); }
+.mgr-lock .iv-btn { gap: 8px; }
+.mgr-lock .mgr__link { min-height: 40px; }

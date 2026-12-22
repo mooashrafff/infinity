@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, CalendarCheck, Globe, Languages, Map, MessageCircle, PartyPopper, Phone, Smartphone, Users } from 'lucide-react'
+import { Bell, CalendarCheck, Globe, Languages, Map, MessageCircle, PartyPopper, Phone, ScanFace, Smartphone, Users } from 'lucide-react'
 import { Button } from '../components/Button'
 import { Popup } from '../components/Popup'
 import { day, photo } from '../lib/api'
@@ -11,6 +11,8 @@ import { hasWords, tripTexts } from './sections'
 import { ar } from '../data/ar'
 import { arabic } from '../lib/lang'
 import { Invite, Team } from './Team'
+import { faceName, useFace, useLock } from './appLock'
+import { Lock } from './Lock'
 import { install, installed, turnOff, useAppFiles, usePush } from './app'
 import { db, photoTypes, q, removePhotos, uploadPhoto } from './db'
 import './admin.css'
@@ -62,6 +64,10 @@ export default function AdminPage() {
   const userId = session?.user.id
   const [push, turnOnPush] = usePush(isAdmin)
   const pushRef = useRef(push)
+  const [locked, setLocked] = useLock()
+  const [opened, setOpened] = useState(false) // unlocked once: from then on a lock only hides the page, so unsaved work stays
+  const open = useCallback(() => { setLocked(false); setOpened(true) }, [setLocked])
+  const [face, turnOnFace, turnOffFace] = useFace(session?.user)
   useEffect(() => { pushRef.current = push }, [push])
   const [steps, setSteps] = useState(false) // how to add the app by hand
   useAppFiles()
@@ -117,20 +123,25 @@ export default function AdminPage() {
 
   if (invite) return <Invite token={invite} onDone={() => { history.replaceState(null, '', '/admin'); setInvite(null) }} />
   if (session === undefined) return <p className="mgr-center">Loading...</p>
-  if (!session) return <Login />
+  if (!session) return <Login onStart={open} onFail={() => { setLocked(installed); setOpened(false) }} />
+  const signOut = async () => { await turnOff().catch(() => {}); setLocked(installed); setOpened(false); db.auth.signOut() }
+  const lock = locked && <Lock user={session.user} onOpen={open} onSignOut={signOut} />
+  if (locked && !opened) return lock
   if (role === null) return <p className="mgr-center">Checking access...</p>
   if (!isAdmin) {
     return (
       <div className="mgr-center">
         <p>{role === 'error' ? 'Your access could not be checked. Check your internet and try again.' : `${session.user.email} is not an admin.`}</p>
         {role === 'error' && <Button onClick={() => location.reload()}>Try again</Button>}
-        <Button variant="outline" onClick={() => db.auth.signOut()}>Sign out</Button>
+        <Button variant="outline" onClick={signOut}>Sign out</Button>
       </div>
     )
   }
 
   return (
-    <div className="mgr">
+    <>
+    {lock}
+    <div className="mgr" style={locked ? { display: 'none' } : undefined}>
       <header className="mgr__top">
         {installed ? <b className="mgr__brand">Infinity Vibes <span>admin</span></b> : <Link to="/" className="mgr__brand">Infinity Vibes <span>admin</span></Link>}
         <nav className="mgr__tabs" aria-label="Admin sections">
@@ -140,9 +151,11 @@ export default function AdminPage() {
         </nav>
         {push === 'off' && <button type="button" className="mgr__cta" onClick={() => act(turnOnPush, 'Notifications are on')}><Bell size={16} aria-hidden="true" />Turn on notifications</button>}
         {!installed && <button type="button" className="mgr__cta mgr__phone" onClick={async () => { if (!await install()) setSteps(true) }}><Smartphone size={16} aria-hidden="true" />Make it an app</button>}
+        {face === 'off' && <button type="button" className="mgr__cta" onClick={() => act(turnOnFace, `Next time you can open the app with ${faceName}`)}><ScanFace size={16} aria-hidden="true" />Turn on {faceName}</button>}
+        {face === 'on' && <button type="button" className="mgr__link" onClick={() => { if (confirm(`Turn off ${faceName}? The app will ask for your password.`)) turnOffFace() }}>Turn off {faceName}</button>}
         <span className="mgr__who">{session.user.email}</span>
         {!canEdit && <span className="mgr-team__tag">View only</span>}
-        <button type="button" className="mgr__link" onClick={async () => { await turnOff().catch(() => {}); db.auth.signOut() }}>Sign out</button>
+        <button type="button" className="mgr__link" onClick={signOut}>Sign out</button>
       </header>
       {steps && <AppSteps onClose={() => setSteps(false)} />}
       {flash && <p className={`mgr__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
@@ -155,6 +168,7 @@ export default function AdminPage() {
         {tab === 'team' && role === 'owner' && <Team act={act} />}
       </main>
     </div>
+    </>
   )
 }
 
@@ -169,7 +183,7 @@ function AppSteps({ onClose }) {
           <ol>
             <li>Tap the <b>Share</b> button of your browser (the square with the arrow up). If you don&apos;t see it, tap the three dots first.</li>
             <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
-            <li>Open <b>Infinity Admin</b> from your home screen and sign in once.</li>
+            <li>Open <b>Infinity Admin</b> from your home screen, sign in, and tap <b>Turn on Face ID</b> at the top.</li>
             <li>Tap <b>Turn on notifications</b> at the top and choose <b>Allow</b>.</li>
           </ol>
         ) : (
@@ -184,15 +198,17 @@ function AppSteps({ onClose }) {
   )
 }
 
-function Login() {
+function Login({ onStart, onFail }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   async function onSubmit(e) {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     setBusy(true)
+    onStart() // before the session arrives, so the app doesn't ask twice
     const { error } = await db.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') })
     setBusy(false)
+    if (error) onFail()
     setError(error ? error.message : '')
   }
   return (
