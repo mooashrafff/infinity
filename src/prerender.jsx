@@ -6,14 +6,18 @@ import App from './App.jsx'
 import { ar } from './data/ar'
 import { seatsPromise, tripsPromise } from './lib/api'
 import { contentPromise } from './lib/content'
+import { allEvents, eventHead } from './lib/events'
+import { pages } from './data/seo'
 import { tripHead } from './lib/head'
 import { base, isAr, setBuiltIn, tr } from './lib/lang'
 
 export async function start() {
   if (isAr) setBuiltIn(ar)
-  await contentPromise()
+  const content = await contentPromise()
   const [trips, seats] = await Promise.all([tripsPromise(), seatsPromise()])
-  return trips.map(({ row }) => tripHead({ trip: row, seats, t: tr, lang: isAr ? 'ar' : 'en' }))
+  // the pages of the trips and of the events of /admin (the written case studies are in seo.js)
+  const events = allEvents(content).filter((e) => !pages[e.path]).map((e) => eventHead(e, tr))
+  return [...trips.map(({ row }) => tripHead({ trip: row, seats, t: tr, lang: isAr ? 'ar' : 'en' })), ...events]
 }
 
 export async function page(path) {

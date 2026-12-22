@@ -13,6 +13,7 @@ import LegalPage from './pages/LegalPage'
 import JourneyPage from './pages/JourneyPage'
 import ContactPage from './pages/ContactPage'
 import FaqPage from './pages/FaqPage'
+import CaseStudyPage from './pages/CaseStudyPage'
 import { Headline } from './components/Headline'
 import { Cookies } from './components/Cookies'
 import { PageLoader } from './components/Loader'
@@ -66,7 +67,7 @@ function Layout() {
   useEffect(() => {
     const path = pathname.replace(/(.)\/$/, '$1')
     if (pages[path]) setSeo({ ...pages[path], path })
-    else if (!path.startsWith('/trips/')) setSeo({ title: 'Page not found | Infinity Vibes', path: null }) // trip pages set their own
+    else if (!/^\/(trips|events)\//.test(path)) setSeo({ title: 'Page not found | Infinity Vibes', path: null }) // trip and event pages set their own
   }, [pathname])
   useEffect(() => {
     if (!hash) {
@@ -108,6 +109,7 @@ export default function App() {
         <Route path="trips/:slug" element={<TripPage />} />
         <Route path="destinations/:slug?" element={<OldTrip />} />
         <Route path="events" element={<EventsPage />} />
+        <Route path="events/:slug" element={<CaseStudyPage notFound={<NotFound />} />} />
         <Route path="marketing" element={<MarketingPage />} />
         <Route path="partners" element={<PartnersPage />} />
         <Route path="about" element={<AboutPage />} />

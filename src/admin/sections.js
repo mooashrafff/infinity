@@ -50,14 +50,19 @@ const home = [
 
 const events = [
   { key: 'events', label: 'Events & photos', hide: true, fields: [{
-    name: 'items', label: 'Events', one: 'Event', type: 'list', hint: 'Only the name is required. Empty details are not shown.',
+    name: 'items', label: 'Events', one: 'Event', type: 'list',
+    hint: 'Every event gets its own page at /events/<event name>. Only the name is required: empty parts are left out. Changing the name changes the address.',
     fields: [
-      text('name', 'Event name', must), text('client', 'Client'), text('date', 'Date', { hint: 'Example: March 2026' }),
-      text('place', 'Place'), text('guests', 'Guests', { hint: 'Example: 300+' }),
-      { name: 'cover', label: 'Cover photo', type: 'photo', hint: 'The only photo people see on the card, at home and on the Events page. Best 1600 x 1200. Empty = the first photo below.' },
-      { name: 'photos', label: 'Photos inside', type: 'photos', hint: 'They show when someone opens the event.' },
-      area('about', 'About the event', { rows: 4 }),
-      { name: 'did', label: 'What we did', type: 'lines', hint: 'One per line, for example: Ushers' },
+      text('name', 'Event name', must), text('line', 'Headline', { hint: 'One short line under the name, for example: Managing the People Behind the Experience.' }),
+      text('client', 'Client'), text('date', 'Date', { hint: 'Example: March 2026' }),
+      text('place', 'Place'), text('guests', 'Guests', { hint: 'Example: 300+. Real numbers only.' }), text('category', 'Category', { hint: 'Example: Event Operations & Guest Management' }),
+      { name: 'cover', label: 'Cover photo', type: 'photo', hint: 'Top of the event page and the card, at home and on the Events page. Best 1600 x 1200. Empty = the first photo below.' },
+      { name: 'photos', label: 'Gallery photos', type: 'photos', hint: 'Real photos of the event only. The first one shows biggest.' },
+      area('about', 'About the event', { rows: 4, hint: 'An empty line starts a new paragraph.' }),
+      { name: 'did', label: 'What we did', type: 'lines', hint: 'One per line, each one becomes a card. Only what our team really did.' },
+      { name: 'team', label: 'Team photo', type: 'photo', hint: 'Our team at the event. Empty = no team part.' },
+      area('team_text', 'About the team', { rows: 2 }),
+      text('closing', 'Closing line', { hint: 'Big line at the end of the page. Empty: Have an event in mind?' }),
     ],
   }] },
   { key: 'event_tech', label: 'Ticketing & attendance', hide: true, fields: [

@@ -7,12 +7,10 @@ import { Button } from './Button'
 import { Lines } from './Lines'
 import { servicePages } from '../data/links'
 import { ClientStrip } from './ClientStrip'
-import { EventDialog } from './EventsSlider'
 import { Ring } from './Barrel'
 import { Deck } from './Deck'
 import { dates, egp, photo, statusText, tripsPromise } from '../lib/api'
-import { useContent, waLink } from '../lib/content'
-import { sampleEvents } from '../data/samples'
+import { useContent, useEvents, waLink } from '../lib/content'
 import { path, tr } from '../lib/lang'
 
 // The home page after the hero: who we are, what we do, our work, community, partners, and the closing call.
@@ -86,15 +84,15 @@ const cover = (src) => src && photo(src)
 // Everything we did and do, events and trips in turn: the events and trips of /admin, then the past trips typed in "Our work"
 export function OurWork() {
   const c = useContent('home_work')
-  const saved = useContent('events')
   const trips = use(tripsPromise()).slice(0, 4)
-  const [event, setEvent] = useState(null)
-  const events = saved.hidden ? [] : (saved.items.length ? saved.items : sampleEvents).slice(0, 4)
+  const events = useEvents().slice(0, 5)
   if (c.hidden) return null
 
-  const eventCards = events.map((e, i) => ({
-    type: 'Event', name: (i === 0 && c.feature) || e.name, text: (i === 0 && c.text) || e.about,
-    cover: cover(e.cover || e.photos[0]), facts: [e.place, e.guests && tr('{n} guests', { n: e.guests })], open: () => setEvent(e),
+  // every event opens its own page. "Our work" in /admin can give the first event of /admin its own title and text
+  const first = events.find((e) => e.admin)
+  const eventCards = events.map((e) => ({
+    type: 'Event', name: (e === first && c.feature) || tr(e.short), text: (e === first && c.text) || (e.card && tr(e.card)),
+    cover: e.cover, facts: [e.place && tr(e.place), e.guests ? tr('{n} guests', { n: e.guests }) : e.tag && tr(e.tag)], to: e.path, project: true,
   }))
   const tripCards = trips.map((t) => {
     const days = [...new Set(t.options.flatMap((o) => o.departures.map((d) => d.departs_on)))].sort()
@@ -122,20 +120,19 @@ export function OurWork() {
         </div>
       </div>
       <Deck cards={cards.map((x, i) => <WorkCard key={i} {...x} />)} />
-      {event && <EventDialog event={event} onClose={() => setEvent(null)} />}
     </section>
   )
 }
 
-// The whole card opens the project: an event in a pop-up, a trip on its own page. A past trip is only to look at.
-function WorkCard({ type, name, text, status, cover, facts, open, to }) {
+// The whole card opens the project or trip on its own page. A past trip is only to look at.
+function WorkCard({ type, name, text, status, cover, facts, to, project }) {
   const real = facts.filter(Boolean)
-  const action = <>{tr(open ? 'See the project' : 'See the trip')}<ArrowUpRight size={20} strokeWidth={2.25} aria-hidden="true" /></>
+  const action = <>{tr(project ? 'See the project' : 'See the trip')}<ArrowUpRight size={20} strokeWidth={2.25} aria-hidden="true" /></>
   return (
     <article className="iv-work__card" data-name={name}>
       {cover && (
         <div className="iv-work__photos">
-          <img src={cover} alt={to ? tr('Infinity Vibes trip to {name}', { name }) : tr('Infinity Vibes in Egypt: {name}', { name })} loading="lazy" />
+          <img src={cover} alt={to && !project ? tr('Infinity Vibes trip to {name}', { name }) : tr('Infinity Vibes in Egypt: {name}', { name })} loading="lazy" />
           <span className={`iv-work__type iv-work__type--${type.toLowerCase()}`}>{tr(type)}</span>
         </div>
       )}
@@ -145,8 +142,7 @@ function WorkCard({ type, name, text, status, cover, facts, open, to }) {
       </div>
       {text && <p>{text}</p>}
       {real.length > 0 && <ul className="iv-work__facts">{real.map((f) => <li key={f}>{f}</li>)}</ul>}
-      {open && <button type="button" className="iv-work__open" aria-haspopup="dialog" aria-label={`${tr('See the project')}: ${name}`} onClick={open}>{action}</button>}
-      {to && <Link className="iv-work__open" to={to} aria-label={`${tr('See the trip')}: ${name}`}>{action}</Link>}
+      {to && <Link className="iv-work__open" to={to} aria-label={`${tr(project ? 'See the project' : 'See the trip')}: ${name}`}>{action}</Link>}
     </article>
   )
 }

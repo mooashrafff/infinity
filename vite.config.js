@@ -42,12 +42,12 @@ function seoFiles() {
         return !src || !alt || /^data:|^\/assets\/|\/instapay|\/clients?\//.test(src) || / logo$|^شعار /.test(alt) ? [] : [src.startsWith('/') ? SITE + src : src]
       }))]
 
-      let trips = [], tripHeads = []
+      let trips = [], tripHeads = [], eventHeads = []
       for (const lang of ['en', 'ar']) {
         globalThis.location = { pathname: lang === 'ar' ? '/ar' : '/' } // src/lib/lang.js reads the language from it
         const site = await import(`${pathToFileURL(join(temp, 'prerender.mjs'))}?${lang}`)
         const heads = await site.start().catch((e) => { console.warn(`prerender: trips could not be loaded (${e.message})`); return [] })
-        if (lang === 'en') { tripHeads = heads; trips = heads.map((h) => h.path) }
+        if (lang === 'en') { tripHeads = heads.filter((h) => h.path.startsWith('/trips/')); eventHeads = heads.filter((h) => !h.path.startsWith('/trips/')); trips = heads.map((h) => h.path) }
         const fixed = Object.entries(pages).map(([path, p]) => ({ path, title: lang === 'ar' ? ar[p.title] : p.title, description: lang === 'ar' ? ar[p.description] : p.description }))
         for (const head of [...fixed, ...heads]) {
           // a page that can't be drawn is still published, the app fills it in like before
@@ -64,13 +64,14 @@ function seoFiles() {
       writeFileSync(join(out, 'llms.txt'), [
         '# Infinity Vibes', '', `> ${pages['/'].description}`, '',
         ...(tripHeads.length ? ['## Trips, all from Cairo', ...tripHeads.map((h) => line(h.path, h)), ''] : []),
+        ...(eventHeads.length ? ['## More events we ran', ...eventHeads.map((h) => line(h.path, h)), ''] : []),
         '## More', ...Object.entries(pages).filter(([p]) => !['/', '/terms', '/privacy'].includes(p)).map(([p, h]) => line(p, h)), '',
         `Every page is also in Arabic, for example ${SITE}/ar/trips`, 'Email: info@infinityvibes.net', 'Instagram: https://www.instagram.com/infinityvibes.eg/', '',
       ].join('\n'))
 
       pictures['/'].unshift(`${SITE}/imgs/logo.jpeg`)
 
-      // published trips at build time; new ones are still found through the links on the site
+      // published trips and events at build time; new ones are still found through the links on the site
       const urls = [...Object.keys(pages), ...trips].flatMap((p) => {
         const links = versions(p).map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`).join('')
         return [p, arPath(p)].map((x) => `  <url><loc>${SITE}${x}</loc>${links}${(pictures[x] ?? []).map((src) => `<image:image><image:loc>${src}</image:loc></image:image>`).join('')}</url>`)
