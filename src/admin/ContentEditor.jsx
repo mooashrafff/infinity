@@ -12,7 +12,7 @@ const blank = (fields) => Object.fromEntries(fields.map((f) => [f.name, isArray(
 function clean(fields, value) {
   const out = { ...value }
   for (const f of fields) {
-    const v = value[f.name]
+    const v = value[f.name] ?? (isArray(f) ? [] : undefined) // older items don't have the fields added later
     if (f.type === 'lines') out[f.name] = v.map((s) => s.trim()).filter(Boolean)
     else if (f.type === 'list') out[f.name] = v.map((x) => clean(f.fields, x))
     else if (f.type === 'number') out[f.name] = Number(v)
