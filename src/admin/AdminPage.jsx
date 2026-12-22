@@ -12,7 +12,7 @@ import { ar } from '../data/ar'
 import { arabic } from '../lib/lang'
 import { Invite, Team } from './Team'
 import { faceName, useFace, useLock } from './appLock'
-import { Lock } from './Lock'
+import { Enter, FaceOffer, Opening } from './Enter'
 import { install, installed, turnOff, useAppFiles, usePush } from './app'
 import { db, photoTypes, q, removePhotos, uploadPhoto } from './db'
 import './admin.css'
@@ -67,7 +67,7 @@ export default function AdminPage() {
   const [locked, setLocked] = useLock()
   const [opened, setOpened] = useState(false) // unlocked once: from then on a lock only hides the page, so unsaved work stays
   const open = useCallback(() => { setLocked(false); setOpened(true) }, [setLocked])
-  const [face, turnOnFace, turnOffFace] = useFace(session?.user)
+  const [face, turnOnFace, turnOffFace, offerFace, skipFace] = useFace(session?.user)
   useEffect(() => { pushRef.current = push }, [push])
   const [steps, setSteps] = useState(false) // how to add the app by hand
   useAppFiles()
@@ -122,12 +122,12 @@ export default function AdminPage() {
   }, [])
 
   if (invite) return <Invite token={invite} onDone={() => { history.replaceState(null, '', '/admin'); setInvite(null) }} />
-  if (session === undefined) return <p className="mgr-center">Loading...</p>
-  if (!session) return <Login onStart={open} onFail={() => { setLocked(installed); setOpened(false) }} />
+  if (session === undefined) return <Opening>Loading...</Opening>
+  if (!session) return <Enter key="in" onStart={open} onOpen={open} onFail={() => { setLocked(installed); setOpened(false) }} />
   const signOut = async () => { await turnOff().catch(() => {}); setLocked(installed); setOpened(false); db.auth.signOut() }
-  const lock = locked && <Lock user={session.user} onOpen={open} onSignOut={signOut} />
+  const lock = locked && <Enter key="lock" user={session.user} onOpen={open} onSignOut={signOut} />
   if (locked && !opened) return lock
-  if (role === null) return <p className="mgr-center">Checking access...</p>
+  if (role === null) return <>{lock}<Opening>Checking access...</Opening></>
   if (!isAdmin) {
     return (
       <div className="mgr-center">
@@ -137,6 +137,8 @@ export default function AdminPage() {
       </div>
     )
   }
+
+  if (offerFace && !locked) return <FaceOffer turnOn={turnOnFace} onSkip={skipFace} />
 
   return (
     <>
@@ -153,9 +155,10 @@ export default function AdminPage() {
         {!installed && <button type="button" className="mgr__cta mgr__phone" onClick={async () => { if (!await install()) setSteps(true) }}><Smartphone size={16} aria-hidden="true" />Make it an app</button>}
         {face === 'off' && <button type="button" className="mgr__cta" onClick={() => act(turnOnFace, `Next time you can open the app with ${faceName}`)}><ScanFace size={16} aria-hidden="true" />Turn on {faceName}</button>}
         {face === 'on' && <button type="button" className="mgr__link" onClick={() => { if (confirm(`Turn off ${faceName}? The app will ask for your password.`)) turnOffFace() }}>Turn off {faceName}</button>}
+        {installed && <button type="button" className="mgr__link" onClick={() => setLocked(true)}>Lock</button>}
         <span className="mgr__who">{session.user.email}</span>
         {!canEdit && <span className="mgr-team__tag">View only</span>}
-        <button type="button" className="mgr__link" onClick={signOut}>Sign out</button>
+        <button type="button" className="mgr__link" onClick={() => { if (!installed || confirm(`Sign out of this phone? You will need your email and password next time, and notifications stop. To only lock the app, choose Cancel and tap Lock.`)) signOut() }}>Sign out</button>
       </header>
       {steps && <AppSteps onClose={() => setSteps(false)} />}
       {flash && <p className={`mgr__flash${flash.error ? ' is-error' : ''}`} role={flash.error ? 'alert' : 'status'}>{flash.text}</p>}
@@ -195,30 +198,6 @@ function AppSteps({ onClose }) {
         )}
       </div>
     </Popup>
-  )
-}
-
-function Login({ onStart, onFail }) {
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-  async function onSubmit(e) {
-    e.preventDefault()
-    const f = new FormData(e.currentTarget)
-    setBusy(true)
-    onStart() // before the session arrives, so the app doesn't ask twice
-    const { error } = await db.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') })
-    setBusy(false)
-    if (error) onFail()
-    setError(error ? error.message : '')
-  }
-  return (
-    <form className="mgr-login" onSubmit={onSubmit}>
-      <h1>Admin sign in</h1>
-      <label>Email<input name="email" type="email" required autoComplete="username" /></label>
-      <label>Password<input name="password" type="password" required autoComplete="current-password" /></label>
-      {error && <p className="mgr__error" role="alert">{error}</p>}
-      <Button type="submit" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</Button>
-    </form>
   )
 }
 

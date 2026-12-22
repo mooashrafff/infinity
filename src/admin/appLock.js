@@ -30,12 +30,14 @@ const random = () => crypto.getRandomValues(new Uint8Array(32))
 const toText = (buffer) => btoa(String.fromCharCode(...new Uint8Array(buffer)))
 const toBytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0))
 
-// -> [state, turn on, turn off]. state: off | on | none (not the app, or the phone can't)
+// -> [state, turn on, turn off, offer it now?, not now]. state: off | on | none (not the app, or the phone can't)
 export function useFace(user) {
   const [state, setState] = useState('none')
+  const [skipped, setSkipped] = useState(false)
   const id = user?.id
   useEffect(() => {
     setState('none')
+    try { setSkipped(Boolean(localStorage.getItem(`${key(id)}:skip`))) } catch { setSkipped(true) }
     if (!id || !installed) return
     let gone = false
     window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.().then((can) => { if (can && !gone) setState(savedFace(id) ? 'on' : 'off') }).catch(() => {})
@@ -56,8 +58,9 @@ export function useFace(user) {
     }
     setState('on')
   }
-  const turnOff = () => { localStorage.removeItem(key(id)); setState('off') }
-  return [state, turnOn, turnOff]
+  const skip = () => { try { localStorage.setItem(`${key(id)}:skip`, '1') } catch { /* asked again next time */ } setSkipped(true) }
+  const turnOff = () => { skip(); localStorage.removeItem(key(id)); setState('off') }
+  return [state, turnOn, turnOff, state === 'off' && !skipped, skip]
 }
 
 export async function checkFace(userId, signal) {
