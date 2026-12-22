@@ -10,13 +10,14 @@ export default function Home() {
       <Hero />
       <WhoWeAre />
       <WhatWeDo />
+      {/* what we did, then who trusted us, then the people, then what they say */}
       <Suspense fallback={null}>
         <OurWork />
+        <HomePartners />
         <OfferBar />
         <Community />
       </Suspense>
       <Testimonials />
-      <HomePartners />
       <Together />
     </>
   )

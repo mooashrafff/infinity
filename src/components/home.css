@@ -123,7 +123,7 @@
 @media (prefers-reduced-motion: reduce) { .iv-stat__icon { animation: none; } .iv-stat { transition: none; } }
 
 /* our partners: the strip of the events page, in light */
-.iv-homeclients { padding: 0 var(--space-6) var(--space-6); }
+.iv-homeclients { padding: var(--space-6) var(--space-6); }
 .iv-homeclients .iv-clients { max-width: none; background: var(--light-grey); color: var(--black); }
 .iv-homeclients .iv-clients h2 { font: 800 24px/1.15 var(--font-display); letter-spacing: 0; text-transform: none; }
 .iv-homeclients .iv-clients__name { font-size: 15px; letter-spacing: 0; text-transform: none; }
@@ -208,9 +208,14 @@
   .iv-stat__icon svg { width: 18px; height: 18px; }
   .iv-community__stats dt { font-size: 12px; line-height: 16px; }
   .iv-community__stats dd { gap: var(--space-2); font-size: 28px; }
-  .iv-homeclients { padding: 0 var(--space-4) var(--space-4); }
-  .iv-together { margin: 0 var(--space-4) var(--space-4); padding: var(--space-12) var(--space-6) 180px; }
-  .iv-together svg { inset-inline-end: -40px; top: auto; bottom: -70px; width: 260px; translate: none; }
+  .iv-homeclients { padding: var(--space-4) var(--space-4); }
+  /* phones: no empty space for the star, it turns in the top corner; buttons full width */
+  .iv-together { gap: var(--space-4); margin: 0 var(--space-4) var(--space-4); padding: var(--space-8) var(--space-6); }
+  .iv-together svg { inset-inline-end: -34px; top: -34px; width: 130px; translate: none; }
+  .iv-together .iv-headline { font-size: 34px; padding-inline-end: 64px; }
+  .iv-together p.body-l { font-size: 16px; line-height: 25px; }
+  .iv-together > div { display: grid; width: 100%; gap: var(--space-2); }
+  .iv-together > div > * { justify-content: center; text-align: center; }
 }
 
 /* the star turns slowly, like on the Events page (rotate, so it keeps its place) */

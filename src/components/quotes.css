@@ -1,12 +1,49 @@
-.iv-quotes { display: grid; gap: var(--space-8); padding: var(--space-12) var(--space-6) var(--space-16); }
+.iv-quotes { display: grid; gap: var(--space-8); padding: var(--space-12) 0 var(--space-16); overflow: hidden; }
+.iv-quotes > .iv-headline { padding: 0 var(--space-6); }
 .iv-quotes .iv-dot { color: var(--blue); }
-.iv-quotes__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); }
-.iv-quotes__card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); margin: 0; min-height: 260px; padding: var(--space-8); border-radius: var(--radius-lg); }
-.iv-quotes__card blockquote { margin: 0; }
-.iv-quotes__card figcaption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font: 600 15px var(--font-sans); }
-.iv-quotes__card--blue { background: var(--blue); color: var(--white); }
-.iv-quotes__card--lime { background: var(--lime); color: var(--black); }
-.iv-quotes__card--grey { background: var(--light-grey); color: var(--black); }
-@media (max-width: 640px) { .iv-quotes { padding: var(--space-8) var(--space-4) var(--space-12); } }
 .iv-quotes .iv-headline__kicker { font-weight: 800; opacity: .3; }
 .iv-quotes .iv-headline--l { line-height: .85; }
+
+/* one or two reviews: side by side */
+.iv-quotes__grid { padding: 0 var(--space-6); }
+.iv-quotes__grid .iv-quotes__group { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 420px)); gap: var(--space-6); }
+
+/* three and more: a belt that moves on its own, and stops under the mouse or a finger */
+.iv-quotes__belt { -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.iv-quotes__belt { padding: var(--space-4) 0; }
+/* two equal copies, each with the gap after it, so moving by half loops without a jump */
+.iv-quotes__belt .iv-quotes__track { display: flex; width: max-content; }
+.iv-quotes__belt .iv-quotes__group { display: flex; gap: var(--space-6); padding-inline-end: var(--space-6); }
+@media (prefers-reduced-motion: no-preference) {
+  .iv-quotes__belt .iv-quotes__track { animation: iv-quotes-move calc(var(--n) * 9s) linear infinite; }
+  .iv-quotes__belt:hover .iv-quotes__track, .iv-quotes__belt:active .iv-quotes__track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { .iv-quotes__belt { overflow-x: auto; } .iv-quotes__group + .iv-quotes__group { display: none; } }
+@keyframes iv-quotes-move { to { translate: -50% 0; } }
+[dir="rtl"] .iv-quotes__belt .iv-quotes__track { animation-name: iv-quotes-move-rtl; }
+@keyframes iv-quotes-move-rtl { to { translate: 50% 0; } }
+
+.iv-quotes__card { position: relative; display: flex; flex-direction: column; gap: var(--space-4); flex: 0 0 360px; margin: 0; min-height: 280px; padding: var(--space-8); border-radius: var(--radius-lg); overflow: hidden; transition: transform .3s cubic-bezier(.16, 1, .3, 1), rotate .3s cubic-bezier(.16, 1, .3, 1); }
+.iv-quotes__card:hover { transform: translateY(-6px); rotate: -1.5deg; }
+.iv-quotes__card:nth-child(even):hover { rotate: 1.5deg; }
+.iv-quotes__mark { position: absolute; top: -18px; inset-inline-end: 18px; font: 800 150px/1 var(--font-display); opacity: .18; pointer-events: none; }
+.iv-quotes__card blockquote { position: relative; flex: 1; margin: var(--space-6) 0 0; font: 500 17px/27px var(--font-sans); white-space: pre-line; }
+.iv-quotes__card figcaption { display: flex; align-items: center; gap: var(--space-3); }
+.iv-quotes__card figcaption > span:last-child { display: grid; gap: 2px; }
+.iv-quotes__card strong { font: 700 15px/1.2 var(--font-sans); }
+.iv-quotes__card small { font: 500 13px/1.2 var(--font-sans); opacity: .75; }
+.iv-quotes__face { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; font: 800 18px var(--font-display); text-transform: uppercase; }
+.iv-quotes__card--blue { background: var(--blue); color: var(--white); }
+.iv-quotes__card--blue .iv-quotes__face { background: var(--lime); color: var(--black); }
+.iv-quotes__card--lime { background: var(--lime); color: var(--black); }
+.iv-quotes__card--lime .iv-quotes__face { background: var(--blue); color: var(--white); }
+.iv-quotes__card--grey { background: var(--light-grey); color: var(--black); }
+.iv-quotes__card--grey .iv-quotes__face { background: var(--black); color: var(--lime); }
+
+@media (max-width: 640px) {
+  .iv-quotes { padding: var(--space-8) 0 var(--space-12); gap: var(--space-6); }
+  .iv-quotes > .iv-headline, .iv-quotes__grid { padding: 0 var(--space-4); }
+  .iv-quotes__card { flex-basis: 280px; min-height: 240px; padding: var(--space-6); }
+  .iv-quotes__belt .iv-quotes__group { gap: var(--space-4); padding-inline-end: var(--space-4); }
+  .iv-quotes__card blockquote { font-size: 16px; line-height: 25px; }
+}

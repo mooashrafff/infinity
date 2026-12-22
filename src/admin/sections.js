@@ -45,8 +45,8 @@ const home = [
   ] },
   { key: 'reviews', label: 'Reviews', hide: true, fields: [kicker, title2, {
     name: 'items', label: 'Reviews', one: 'Review', type: 'list',
-    hint: 'Use real reviews only, and ask the guest first. The section stays off the site while there are none.',
-    fields: [text('name', 'Guest name', must), text('trip', 'Trip'), area('text', 'What they said', must), { name: 'tone', label: 'Card colour', type: 'select', options: ['blue', 'lime', 'grey'] }],
+    hint: 'Paste what the guest wrote, as they wrote it (WhatsApp, Instagram, Google). Real reviews only, and ask the guest first. The section appears on the home page once there is one.',
+    fields: [text('name', 'Guest name', must), text('trip', 'Trip or event', { hint: 'Example: Siwa, January 2026' }), area('text', 'What they said', must)],
   }] },
 ]
 
