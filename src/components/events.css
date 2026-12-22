@@ -27,7 +27,17 @@
 @media (max-width: 800px) {
   .iv-events { gap: var(--space-8); padding: var(--space-8) var(--space-4) var(--space-12); }
 }
-@media (max-width: 640px) { .iv-events__grid { grid-template-columns: 1fr; } .iv-events__card { min-height: 220px; padding: var(--space-6); } .iv-events__card--cta { padding-top: 120px; } .iv-events__star { width: 150px; height: 150px; top: -30px; } }
+@media (max-width: 640px) {
+  .iv-events__grid { grid-template-columns: 1fr; gap: var(--space-3); }
+  .iv-events__card { min-height: 0; padding: var(--space-6); }
+  /* the steps: short cards, the number beside the title and the text under it (like the Trips page) */
+  .iv-events__card:not(.iv-events__card--cta) { display: grid; grid-template-columns: 44px 1fr; column-gap: var(--space-4); row-gap: 6px; align-items: center; padding: var(--space-4) 20px; border-radius: 20px; }
+  .iv-events__card:not(.iv-events__card--cta) .iv-events__num { width: 44px; height: 44px; margin: 0; font-size: 14px; }
+  .iv-events__card:not(.iv-events__card--cta) h3 { font-size: 20px; }
+  .iv-events__card:not(.iv-events__card--cta) p { grid-column: 2; font-size: 15px; line-height: 23px; }
+  .iv-events__card--cta { margin-top: var(--space-3); padding-top: 120px; }
+  .iv-events__star { width: 150px; height: 150px; top: -30px; }
+}
 
 /* events slider */
 .iv-events__how { text-align: center; }

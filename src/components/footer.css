@@ -41,5 +41,6 @@ div.iv-footer__col svg { flex: none; color: var(--blue); }
   div.iv-footer__col a { justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--white); }
   div.iv-footer__col a::after { content: none; }
   .iv-footer__bar { flex-direction: column-reverse; align-items: center; gap: var(--space-1); padding-top: var(--space-3); font-size: 12px; letter-spacing: 0; text-transform: none; }
-  .iv-footer__legal { flex-direction: row; justify-content: center; gap: var(--space-1) 10px; font-size: 11px; }
+  .iv-footer__legal { flex-direction: row; justify-content: center; gap: 0 14px; font-size: 12px; }
+  .iv-footer__legal :is(a, button) { display: inline-flex; align-items: center; min-height: 40px; } /* easy to tap */
 }

@@ -17,3 +17,11 @@
 @media (max-width: 900px) {
   .iv-cta { grid-template-columns: 1fr; gap: var(--space-8); margin: 0 var(--space-4) var(--space-8); padding: var(--space-8) var(--space-6); }
 }
+/* phones: the short line goes under the title, and the row stays inside the box (no sideways scroll) */
+@media (max-width: 640px) {
+  .iv-cta__row { grid-template-columns: 1fr auto; grid-template-areas: "name arrow" "meta arrow"; row-gap: 4px; margin: 0; padding: var(--space-4) 0; border-radius: 0; }
+  .iv-cta__name { grid-area: name; font-size: 22px; }
+  .iv-cta__meta { grid-area: meta; white-space: normal; }
+  .iv-cta__row svg { grid-area: arrow; }
+  .iv-cta__row:hover, .iv-cta__row:focus-visible { background: none; color: var(--lime); }
+}
