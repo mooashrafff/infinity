@@ -13,10 +13,11 @@ import { isAr, tr } from '../lib/lang'
 const icons = { list: ClipboardList, vip: BadgeCheck, access: ShieldCheck, flow: Route, seat: Armchair, team: Users }
 // the lines of an event from /admin get an icon from their words (English, as saved)
 const guess = [
+  [/vip/i, BadgeCheck], [/operation|on-ground/i, Users],
   [/stage|light|sound|screen|production|audio/i, Speaker], [/venue|supplier|location/i, Building2],
   [/invitation|registration|ticket|check-in|attendance/i, Ticket], [/schedul|timing|agenda|activit/i, CalendarClock],
   [/competition|giveaway|gift|prize/i, Gift], [/sponsor|partner/i, Handshake], [/marketing|social|ugc|promot|media/i, Megaphone],
-  [/photo|video|film|content/i, Camera], [/vip/i, BadgeCheck], [/access|security|entry|gate/i, ShieldCheck],
+  [/photo|video|film|content/i, Camera], [/access|security|entry|gate/i, ShieldCheck],
   [/seat/i, Armchair], [/flow|arrival|departure/i, Route], [/usher|team|staff|host/i, Users], [/guest|list/i, ClipboardList],
   [/catering|food|drink/i, Utensils], [/transport|bus|logistic/i, Truck], [/speaker|mc|present/i, Mic],
   [/design|brand|decor|concept/i, Palette], [/plan|organi|coordinat|execution|manag/i, ClipboardList],

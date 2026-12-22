@@ -17,10 +17,6 @@ export const pages = {
     title: 'Event Planning, Ushers and Ticketing in Egypt | Infinity Vibes',
     description: 'Infinity Vibes plans, produces and runs events in Egypt: ushers, production, ticketing and attendance systems for any event.',
   },
-  '/events/global-parliamentary-initiative-palestine': {
-    title: 'Global Parliamentary Initiative for Palestine, Arab League Cairo | Infinity Vibes',
-    description: 'Case study: Infinity Vibes ran guest management, VIP registration, access control and seating at the Arab League Headquarters in Cairo.',
-  },
   '/marketing': {
     title: 'Marketing Services and Student Marketers in Egypt | Infinity Vibes',
     description: 'Marketing in Egypt, not the traditional way: 600+ student marketers, social media content, brand activations, launches, campaigns and partnerships.',

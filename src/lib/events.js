@@ -1,44 +1,52 @@
-// Every event has its own page at /events/<name>: the ones written in src/data/caseStudies.js first, then the events of /admin.
+// Every event of /admin -> Events has its own page at /events/<address>.
 // Plain functions, so the build can use them too (vite.config.js makes a page per event for Google).
-import { caseStudies } from '../data/caseStudies'
+import { withArabLeague } from '../data/caseStudies'
 import { photoUrl } from './head'
 
 const slugify = (s = '') => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70)
+const lines = (v) => (Array.isArray(v) ? v : []).map((x) => (typeof x === 'string' ? x.trim() : x)).filter(Boolean)
 
-// an event from /admin -> the same shape as a case study. The address comes from the English name
-function fromAdmin(e, slug) {
-  const photos = (e.photos ?? []).filter(Boolean).map(photoUrl)
-  const cover = e.cover ? photoUrl(e.cover) : photos[0] ?? ''
+// an event as saved in /admin -> what the page shows. The texts stay in English: the page translates them
+function toPage(e, slug) {
+  const pics = lines(e.photos).map(photoUrl)
+  const captions = lines(e.captions)
+  const cover = e.cover ? photoUrl(e.cover) : pics[0] ?? ''
+  const paragraphs = (e.about ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+  const cards = (e.cards ?? []).filter((c) => c.title)
   return {
-    admin: true, guests: e.guests,
-    slug, path: `/events/${slug}`, name: e.name, short: e.name, place: e.place, tag: e.date, line: e.line,
-    card: e.about,
+    admin: true, slug, path: `/events/${slug}`,
+    theme: e.theme === 'Red & green' ? 'palestine' : 'brand',
+    name: e.name, short: e.short || e.name, arabicName: e.arabic_name, place: e.place, tag: e.date, line: e.line, guests: e.guests,
+    card: e.card || paragraphs[0],
     facts: [['Client', e.client], ['Date', e.date], ['Place', e.place], ['Guests', e.guests], ['Category', e.category]].filter(([, v]) => v),
-    paragraphs: (e.about ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
-    duties: (e.did ?? []).filter(Boolean).map((title) => ({ title })),
-    cover, gallery: photos.filter((p) => p !== cover).map((src) => ({ src })),
-    team: e.team ? photoUrl(e.team) : '', teamText: e.team_text, closing: e.closing,
+    overviewTitle: e.overview_title, paragraphs, role: e.role,
+    dutiesTitle: e.duties_title,
+    duties: cards.length ? cards.map(({ title, body }) => ({ title, body })) : lines(e.did).map((title) => ({ title })),
+    cover,
+    gallery: pics.map((src, i) => ({ src, caption: captions[i] })).filter((p) => p.src !== cover),
+    team: e.team ? photoUrl(e.team) : '', teamTitle: e.team_title, teamText: e.team_text,
+    closing: e.closing, whatsapp: e.whatsapp,
   }
 }
 
-// content = all saved content as it is in the database (English): the texts are translated on the page,
-// and the addresses stay the same in both languages
+// content = all saved content as it is in the database (English)
 export function allEvents(content = {}) {
-  const saved = content.events?.hidden ? [] : content.events?.items ?? []
-  const used = new Set(caseStudies.map((c) => c.slug))
-  const own = saved.map((e, i) => {
-    const base = slugify(e.name) || `event-${i + 1}`
+  const value = content.events ?? {}
+  if (value.hidden) return []
+  const saved = (withArabLeague(value) ?? value).items ?? [] // the Arab League event, until /admin has saved it
+  const used = new Set()
+  return saved.filter((e) => e?.name).map((e, i) => {
+    const base = slugify(e.address || e.name) || `event-${i + 1}`
     let slug = base
     for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`
     used.add(slug)
-    return fromAdmin(e, slug)
+    return toPage(e, slug)
   })
-  return [...caseStudies, ...own]
 }
 
 // title and description for Google and link previews. t = translate
 export function eventHead(ev, t) {
-  const name = t(ev.name)
+  const name = t(ev.short)
   const about = ev.paragraphs[0] ? t(ev.paragraphs[0]) : ''
   const description = about.length > 160 ? `${about.slice(0, about.lastIndexOf(' ', 155))}...` : about || t('{name}, an event by Infinity Vibes in Egypt.', { name })
   return { path: ev.path, title: t('{name} | Infinity Vibes', { name }), description, image: ev.cover ? new URL(ev.cover, 'https://www.infinityvibes.net').href : undefined }

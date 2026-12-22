@@ -9,9 +9,17 @@
 .iv-events__num { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: auto; border-radius: 50%; background: var(--white); color: var(--blue); font: 600 16px var(--font-sans); }
 .iv-events__card h3 { margin: 0; font: 800 clamp(22px, 2.2vw, 28px)/1.1 var(--font-display); text-transform: uppercase; }
 .iv-events__card p { margin: 0; font: 400 16px/26px var(--font-sans); color: var(--ink-muted); }
-.iv-events__card--cta { justify-content: space-between; align-items: flex-start; background: var(--blue); color: var(--white); }
-.iv-events__brands { margin: 0; text-align: center; }
-.iv-events__brands a { color: var(--blue); font-weight: 600; }
+/* the last card: the call to plan an event, with the brand star turning slowly behind it */
+.iv-events__card--cta { position: relative; isolation: isolate; overflow: hidden; justify-content: flex-end; align-items: flex-start; gap: var(--space-6); background: var(--blue); color: var(--white); }
+.iv-events__card--cta p { color: rgb(255 255 255 / .82); }
+.iv-events__card--cta h3 { font-size: clamp(26px, 2.6vw, 34px); }
+.iv-events__card--cta > div { display: grid; gap: var(--space-3); }
+.iv-events__card--cta .iv-btn { gap: 8px; }
+.iv-events__star { position: absolute; z-index: -1; top: -44px; inset-inline-end: -44px; width: 130px; height: 130px; fill: var(--lime); opacity: .95; }
+.iv-events__card--cta .iv-events__brands { margin: 0; padding-top: var(--space-4); border-top: 1px solid rgb(255 255 255 / .25); width: 100%; font: 400 14px/1.5 var(--font-sans); }
+.iv-events__brands a { color: var(--lime); font-weight: 600; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .iv-events__star { animation: iv-events-spin 24s linear infinite; } }
+@keyframes iv-events-spin { to { transform: rotate(360deg); } }
 
 /* home page banner */
 
@@ -19,7 +27,7 @@
 @media (max-width: 800px) {
   .iv-events { gap: var(--space-8); padding: var(--space-8) var(--space-4) var(--space-12); }
 }
-@media (max-width: 640px) { .iv-events__grid { grid-template-columns: 1fr; } .iv-events__card { min-height: 220px; padding: var(--space-6); } }
+@media (max-width: 640px) { .iv-events__grid { grid-template-columns: 1fr; } .iv-events__card { min-height: 220px; padding: var(--space-6); } .iv-events__card--cta { padding-top: 120px; } .iv-events__star { width: 150px; height: 150px; top: -30px; } }
 
 /* events slider */
 .iv-events__how { text-align: center; }

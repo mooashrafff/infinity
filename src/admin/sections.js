@@ -1,3 +1,5 @@
+import { withArabLeague } from '../data/caseStudies'
+
 // The admin form for every section of src/data/content.js. Adding a field = a default there, a line here, and using it in the component.
 // types: text, area (several lines), lines (one entry per line), number, tel, url, select, photo, photos, list (repeatable group of fields)
 const text = (name, label, extra) => ({ name, label, type: 'text', ...extra })
@@ -49,20 +51,33 @@ const home = [
 ]
 
 const events = [
-  { key: 'events', label: 'Events & photos', hide: true, fields: [{
+  { key: 'events', label: 'Events & photos', hide: true, start: withArabLeague, fields: [{
     name: 'items', label: 'Events', one: 'Event', type: 'list',
-    hint: 'Every event gets its own page at /events/<event name>. Only the name is required: empty parts are left out. Changing the name changes the address.',
+    hint: 'Every event gets its own page. Only the name is required: empty parts are left out. Only what our team really did, and real photos of the event.',
     fields: [
-      text('name', 'Event name', must), text('line', 'Headline', { hint: 'One short line under the name, for example: Managing the People Behind the Experience.' }),
+      text('name', 'Event name', must), text('short', 'Short name', { hint: 'On the cards, when the name is long. Empty = the name.' }),
+      text('address', 'Page address', { hint: 'The end of the link, for example wave-x-launching. Empty = made from the name. Changing it breaks old links.' }),
+      text('arabic_name', 'Arabic name above the title', { hint: 'Shown on the English page only, for example for an Arabic event name.' }),
+      text('line', 'Headline', { hint: 'One short line under the name, for example: Managing the People Behind the Experience.' }),
+      { name: 'theme', label: 'Colours', type: 'select', options: ['Brand blue & lime', 'Red & green'] },
       text('client', 'Client'), text('date', 'Date', { hint: 'Example: March 2026' }),
       text('place', 'Place'), text('guests', 'Guests', { hint: 'Example: 300+. Real numbers only.' }), text('category', 'Category', { hint: 'Example: Event Operations & Guest Management' }),
+      area('card', 'Text on the home card', { rows: 2, hint: 'Empty = the first lines of About the event.' }),
       { name: 'cover', label: 'Cover photo', type: 'photo', hint: 'Top of the event page and the card, at home and on the Events page. Best 1600 x 1200. Empty = the first photo below.' },
       { name: 'photos', label: 'Gallery photos', type: 'photos', hint: 'Real photos of the event only. The first one shows biggest.' },
+      { name: 'captions', label: 'Photo captions', type: 'lines', hint: 'Optional. One per line, in the same order as the gallery photos.' },
+      text('overview_title', 'Overview title', { hint: 'Optional big line above About the event.' }),
       area('about', 'About the event', { rows: 4, hint: 'An empty line starts a new paragraph.' }),
-      { name: 'did', label: 'What we did', type: 'lines', hint: 'One per line, each one becomes a card. Only what our team really did.' },
+      area('role', 'Our role', { rows: 2, hint: 'Optional grey box: what we were responsible for, in one sentence.' }),
+      text('duties_title', 'Title above the cards', { hint: 'Empty: What we did.' }),
+      { name: 'cards', label: 'What we did, with a text', one: 'Card', type: 'list', hint: 'Each card has a title and a short text. When there are cards, the simple list below is not used.',
+        fields: [text('title', 'Title', must), area('body', 'Text', { rows: 2 })] },
+      { name: 'did', label: 'What we did', type: 'lines', hint: 'Simple version: one per line, each one becomes a card.' },
       { name: 'team', label: 'Team photo', type: 'photo', hint: 'Our team at the event. Empty = no team part.' },
+      text('team_title', 'Team title', { hint: 'Empty: The people behind it.' }),
       area('team_text', 'About the team', { rows: 2 }),
       text('closing', 'Closing line', { hint: 'Big line at the end of the page. Empty: Have an event in mind?' }),
+      text('whatsapp', 'WhatsApp message', { hint: 'What the Plan your event button types for the visitor. Empty = a general message.' }),
     ],
   }] },
   { key: 'event_tech', label: 'Ticketing & attendance', hide: true, fields: [

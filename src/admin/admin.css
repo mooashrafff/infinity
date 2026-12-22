@@ -244,3 +244,4 @@
   .mgr-team__list li > select { flex: 1; }
 }
 .mgr-trips__main { min-width: 0; }
+.mgr-moved { margin: 0 0 var(--space-4); padding: var(--space-4); border-radius: var(--radius-md, 12px); background: var(--lime); color: var(--black); }

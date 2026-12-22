@@ -1,4 +1,5 @@
 import { Headline } from '../components/Headline'
+import { MessageCircle } from 'lucide-react'
 import { Button } from '../components/Button'
 import { EventsSlider } from '../components/EventsSlider'
 import { EventTech } from '../components/EventTech'
@@ -28,11 +29,17 @@ export default function EventsPage() {
           </li>
         ))}
         <li className="iv-events__card iv-events__card--cta">
-          <h3>{c.cta}</h3>
-          <Button variant="highlight" href={waLink(whatsapp, tr('Hi Infinity Vibes! I would like to plan an event with you.'))} target="_blank" rel="noreferrer">{c.button}</Button>
+          <svg className="iv-events__star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 32 68 46 100 50C68 54 54 68 50 100C46 68 32 54 0 50C32 46 46 32 50 0Z" /></svg>
+          <div>
+            <h3>{c.cta}</h3>
+            <p>{tr('Tell us your idea and the date. We plan the rest with you.')}</p>
+          </div>
+          <Button variant="highlight" href={waLink(whatsapp, tr('Hi Infinity Vibes! I would like to plan an event with you.'))} target="_blank" rel="noreferrer">
+            <MessageCircle size={20} strokeWidth={2.25} aria-hidden="true" />{c.button}
+          </Button>
+          <p className="iv-events__brands">{tr('Are you a brand?')} <a href={path('/partners')}>{tr('Sponsor an event or partner with us')}</a></p>
         </li>
       </ol>
-      <p className="iv-events__brands body-l">{tr('Are you a brand?')} <a href={path('/partners')}>{tr('Sponsor an event or partner with us')}</a></p>
     </section>
   )
 }

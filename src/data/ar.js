@@ -629,6 +629,7 @@ const texts = {
   'Year': 'السنة',
   'Global Parliamentary Initiative to Support and Champion the Palestinian Question': 'المبادرة البرلمانية العالمية لدعم ونصرة القضية الفلسطينية',
   // event pages from /admin
+  'Tell us your idea and the date. We plan the rest with you.': 'أخبرنا بفكرتك والتاريخ، ونخطط الباقي معك.',
   '{name} | Infinity Vibes': '{name} | Infinity Vibes',
   '{name}, an event by Infinity Vibes in Egypt.': '{name}، فعالية من تنظيم Infinity Vibes في مصر.',
   'The people behind it.': 'الفريق وراء النجاح.',
