@@ -102,7 +102,7 @@ export function Content({ act, canEdit, dirty, only, except }) {
 function SectionEditor({ section, page, row, act, canEdit, dirty, onSaved }) {
   const { key, label, fields, hide, start } = section
   const saved = { ...defaults[key], ...row?.value }
-  const [first] = useState(() => start?.(saved)) // something to add once (the Arab League event), saved with the next Save
+  const [first] = useState(() => start?.(saved)) // something to add once (new events of caseStudies.js), saved with the next Save
   const [draft, setDraft] = useState(first ?? saved)
   const [changed, setChanged] = useState(!!first)
   const [busy, setBusy] = useState(false)
@@ -182,7 +182,7 @@ function SectionEditor({ section, page, row, act, canEdit, dirty, onSaved }) {
         </span>}
       </div>
       {/* locked while uploading or saving, so nothing typed meanwhile gets lost */}
-      {first && changed && <p className="mgr-moved">The Arab League event was added to the top of this list. Press <b>Save</b> to keep it here, then you can edit it like any other event.</p>}
+      {first && changed && <p className="mgr-moved">A new event was added to the top of this list. Press <b>Save</b> to keep it here, then you can edit it like any other event.</p>}
       <fieldset className={canEdit ? undefined : 'mgr__lock'} disabled={busy || !canEdit} aria-label={label}>
         <Fields fields={fields} value={draft} onChange={change} upload={upload} />
       </fieldset>

@@ -1,6 +1,6 @@
 // Every event of /admin -> Events has its own page at /events/<address>.
 // Plain functions, so the build can use them too (vite.config.js makes a page per event for Google).
-import { withArabLeague } from '../data/caseStudies'
+import { withNewEvents } from '../data/caseStudies'
 import { photoUrl } from './head'
 
 const slugify = (s = '') => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70)
@@ -25,7 +25,7 @@ function toPage(e, slug) {
     cover,
     gallery: pics.map((src, i) => ({ src, caption: captions[i] })).filter((p) => p.src !== cover),
     team: e.team ? photoUrl(e.team) : '', teamTitle: e.team_title, teamText: e.team_text,
-    closing: e.closing, whatsapp: e.whatsapp,
+    closing: e.closing, whatsapp: e.whatsapp, searchTitle: e.search_title, searchText: e.search_text,
   }
 }
 
@@ -33,7 +33,7 @@ function toPage(e, slug) {
 export function allEvents(content = {}) {
   const value = content.events ?? {}
   if (value.hidden) return []
-  const saved = (withArabLeague(value) ?? value).items ?? [] // the Arab League event, until /admin has saved it
+  const saved = (withNewEvents(value) ?? value).items ?? [] // with the events of caseStudies.js, until /admin has saved them
   const used = new Set()
   return saved.filter((e) => e?.name).map((e, i) => {
     const base = slugify(e.address || e.name) || `event-${i + 1}`
@@ -48,6 +48,6 @@ export function allEvents(content = {}) {
 export function eventHead(ev, t) {
   const name = t(ev.short)
   const about = ev.paragraphs[0] ? t(ev.paragraphs[0]) : ''
-  const description = about.length > 160 ? `${about.slice(0, about.lastIndexOf(' ', 155))}...` : about || t('{name}, an event by Infinity Vibes in Egypt.', { name })
-  return { path: ev.path, title: t('{name} | Infinity Vibes', { name }), description, image: ev.cover ? new URL(ev.cover, 'https://www.infinityvibes.net').href : undefined }
+  const description = ev.searchText ? t(ev.searchText) : about.length > 160 ? `${about.slice(0, about.lastIndexOf(' ', 155))}...` : about || t('{name}, an event by Infinity Vibes in Egypt.', { name })
+  return { path: ev.path, title: ev.searchTitle ? t(ev.searchTitle) : t('{name} | Infinity Vibes', { name }), description, image: ev.cover ? new URL(ev.cover, 'https://www.infinityvibes.net').href : undefined }
 }

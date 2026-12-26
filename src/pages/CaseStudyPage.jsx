@@ -95,7 +95,7 @@ export default function CaseStudyPage({ notFound }) {
             <p className="iv-cs__kicker">{tr('Event gallery')}</p>
             <h2 id="cs-gallery">{tr('From the venue.')}</h2>
           </div>
-          <ul className={`iv-cs__grid iv-cs__grid--${Math.min(gallery.length, 5)}`}>
+          <ul className={`iv-cs__grid iv-cs__grid--${gallery.length > 5 ? 'more' : gallery.length}`}>
             {gallery.map(({ src, caption }, i) => (
               <li key={src} className="iv-cs__rise">
                 <figure>
@@ -113,7 +113,7 @@ export default function CaseStudyPage({ notFound }) {
           <img className="iv-cs__rise" src={team} alt={ev.teamAlt ? tr(ev.teamAlt) : tr('The Infinity Vibes team at {name}', { name })} loading="lazy" />
           <div className="iv-cs__team-text iv-cs__rise">
             <p className="iv-cs__kicker">{tr('The team on the ground')}</p>
-            <h2 id="cs-team">{tr(ev.teamTitle ?? 'The people behind it.')}</h2>
+            <h2 id="cs-team">{tr(ev.teamTitle || 'The people behind it.')}</h2>
             {ev.teamText && <p>{tr(ev.teamText)}</p>}
           </div>
         </section>

@@ -1,4 +1,4 @@
-import { withArabLeague } from '../data/caseStudies'
+import { withNewEvents } from '../data/caseStudies'
 
 // The admin form for every section of src/data/content.js. Adding a field = a default there, a line here, and using it in the component.
 // types: text, area (several lines), lines (one entry per line), number, tel, url, select, photo, photos, list (repeatable group of fields)
@@ -51,7 +51,7 @@ const home = [
 ]
 
 const events = [
-  { key: 'events', label: 'Events & photos', hide: true, start: withArabLeague, fields: [{
+  { key: 'events', label: 'Events & photos', hide: true, start: withNewEvents, fields: [{
     name: 'items', label: 'Events', one: 'Event', type: 'list',
     hint: 'Every event gets its own page. Only the name is required: empty parts are left out. Only what our team really did, and real photos of the event.',
     fields: [
@@ -78,6 +78,8 @@ const events = [
       area('team_text', 'About the team', { rows: 2 }),
       text('closing', 'Closing line', { hint: 'Big line at the end of the page. Empty: Have an event in mind?' }),
       text('whatsapp', 'WhatsApp message', { hint: 'What the Plan your event button types for the visitor. Empty = a general message.' }),
+      text('search_title', 'Title on Google', { hint: 'Optional, about 60 letters. Empty = the short name.' }),
+      area('search_text', 'Text on Google', { rows: 2, hint: 'Optional, about 150 letters. Empty = the first lines of About the event.' }),
     ],
   }] },
   { key: 'event_tech', label: 'Ticketing & attendance', hide: true, fields: [
